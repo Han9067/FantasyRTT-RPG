@@ -119,7 +119,7 @@ func run() -> void:
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	assert(game.game_version == "0.0.92")
+	assert(game.game_version == "0.0.93")
 	for item: Dictionary in Art.data().weapon_items.values():
 		assert(item.price == 100)
 		assert(item["is_unique"] is bool)
@@ -409,11 +409,19 @@ func verify_equipment(catalog: Dictionary) -> void:
 					var second := Art.pose(animation, f, weapon.attack, 0, "one_sword", "one_axe")
 					assert(second.free_hand == base.free_hand + Vector2i(0, -2))
 				if weapon.equip_type == 2:
-					assert(pose.free_hand + Vector2i(8, 8) == pose.grip + Vector2i(0, 4))
+					var hand_pivot := Vector2i(8, 8)
+					var support_delta := Vector2i(0, 4)
+					if pose.rotation == 1:
+						hand_pivot = Vector2i(7, 8)
+						support_delta = Vector2i(-4, 0)
+					elif pose.rotation == -1:
+						hand_pivot = Vector2i(8, 7)
+						support_delta = Vector2i(4, 0)
+					assert(pose.free_hand + hand_pivot == pose.grip + support_delta, id)
 					if pose.visible:
 						var composite := Art.compose(config, animation, f)
 						var expected := composite.duplicate() as Image
-						Art.paste(expected, Art.human_data().hand, config.skin, pose.free_hand)
+						Art.paste_rotated(expected, Art.human_data().hand, config.skin, pose.free_hand, pose.rotation)
 						var origin: Vector2i = pose.grip - Art.rotated_point(Vector2i(8,8), Vector2i(16,16), pose.rotation)
 						Art.paste_rotated(expected, Art.human_data().hand, config.skin, origin, pose.rotation)
 						assert(expected.get_data() == composite.get_data(), id)

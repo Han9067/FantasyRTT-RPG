@@ -189,7 +189,8 @@ static func pose(animation: String, frame: int, attack_type := "chop_attack", eq
 			result.grip += shift
 			result.effect_origin += shift
 		if equip_type == 2:
-			result.free_hand = result.grip + SUPPORT_HAND_OFFSET - Vector2i(8, 8)
+			var support_center: Vector2i = result.grip + rotated_offset(SUPPORT_HAND_OFFSET, result.rotation)
+			result.free_hand = support_center - rotated_point(Vector2i(8, 8), Vector2i(16, 16), result.rotation)
 	result.effect_origin += CANVAS_PADDING
 	return result
 
@@ -221,6 +222,11 @@ static func local_pose(animation: String, frame: int, attack_type: String, equip
 		"rotation": 0, "visible": true, "effect": -1, "effect_origin": Vector2i.ZERO,
 		"body_frame": frame + (4 if animation == "walk" else 0)}
 
+static func rotated_offset(offset: Vector2i, turns: int) -> Vector2i:
+	if turns == 1: return Vector2i(-offset.y, offset.x)
+	if turns == -1: return Vector2i(offset.y, -offset.x)
+	return offset
+
 static func rotated_point(point: Vector2i, size: Vector2i, turns: int) -> Vector2i:
 	if turns == 1: return Vector2i(size.y - 1 - point.y, point.x)
 	if turns == -1: return Vector2i(point.y, size.x - 1 - point.x)
@@ -232,9 +238,7 @@ static func weapon_anchor(config: Dictionary, animation: String, frame: int) -> 
 	# Rotate the sheet adjustment with the weapon around the gripping hand.
 	if is_primary_melee(weapon.family):
 		var offset := Vector2i(0, -int(weapon.get("y_up", 0)))
-		if current_pose.rotation == 1: offset = Vector2i(-offset.y, offset.x)
-		elif current_pose.rotation == -1: offset = Vector2i(offset.y, -offset.x)
-		return current_pose.grip + offset
+		return current_pose.grip + rotated_offset(offset, current_pose.rotation)
 	var offset := PRIMARY_GRIP_SHIFT
 	if weapon.family == "crossbow": offset = CROSSBOW_GRIP_SHIFT
 	if weapon.family == "bow": offset = bow_offset(weapon)
@@ -323,7 +327,9 @@ static func compose(config: Dictionary, animation := "idle", frame := 0, include
 	if include_weapon and current_pose.effect >= 0:
 		paste_rotated(img, current_pose.effect_sheet, current_pose.effect, current_pose.effect_origin, current_pose.effect_rotation)
 	var equip_type: int = weapon.get("equip_type", 0)
-	if equip_type in [0, 3] or (equip_type == 2 and current_pose.visible):
+	if equip_type == 2 and current_pose.visible:
+		paste_rotated(img, race.hand, config.skin, current_pose.free_hand, current_pose.rotation)
+	elif equip_type in [0, 3]:
 		paste(img, race.hand, config.skin, current_pose.free_hand)
 	if shield:
 		paste(img, secondary.sheet, secondary.slot, offhand_position)
