@@ -293,26 +293,29 @@ static func paste_rotated(target: Image, path: String, index: int, position: Vec
 	part.rotate_90(CLOCKWISE if turns == 1 else COUNTERCLOCKWISE)
 	target.blend_rect(part, Rect2i(Vector2i.ZERO, part.get_size()), position)
 
-static func compose(config: Dictionary, animation := "idle", frame := 0, include_weapon := true) -> Image:
-	assert(FRAME_COUNTS.has(animation) and frame >= 0 and frame < frame_count(config, animation))
+static func compose_body_and_head(config: Dictionary, body_frame := 0, bob := 0) -> Image:
 	var img := Image.create(FRAME_SIZE.x, FRAME_SIZE.y, false, Image.FORMAT_RGBA8)
 	img.fill(Color.TRANSPARENT)
 	var base := BODY_ORIGIN
-	# World portraits omit equipment without changing the saved loadout or body parts.
-	var weapon := equipped_weapon(config) if include_weapon else {}
-	var secondary := equipped_offhand(config) if include_weapon else {}
-	var shield: bool = secondary.get("family", "") == "one_shield"
-	var current_pose := pose(animation, frame, weapon.get("attack", "chop_attack"), weapon.get("equip_type", -1), weapon.get("family", ""), secondary.get("family", ""))
-	var head := base + Vector2i(0, current_pose.bob)
+	var head := base + Vector2i(0, bob)
 	var race := human_data()
-	var body_index: int = current_pose.body_frame
-	paste(img, data().bodies[config.body], body_index, base)
+	paste(img, data().bodies[config.body], body_frame, base)
 	paste(img, race.heads[config.gender], config.skin, head)
 	paste(img, race.eye, config.eye, head)
 	if config.has("helmet"):
 		paste(img, config.helmet, 0, head + Vector2i(0, -2))
 	elif config.hair > 0:
 		paste(img, race.hair[config.gender][config.hair_color], config.hair - 1, head)
+	return img
+
+static func compose(config: Dictionary, animation := "idle", frame := 0, include_weapon := true) -> Image:
+	assert(FRAME_COUNTS.has(animation) and frame >= 0 and frame < frame_count(config, animation))
+	var weapon := equipped_weapon(config) if include_weapon else {}
+	var secondary := equipped_offhand(config) if include_weapon else {}
+	var shield: bool = secondary.get("family", "") == "one_shield"
+	var current_pose := pose(animation, frame, weapon.get("attack", "chop_attack"), weapon.get("equip_type", -1), weapon.get("family", ""), secondary.get("family", ""))
+	var img := compose_body_and_head(config, current_pose.body_frame, current_pose.bob)
+	var race := human_data()
 	# Draw back to front. A shield covers the secondary hand; the primary hand is foremost.
 	var offhand_position := Vector2i.ZERO
 	if not secondary.is_empty():

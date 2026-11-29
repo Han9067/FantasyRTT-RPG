@@ -53,7 +53,16 @@ func run() -> void:
 	assert(map.player_sprite.sprite_frames.get_animation_names() == PackedStringArray(["idle"]))
 	assert(map.player_sprite.sprite_frames.get_frame_count("idle") == 1)
 	var unarmed := map.player_sprite.sprite_frames.get_frame_texture("idle",0).get_image().get_data()
-	assert(unarmed == Art.compose(game.appearance,"idle",0,false).get_data())
+	var expected := Image.create(Art.FRAME_SIZE.x, Art.FRAME_SIZE.y, false, Image.FORMAT_RGBA8)
+	expected.fill(Color.TRANSPARENT)
+	var appearance: Dictionary = game.appearance
+	var human := Art.human_data()
+	Art.paste(expected, Art.data().bodies[appearance.body], 0, Art.BODY_ORIGIN)
+	Art.paste(expected, human.heads[appearance.gender], appearance.skin, Art.BODY_ORIGIN)
+	Art.paste(expected, human.eye, appearance.eye, Art.BODY_ORIGIN)
+	Art.paste(expected, human.hair[appearance.gender][appearance.hair_color], appearance.hair - 1, Art.BODY_ORIGIN)
+	assert(unarmed == expected.get_data())
+	assert(unarmed != Art.compose(appearance, "idle", 0, false).get_data())
 	assert(unarmed != game.character_frames.get_frame_texture("idle",0).get_image().get_data())
 	assert(map.character_appearance == game.appearance and game.appearance.weapon == 2 and game.appearance.hair == 1)
 	# Every equipment type, including thrust weapons, produces the same unarmed portrait.
@@ -61,7 +70,7 @@ func run() -> void:
 		var config: Dictionary = game.appearance.duplicate(true)
 		config.equipped_weapon = weapon_id
 		var saved: Dictionary = config.duplicate(true)
-		assert(Art.compose(config,"idle",0,false).get_data() == unarmed)
+		assert(Art.compose_body_and_head(config).get_data() == unarmed)
 		assert(config == saved, "World rendering must not unequip the saved weapon")
 	assert(game.character_frames.get_frame_count("idle") == 4 and game.character_frames.get_frame_count("walk") == 4)
 	# Original border/fill transforms and colours; full white-background alpha is the mask.
@@ -82,8 +91,7 @@ func run() -> void:
 		assert(marker.position+WorldPartyMarker.CENTER == map.unit_position.round())
 		assert(not marker.get_child(0).flip_h and not marker.get_child(2).flip_h)
 		assert(not map.player_sprite.flip_h and not map.player_sprite.is_playing() and map.player_sprite.frame == 0)
-		var anchor_x := BattleMap.BODY_CENTER_X
-		assert(map.player_sprite.position+Vector2(anchor_x,Art.FEET_Y) == WorldPartyMarker.PORTRAIT_FEET)
+		assert(map.player_sprite.position + Vector2(expected.get_used_rect().get_center()) == WorldPartyMarker.CENTER)
 	map.player_sprite.flip_h = false
 	map.update_sprite()
 	assert(map.crowns == 300 and map.hp_label.text == "100")
