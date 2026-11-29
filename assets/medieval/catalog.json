@@ -5842,10 +5842,10 @@
         {
           "name": "1",
           "source": "sprites/weapons/melee/two_polearm/1.png",
-          "sha256": "cfed117a3b871f52f8b953f5f0813f58995dfd6838056f4624ee679f5ce0514f",
+          "sha256": "2fb9cc6c6cea57edd1d7ad73b46092d9e8ee5c0101118e57f0dd5434cf39b75e",
           "size": [
             32,
-            64
+            48
           ],
           "id": 1,
           "atlas": "atlas_00.png",
@@ -5853,16 +5853,16 @@
             69,
             391,
             32,
-            64
+            48
           ]
         },
         {
           "name": "2",
           "source": "sprites/weapons/melee/two_polearm/2.png",
-          "sha256": "3471e064d1520be358b3180484b636645b06ff12b11d6d82e92b355e101d0c6e",
+          "sha256": "f89784d5c9704d321263db0ba6652131a32936300c16a391b6ae55e15f978fb1",
           "size": [
             32,
-            64
+            48
           ],
           "id": 2,
           "atlas": "atlas_00.png",
@@ -5870,16 +5870,16 @@
             103,
             391,
             32,
-            64
+            48
           ]
         },
         {
           "name": "3",
           "source": "sprites/weapons/melee/two_polearm/3.png",
-          "sha256": "ebc9514b0a0fd914e9ceba924157216f2df2b9c534a511fff8da9cfa61b58d28",
+          "sha256": "18bcc8b43d7601f61f731ace64dc8de136de695b152626e56adbaeb8f44154b3",
           "size": [
             32,
-            64
+            48
           ],
           "id": 3,
           "atlas": "atlas_00.png",
@@ -5887,16 +5887,16 @@
             137,
             391,
             32,
-            64
+            48
           ]
         },
         {
           "name": "4",
           "source": "sprites/weapons/melee/two_polearm/4.png",
-          "sha256": "a4a9f3b6efd2de12e9684eda5117ead2d20f559199589fde26066bec13e34d16",
+          "sha256": "4cb1490bdc385c988667a3186f1d74b2ba878c9f43c2751c09154706596730a0",
           "size": [
             32,
-            64
+            48
           ],
           "id": 4,
           "atlas": "atlas_00.png",
@@ -5904,16 +5904,16 @@
             171,
             391,
             32,
-            64
+            48
           ]
         },
         {
           "name": "5",
           "source": "sprites/weapons/melee/two_polearm/5.png",
-          "sha256": "0f97e5a31f27b4bf3108515eb9e23d88efdc31474f73ca1ed50dafa256bbdf57",
+          "sha256": "a91f1798a9e226a1b69342d80b2460f41c4231d1b9450287e32112451750a3d2",
           "size": [
             32,
-            64
+            48
           ],
           "id": 5,
           "atlas": "atlas_00.png",
@@ -5921,16 +5921,16 @@
             205,
             391,
             32,
-            64
+            48
           ]
         },
         {
           "name": "6",
           "source": "sprites/weapons/melee/two_polearm/6.png",
-          "sha256": "68f9526fce26c8c380fab53476facd63592123351bb09f224bd2de20cb5714cc",
+          "sha256": "515b6bf9a0579c85e205f56b4001bd10b2fb9ae4261ee984c95c4e6a4814aac9",
           "size": [
             32,
-            64
+            48
           ],
           "id": 6,
           "atlas": "atlas_00.png",
@@ -5938,16 +5938,16 @@
             239,
             391,
             32,
-            64
+            48
           ]
         },
         {
           "name": "7",
           "source": "sprites/weapons/melee/two_polearm/7.png",
-          "sha256": "56745d9f0f2b2665725f8d972a72ac06a5e39be0aa3e02ec92d465544e4a2669",
+          "sha256": "2ad7933029f8254ee39ed5a9ec642e678eeea71b1bdf79a2fb86ebb41d5459a9",
           "size": [
             32,
-            64
+            48
           ],
           "id": 7,
           "atlas": "atlas_00.png",
@@ -5955,16 +5955,16 @@
             273,
             391,
             32,
-            64
+            48
           ]
         },
         {
           "name": "8",
           "source": "sprites/weapons/melee/two_polearm/8.png",
-          "sha256": "2f09dd1904801920499926ae21a6924e6883a3b7e821fb443122f9df1d549631",
+          "sha256": "fd1fb89e1dfbe25a69d61f2bdb0dae11c624ba722df585b75fa3bff4f26a790a",
           "size": [
             32,
-            64
+            48
           ],
           "id": 8,
           "atlas": "atlas_00.png",
@@ -5972,16 +5972,16 @@
             307,
             391,
             32,
-            64
+            48
           ]
         },
         {
           "name": "9",
           "source": "sprites/weapons/melee/two_polearm/9.png",
-          "sha256": "edfac602f4dd52f843dac8647f78554e7de7f144b5f27416ea72f16477804567",
+          "sha256": "07be5d7ca8b0a7876f6848b63d09132203e13f25491d3784c7c9a6a13b9e63ee",
           "size": [
             32,
-            64
+            48
           ],
           "id": 9,
           "atlas": "atlas_00.png",
@@ -5989,16 +5989,16 @@
             341,
             391,
             32,
-            64
+            48
           ]
         },
         {
           "name": "10",
           "source": "sprites/weapons/melee/two_polearm/10.png",
-          "sha256": "552f8016091ea275c6f8498ca4e50e08d8aac27101555268b8093b347b71df49",
+          "sha256": "dda038649538798352f84d9d2dd8a358d8d4a5862cfc2fb7ad89f40507bb2368",
           "size": [
             32,
-            64
+            48
           ],
           "id": 10,
           "atlas": "atlas_00.png",
@@ -6006,7 +6006,7 @@
             375,
             391,
             32,
-            64
+            48
           ]
         }
       ]
@@ -6016,7 +6016,7 @@
         {
           "name": "1",
           "source": "sprites/weapons/melee/two_spear/1.png",
-          "sha256": "55a8eb8f3214d3e0d1efe513b59cbb5667fd8876ed3bf45dfb998784f85d89aa",
+          "sha256": "c353d13a0cd47a7f83f91993328c07c4d56b4464c9b11735a5999e266624c530",
           "size": [
             32,
             48
@@ -6033,7 +6033,7 @@
         {
           "name": "2",
           "source": "sprites/weapons/melee/two_spear/2.png",
-          "sha256": "e896e2fd5c276a77d2553d1eeaa6576cce2f5a1441de8d432f2573a68c7e2b1a",
+          "sha256": "917425d47a0b7321e97c4378ef3b22436cd6b87b62911160ca3b1d6966935998",
           "size": [
             32,
             48
@@ -6050,7 +6050,7 @@
         {
           "name": "3",
           "source": "sprites/weapons/melee/two_spear/3.png",
-          "sha256": "82ad9b898260a24edbb4a648870f407afdfabdc21a891eed39e8435361995b24",
+          "sha256": "a56283f56e218e7bcf2282b4d5020bde0b85bfd6b044fac108d4a4948bb916ad",
           "size": [
             32,
             48
@@ -6067,7 +6067,7 @@
         {
           "name": "4",
           "source": "sprites/weapons/melee/two_spear/4.png",
-          "sha256": "73c7f4e10570f5140ab793f76abc354eb47067fe245a2947b1d57d8d46688041",
+          "sha256": "f418f7ea7021be18818bdc805435bb63deedfcfda2a9a192ca2d731c8c05b203",
           "size": [
             32,
             48
@@ -6084,7 +6084,7 @@
         {
           "name": "5",
           "source": "sprites/weapons/melee/two_spear/5.png",
-          "sha256": "2fd78fbdd84282a1d5be929fb1c0bb55a05aafa35aaab1c2be44f51c108b4c3d",
+          "sha256": "6488c3e8cdc07e9c8cf5f9d5df4f9591a883460beb540e5ed490b642dc06af3b",
           "size": [
             32,
             48
@@ -6101,7 +6101,7 @@
         {
           "name": "6",
           "source": "sprites/weapons/melee/two_spear/6.png",
-          "sha256": "c326f022fd4c6db9c3acf8389f88af8ca5aea916ed6b7a349fcf2911f3a2e199",
+          "sha256": "8d847e8eabf50aa515e4a3cc459314e225b97ff69a6519536befe3cbe64c91c7",
           "size": [
             32,
             48
@@ -6118,7 +6118,7 @@
         {
           "name": "7",
           "source": "sprites/weapons/melee/two_spear/7.png",
-          "sha256": "86a54e9f09ea9901aa188cf8bb0a0894dfcba4190146087ab3271053a9f93e7f",
+          "sha256": "9a123b3b82d52906c8072e8fe5e0bee50c7351f42e350c40431f4602acc53202",
           "size": [
             32,
             48
@@ -6135,7 +6135,7 @@
         {
           "name": "8",
           "source": "sprites/weapons/melee/two_spear/8.png",
-          "sha256": "fe6c675d49a896b80417a7f755b1b96920cb754d65eeda03b5b902de46732b1d",
+          "sha256": "1d4b4ddc368e69e1d0ae67103c9c79c4649dbb83dd20b495964ea1931513cb6a",
           "size": [
             32,
             48
@@ -6152,7 +6152,7 @@
         {
           "name": "9",
           "source": "sprites/weapons/melee/two_spear/9.png",
-          "sha256": "a4548b45ca376d1128a49775ad6bf8da23418859638c2fbc8646dddb2d22523d",
+          "sha256": "47b8ef9cd9a19535250749d5656a699c42532fb3d3ad55cdf28484acdc026740",
           "size": [
             32,
             48
@@ -6169,7 +6169,7 @@
         {
           "name": "10",
           "source": "sprites/weapons/melee/two_spear/10.png",
-          "sha256": "db662f699d236e52bb7350df17dd6000b2cdb4d3612e079df907769dbd1dc13f",
+          "sha256": "26345f82a1eca8b43eacdad36e2e62b17a1b6ade385a72f2103218b648bced52",
           "size": [
             32,
             48
@@ -6186,7 +6186,7 @@
         {
           "name": "11",
           "source": "sprites/weapons/melee/two_spear/11.png",
-          "sha256": "428379a3b232248aba399561e128db0cac568e892fa6ee9a59394d25b00969f4",
+          "sha256": "68dc0cab0d7ac6432dca767000d61fa5d7818f7820081b200f501aac49c71130",
           "size": [
             32,
             48
@@ -6203,7 +6203,7 @@
         {
           "name": "12",
           "source": "sprites/weapons/melee/two_spear/12.png",
-          "sha256": "e3d63c2e24890020d7e3ea7e3205572ded1bd370d1a213b4bf56f475526009aa",
+          "sha256": "f2be87d8e92a474ee4d30a0b7a92422aa57e244e0a54ab5e0c7fd83dbbf1807a",
           "size": [
             32,
             48
@@ -6220,7 +6220,7 @@
         {
           "name": "13",
           "source": "sprites/weapons/melee/two_spear/13.png",
-          "sha256": "e7d9cbc7d03fae44c8c4426fec9ffa8edd41444f26a329aed38f0fd747d4cb7b",
+          "sha256": "5fb3d77221fb838da6a5d70031ed105bd64bc5eab1614a6a9a37ddca8fde2d09",
           "size": [
             32,
             48
@@ -6335,7 +6335,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             1,
-            457,
+            441,
             32,
             48
           ]
@@ -6352,7 +6352,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             35,
-            457,
+            441,
             32,
             48
           ]
@@ -6369,7 +6369,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             69,
-            457,
+            441,
             32,
             48
           ]
@@ -6386,7 +6386,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             103,
-            457,
+            441,
             32,
             48
           ]
@@ -6403,7 +6403,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             137,
-            457,
+            441,
             32,
             48
           ]
@@ -6420,7 +6420,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             171,
-            457,
+            441,
             32,
             48
           ]
@@ -6437,7 +6437,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             205,
-            457,
+            441,
             32,
             48
           ]
@@ -6454,7 +6454,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             239,
-            457,
+            441,
             32,
             48
           ]
@@ -6471,7 +6471,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             273,
-            457,
+            441,
             32,
             48
           ]
@@ -6488,7 +6488,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             307,
-            457,
+            441,
             32,
             48
           ]
@@ -6505,7 +6505,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             341,
-            457,
+            441,
             32,
             48
           ]
@@ -6522,7 +6522,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             375,
-            457,
+            441,
             32,
             48
           ]
@@ -6539,7 +6539,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             409,
-            457,
+            441,
             32,
             48
           ]
@@ -6556,7 +6556,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             443,
-            457,
+            441,
             32,
             48
           ]
@@ -6573,7 +6573,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             477,
-            457,
+            441,
             32,
             48
           ]
@@ -6594,7 +6594,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             511,
-            457,
+            441,
             32,
             32
           ]
@@ -6611,7 +6611,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             545,
-            457,
+            441,
             32,
             32
           ]
@@ -6628,7 +6628,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             579,
-            457,
+            441,
             32,
             32
           ]
@@ -6645,7 +6645,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             613,
-            457,
+            441,
             32,
             32
           ]
@@ -6662,7 +6662,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             647,
-            457,
+            441,
             32,
             32
           ]
@@ -6679,7 +6679,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             681,
-            457,
+            441,
             32,
             32
           ]
@@ -6696,7 +6696,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             715,
-            457,
+            441,
             32,
             32
           ]
@@ -6717,7 +6717,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             749,
-            457,
+            441,
             32,
             32
           ]
@@ -6734,7 +6734,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             783,
-            457,
+            441,
             32,
             32
           ]
@@ -6751,7 +6751,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             817,
-            457,
+            441,
             32,
             32
           ]
@@ -6768,7 +6768,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             851,
-            457,
+            441,
             32,
             32
           ]
@@ -6789,7 +6789,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             885,
-            457,
+            441,
             64,
             32
           ]
@@ -6806,7 +6806,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             951,
-            457,
+            441,
             64,
             32
           ]
@@ -6823,7 +6823,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             1,
-            507,
+            491,
             64,
             32
           ]
@@ -6840,7 +6840,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             67,
-            507,
+            491,
             64,
             32
           ]
@@ -6857,7 +6857,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             133,
-            507,
+            491,
             64,
             32
           ]
@@ -6874,7 +6874,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             199,
-            507,
+            491,
             64,
             32
           ]
@@ -6891,7 +6891,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             265,
-            507,
+            491,
             64,
             32
           ]
@@ -6908,7 +6908,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             331,
-            507,
+            491,
             64,
             32
           ]
@@ -6925,7 +6925,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             397,
-            507,
+            491,
             64,
             32
           ]
@@ -6942,7 +6942,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             463,
-            507,
+            491,
             64,
             32
           ]
@@ -6959,7 +6959,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             529,
-            507,
+            491,
             64,
             32
           ]
@@ -6976,7 +6976,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             595,
-            507,
+            491,
             64,
             32
           ]
@@ -6993,7 +6993,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             661,
-            507,
+            491,
             64,
             32
           ]
@@ -7010,7 +7010,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             727,
-            507,
+            491,
             64,
             32
           ]
@@ -7027,7 +7027,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             793,
-            507,
+            491,
             64,
             32
           ]
@@ -7048,7 +7048,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             859,
-            507,
+            491,
             32,
             32
           ]
@@ -7065,7 +7065,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             893,
-            507,
+            491,
             32,
             32
           ]
@@ -7082,7 +7082,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             927,
-            507,
+            491,
             32,
             32
           ]
@@ -7099,7 +7099,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             961,
-            507,
+            491,
             32,
             32
           ]
@@ -7116,7 +7116,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             1,
-            541,
+            525,
             32,
             32
           ]
@@ -7133,7 +7133,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             35,
-            541,
+            525,
             32,
             32
           ]
@@ -7150,7 +7150,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             69,
-            541,
+            525,
             32,
             32
           ]
@@ -7167,7 +7167,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             103,
-            541,
+            525,
             32,
             32
           ]
@@ -7184,7 +7184,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             137,
-            541,
+            525,
             32,
             32
           ]
@@ -7201,7 +7201,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             171,
-            541,
+            525,
             32,
             32
           ]
@@ -7218,7 +7218,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             205,
-            541,
+            525,
             32,
             32
           ]
@@ -7239,7 +7239,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             239,
-            541,
+            525,
             32,
             32
           ]
@@ -7260,7 +7260,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             273,
-            541,
+            525,
             64,
             32
           ]
@@ -7277,7 +7277,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             339,
-            541,
+            525,
             64,
             32
           ]
@@ -7294,7 +7294,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             405,
-            541,
+            525,
             64,
             32
           ]
@@ -7311,7 +7311,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             471,
-            541,
+            525,
             64,
             32
           ]
@@ -7328,7 +7328,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             537,
-            541,
+            525,
             64,
             32
           ]
@@ -7345,7 +7345,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             603,
-            541,
+            525,
             64,
             32
           ]
@@ -7362,7 +7362,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             669,
-            541,
+            525,
             64,
             32
           ]
@@ -7379,7 +7379,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             735,
-            541,
+            525,
             64,
             32
           ]
@@ -7396,7 +7396,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             801,
-            541,
+            525,
             64,
             32
           ]
@@ -7413,7 +7413,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             867,
-            541,
+            525,
             64,
             32
           ]
@@ -7430,7 +7430,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             933,
-            541,
+            525,
             64,
             32
           ]
@@ -7447,7 +7447,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             1,
-            575,
+            559,
             64,
             32
           ]
@@ -7464,7 +7464,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             67,
-            575,
+            559,
             64,
             32
           ]
@@ -7481,7 +7481,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             133,
-            575,
+            559,
             64,
             32
           ]
@@ -7498,7 +7498,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             199,
-            575,
+            559,
             64,
             32
           ]
@@ -7515,7 +7515,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             265,
-            575,
+            559,
             64,
             32
           ]
@@ -7532,7 +7532,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             331,
-            575,
+            559,
             64,
             32
           ]
@@ -7549,7 +7549,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             397,
-            575,
+            559,
             64,
             32
           ]
@@ -7566,7 +7566,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             463,
-            575,
+            559,
             64,
             32
           ]
@@ -7583,7 +7583,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             529,
-            575,
+            559,
             64,
             32
           ]
@@ -7600,7 +7600,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             595,
-            575,
+            559,
             64,
             32
           ]
@@ -7617,7 +7617,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             661,
-            575,
+            559,
             64,
             32
           ]
@@ -7634,7 +7634,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             727,
-            575,
+            559,
             64,
             32
           ]
@@ -7651,7 +7651,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             793,
-            575,
+            559,
             64,
             32
           ]
@@ -7668,7 +7668,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             859,
-            575,
+            559,
             64,
             32
           ]
@@ -7685,7 +7685,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             925,
-            575,
+            559,
             64,
             32
           ]
@@ -7702,7 +7702,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             1,
-            609,
+            593,
             64,
             32
           ]
@@ -7719,7 +7719,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             67,
-            609,
+            593,
             64,
             32
           ]
@@ -7736,7 +7736,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             133,
-            609,
+            593,
             64,
             32
           ]
@@ -7753,7 +7753,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             199,
-            609,
+            593,
             64,
             32
           ]
@@ -7770,7 +7770,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             265,
-            609,
+            593,
             64,
             32
           ]
@@ -7787,7 +7787,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             331,
-            609,
+            593,
             64,
             32
           ]
@@ -7804,7 +7804,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             397,
-            609,
+            593,
             64,
             32
           ]
@@ -7821,7 +7821,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             463,
-            609,
+            593,
             64,
             32
           ]
@@ -7838,7 +7838,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             529,
-            609,
+            593,
             64,
             32
           ]
@@ -7855,7 +7855,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             595,
-            609,
+            593,
             64,
             32
           ]
@@ -7872,7 +7872,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             661,
-            609,
+            593,
             64,
             32
           ]
@@ -7889,7 +7889,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             727,
-            609,
+            593,
             64,
             32
           ]
@@ -7906,7 +7906,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             793,
-            609,
+            593,
             64,
             32
           ]
@@ -7923,7 +7923,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             859,
-            609,
+            593,
             64,
             32
           ]
@@ -7940,7 +7940,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             925,
-            609,
+            593,
             64,
             32
           ]
@@ -7957,7 +7957,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             1,
-            643,
+            627,
             64,
             32
           ]
@@ -7974,7 +7974,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             67,
-            643,
+            627,
             64,
             32
           ]
@@ -7991,7 +7991,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             133,
-            643,
+            627,
             64,
             32
           ]
@@ -8008,7 +8008,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             199,
-            643,
+            627,
             64,
             32
           ]
@@ -8025,7 +8025,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             265,
-            643,
+            627,
             64,
             32
           ]
@@ -8042,7 +8042,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             331,
-            643,
+            627,
             64,
             32
           ]
@@ -8059,7 +8059,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             397,
-            643,
+            627,
             64,
             32
           ]
@@ -8076,7 +8076,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             463,
-            643,
+            627,
             64,
             32
           ]
@@ -8093,7 +8093,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             529,
-            643,
+            627,
             64,
             32
           ]
@@ -8110,7 +8110,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             595,
-            643,
+            627,
             64,
             32
           ]
@@ -8127,7 +8127,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             661,
-            643,
+            627,
             64,
             32
           ]
@@ -8144,7 +8144,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             727,
-            643,
+            627,
             64,
             32
           ]
@@ -8161,7 +8161,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             793,
-            643,
+            627,
             64,
             32
           ]
@@ -8178,7 +8178,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             859,
-            643,
+            627,
             64,
             32
           ]
@@ -8195,7 +8195,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             925,
-            643,
+            627,
             64,
             32
           ]
@@ -8212,7 +8212,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             1,
-            677,
+            661,
             64,
             32
           ]
@@ -8229,7 +8229,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             67,
-            677,
+            661,
             64,
             32
           ]
@@ -8246,7 +8246,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             133,
-            677,
+            661,
             64,
             32
           ]
@@ -8263,7 +8263,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             199,
-            677,
+            661,
             64,
             32
           ]
@@ -8280,7 +8280,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             265,
-            677,
+            661,
             64,
             32
           ]
@@ -8297,7 +8297,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             331,
-            677,
+            661,
             64,
             32
           ]
@@ -8314,7 +8314,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             397,
-            677,
+            661,
             64,
             32
           ]
@@ -8331,7 +8331,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             463,
-            677,
+            661,
             64,
             32
           ]
@@ -8348,7 +8348,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             529,
-            677,
+            661,
             64,
             32
           ]
@@ -8365,7 +8365,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             595,
-            677,
+            661,
             64,
             32
           ]
@@ -8382,7 +8382,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             661,
-            677,
+            661,
             64,
             32
           ]
@@ -8399,7 +8399,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             727,
-            677,
+            661,
             64,
             32
           ]
@@ -8416,7 +8416,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             793,
-            677,
+            661,
             64,
             32
           ]
@@ -8433,7 +8433,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             859,
-            677,
+            661,
             64,
             32
           ]
@@ -8450,7 +8450,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             925,
-            677,
+            661,
             64,
             32
           ]
@@ -8467,7 +8467,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             1,
-            711,
+            695,
             64,
             32
           ]
@@ -8484,7 +8484,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             67,
-            711,
+            695,
             64,
             32
           ]
@@ -8501,7 +8501,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             133,
-            711,
+            695,
             64,
             32
           ]
@@ -8518,7 +8518,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             199,
-            711,
+            695,
             64,
             32
           ]
@@ -8535,7 +8535,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             265,
-            711,
+            695,
             64,
             32
           ]
@@ -8552,7 +8552,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             331,
-            711,
+            695,
             64,
             32
           ]
@@ -8569,7 +8569,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             397,
-            711,
+            695,
             64,
             32
           ]
@@ -8586,7 +8586,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             463,
-            711,
+            695,
             64,
             32
           ]
@@ -8603,7 +8603,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             529,
-            711,
+            695,
             64,
             32
           ]
@@ -8620,7 +8620,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             595,
-            711,
+            695,
             64,
             32
           ]
@@ -8637,7 +8637,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             661,
-            711,
+            695,
             64,
             32
           ]
@@ -8654,7 +8654,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             727,
-            711,
+            695,
             64,
             32
           ]
@@ -8671,7 +8671,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             793,
-            711,
+            695,
             64,
             32
           ]
@@ -8692,7 +8692,7 @@
           "atlas": "atlas_00.png",
           "rect": [
             859,
-            711,
+            695,
             32,
             32
           ]
@@ -10886,10 +10886,10 @@
       "price": 100,
       "grip": [
         16,
-        45
+        31
       ],
       "attack": "chop_attack",
-      "y_up": 9,
+      "y_up": 6,
       "item_id": 1701,
       "equip_type": 2,
       "is_unique": false,
@@ -10904,10 +10904,10 @@
       "price": 100,
       "grip": [
         16,
-        44
+        31
       ],
       "attack": "chop_attack",
-      "y_up": 7,
+      "y_up": 6,
       "item_id": 1702,
       "equip_type": 2,
       "is_unique": false,
@@ -10922,10 +10922,10 @@
       "price": 100,
       "grip": [
         16,
-        44
+        32
       ],
       "attack": "chop_attack",
-      "y_up": 7,
+      "y_up": 6,
       "item_id": 1703,
       "equip_type": 2,
       "is_unique": false,
@@ -10940,10 +10940,10 @@
       "price": 100,
       "grip": [
         16,
-        45
+        32
       ],
       "attack": "chop_attack",
-      "y_up": 7,
+      "y_up": 6,
       "item_id": 1704,
       "equip_type": 2,
       "is_unique": false,
@@ -10958,10 +10958,10 @@
       "price": 100,
       "grip": [
         16,
-        44
+        32
       ],
       "attack": "chop_attack",
-      "y_up": 7,
+      "y_up": 6,
       "item_id": 1705,
       "equip_type": 2,
       "is_unique": false,
@@ -10976,10 +10976,10 @@
       "price": 100,
       "grip": [
         16,
-        44
+        31
       ],
       "attack": "chop_attack",
-      "y_up": 7,
+      "y_up": 6,
       "item_id": 1706,
       "equip_type": 2,
       "is_unique": false,
@@ -10994,10 +10994,10 @@
       "price": 100,
       "grip": [
         16,
-        44
+        33
       ],
       "attack": "chop_attack",
-      "y_up": 7,
+      "y_up": 6,
       "item_id": 1707,
       "equip_type": 2,
       "is_unique": false,
@@ -11012,7 +11012,7 @@
       "price": 100,
       "grip": [
         16,
-        42
+        32
       ],
       "attack": "chop_attack",
       "y_up": 6,
@@ -11030,10 +11030,10 @@
       "price": 100,
       "grip": [
         16,
-        46
+        31
       ],
       "attack": "chop_attack",
-      "y_up": 9,
+      "y_up": 6,
       "item_id": 1709,
       "equip_type": 2,
       "is_unique": true,
@@ -11048,10 +11048,10 @@
       "price": 100,
       "grip": [
         16,
-        44
+        32
       ],
       "attack": "chop_attack",
-      "y_up": 8,
+      "y_up": 6,
       "item_id": 1710,
       "equip_type": 2,
       "is_unique": true,
@@ -11066,7 +11066,7 @@
       "price": 100,
       "grip": [
         16,
-        34
+        33
       ],
       "attack": "thrust_attack",
       "y_up": 6,
@@ -11102,7 +11102,7 @@
       "price": 100,
       "grip": [
         16,
-        32
+        31
       ],
       "attack": "thrust_attack",
       "y_up": 6,
@@ -11138,7 +11138,7 @@
       "price": 100,
       "grip": [
         16,
-        31
+        32
       ],
       "attack": "thrust_attack",
       "y_up": 6,
@@ -11156,7 +11156,7 @@
       "price": 100,
       "grip": [
         16,
-        32
+        31
       ],
       "attack": "thrust_attack",
       "y_up": 6,
@@ -11174,7 +11174,7 @@
       "price": 100,
       "grip": [
         16,
-        32
+        33
       ],
       "attack": "thrust_attack",
       "y_up": 6,
@@ -11246,7 +11246,7 @@
       "price": 100,
       "grip": [
         16,
-        31
+        32
       ],
       "attack": "thrust_attack",
       "y_up": 6,
@@ -11282,7 +11282,7 @@
       "price": 100,
       "grip": [
         16,
-        31
+        32
       ],
       "attack": "thrust_attack",
       "y_up": 6,

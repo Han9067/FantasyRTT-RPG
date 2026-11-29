@@ -119,7 +119,7 @@ func run() -> void:
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	assert(game.game_version == "0.0.93")
+	assert(game.game_version == "0.0.94")
 	for item: Dictionary in Art.data().weapon_items.values():
 		assert(item.price == 100)
 		assert(item["is_unique"] is bool)
@@ -333,7 +333,7 @@ func verify_equipment(catalog: Dictionary) -> void:
 	var two_spear_offsets := [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
 	for index in range(two_spear_offsets.size()):
 		expected_offsets["two_spear/%d" % (index + 1)] = two_spear_offsets[index]
-	var two_polearm_offsets := [9, 7, 7, 7, 7, 7, 7, 6, 9, 8]
+	var two_polearm_offsets := [6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
 	for index in range(two_polearm_offsets.size()):
 		expected_offsets["two_polearm/%d" % (index + 1)] = two_polearm_offsets[index]
 	var two_sword_offsets := [13, 13, 13, 14, 13, 14, 14, 14, 14, 14, 13, 13, 12, 14, 13, 14, 14, 14, 15, 14]
