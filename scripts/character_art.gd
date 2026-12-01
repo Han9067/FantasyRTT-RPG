@@ -6,7 +6,6 @@ const FRAME_SIZE := Vector2i(136, 104)
 const PREVIEW_REGION := Rect2i(0, 0, 136, 104)
 const PREVIEW_SCALE := 3
 const PRIMARY_WEAPON_PIVOT := Vector2(0.5, 0.5)
-const SHIELD_WEAPON_PIVOT := Vector2(0.5, 1.0)
 const ARCHER_BOW := "bow/1"
 const BOW_OFFHAND_CENTER := Vector2i(4, -2)
 const BOW_HOLD_OFFSET := Vector2i(0, 2)
@@ -72,7 +71,7 @@ static func infantry_appearance(allied: bool, variant: int) -> Dictionary:
 	config.helmet = data().infantry_helmet
 	config.equipped_weapon = "one_sword/1"
 	config.offhand = data().secondary_types.find("one_shield")
-	config.offhand_item = data().melee_groups.one_shield.find("one_shield/27")
+	config.offhand_item = data().melee_groups.one_shield.find("one_shield/3")
 	return config
 
 static func archer_appearance(allied: bool, variant: int) -> Dictionary:
@@ -258,8 +257,7 @@ static func weapon_position(config: Dictionary, animation: String, frame: int) -
 		# Use the same pixel-center rotation as the hand and Image.rotate_90.
 		var pivot := Vector2i(Vector2(size) * PRIMARY_WEAPON_PIVOT)
 		return weapon_anchor(config, animation, frame) - rotated_point(pivot, size, current_pose.rotation)
-	var pivot := SHIELD_WEAPON_PIVOT if weapon.family == "one_shield" else PRIMARY_WEAPON_PIVOT
-	return weapon_anchor(config, animation, frame) - weapon_pivot_offset(size, current_pose.rotation, pivot)
+	return weapon_anchor(config, animation, frame) - weapon_pivot_offset(size, current_pose.rotation, PRIMARY_WEAPON_PIVOT)
 
 static func weapon_pivot_offset(size: Vector2i, turns: int, normalized_pivot := PRIMARY_WEAPON_PIVOT) -> Vector2i:
 	# Rotate the original image-boundary pivot with the art, not the rotated AABB's bottom.

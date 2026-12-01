@@ -173,7 +173,10 @@ def build(source=SOURCE, dest=DEST):
                 catalog['ranged_groups'][family] = []
             for index, slot in enumerate(slots):
                 equipment_id = f"{folder.name}/{slot['id']}" if melee or family == 'bow' else slot['name']
-                if folder.name == 'one_axe':
+                if folder.name == 'one_shield':
+                    width, height = slot['size']
+                    grip = [width // 2, height // 2]
+                elif folder.name == 'one_axe':
                     # The secondary slot takes a source pixel as its grip. Match the primary pivot and sheet Y.
                     width, height = slot['size']
                     grip = [width // 2, height // 2 + offsets.get(equipment_id, 0)]

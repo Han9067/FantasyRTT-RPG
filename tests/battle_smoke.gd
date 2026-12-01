@@ -63,7 +63,7 @@ func check_infantry(map: BattleMap) -> void:
 		assert(Art.data().body_ids[config.body] == ("tunic_blue" if allied else "tunic_red"))
 		assert(Art.data().sheets[config.helmet].slots[0].name == "metal_20")
 		assert(config.hair == 0 and Art.equipped_weapon(config).id == "one_sword/1")
-		assert(Art.equipped_offhand(config).id == "one_shield/27")
+		assert(Art.equipped_offhand(config).id == "one_shield/3")
 		var helmeted := Art.compose(config)
 		config.hair = 7
 		assert(Art.compose(config).get_data() == helmeted.get_data())

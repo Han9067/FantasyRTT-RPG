@@ -154,6 +154,21 @@ func run() -> void:
 	game.apply_preset(0)
 	assert(Art.equipped_weapon(game.appearance).id == "bow/1")
 	assert(Art.equipped_weapon(game.preset_store.get_appearance(0)).id == "crossbow_03")
+	# Old shield records store a zero-based position in the original 48-item list.
+	var old_shield := Art.defaults()
+	old_shield.offhand = Art.data().secondary_types.find("one_shield")
+	data.set_value("presets", "version", 1)
+	old_shield.offhand_item = 37
+	data.set_value("presets", "0", old_shield.duplicate())
+	old_shield.offhand_item = 26
+	data.set_value("presets", "1", old_shield.duplicate())
+	assert(data.save(path) == OK)
+	restored = Store.new(path)
+	assert(Art.equipped_offhand(restored.get_appearance(0)).id == "one_shield/3")
+	assert(Art.equipped_offhand(restored.get_appearance(1)).is_empty())
+	assert(restored.save_appearance(0, restored.get_appearance(0)) == OK)
+	restored = Store.new(path)
+	assert(Art.equipped_offhand(restored.get_appearance(0)).id == "one_shield/3")
 	DirAccess.remove_absolute(path)
 	print("PASS: three disabled empty slots, square popup choices, disk reload, independent appearance/weapon presets, unchanged personal details, preview/dependency refresh, isolated overwrite, cancel/screen cleanup and world continuity")
 	quit()

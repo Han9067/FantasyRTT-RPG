@@ -31,7 +31,7 @@ func run() -> void:
 			assert(original.get_data() == Art.part_image(path, i).get_data(), "Atlas/import changed source pixels")
 			assert(Rect2i(Vector2i.ZERO, Art.atlas_image(slot.atlas).get_size()).encloses(Art.part_rect(path, i)))
 			part_count += 1
-	assert(part_count == 501)
+	assert(part_count == 460)
 	for sheet in catalog.bodies:
 		var slots: Array = catalog.sheets[sheet].slots
 		assert(slots.size() == 8)
@@ -42,7 +42,7 @@ func run() -> void:
 	assert(Art.count(config, "body") == 13)
 	assert(Art.count(config, "hair") == 8 and Art.count(config, "hair_color") == 6)
 	assert(Art.count(config, "weapon") == 10 and Art.count(config, "offhand") == 5)
-	assert(catalog.weapon_items.size() == 166)
+	assert(catalog.weapon_items.size() == 125)
 	assert(not catalog.primary_types.has("one_shield"))
 	assert(catalog.secondary_types == ["one_axe", "one_blunt", "one_shield", "one_sword"])
 	assert(Art.PRIMARY_WEAPON_PIVOT == Vector2(0.5,0.5))
@@ -119,7 +119,7 @@ func run() -> void:
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	assert(game.game_version == "0.0.95")
+	assert(game.game_version == "0.0.96")
 	for item: Dictionary in Art.data().weapon_items.values():
 		assert(item.price == 100)
 		assert(item["is_unique"] is bool)
@@ -200,12 +200,12 @@ func run() -> void:
 	game.change_part("offhand_item", 1)
 	assert(Art.equipped_offhand(game.appearance).id == "one_shield/2")
 	var expected_shields := []
-	for number in range(1, 49):
+	for number in range(1, 8):
 		expected_shields.append(number)
 	for direction in [1, -1]:
 		for step in range(expected_shields.size()):
 			var expected: int = expected_shields[posmod(1 + step * direction, expected_shields.size())]
-			assert(game.part_controls.offhand_item.number.text == "%d/48" % expected and game.part_controls.offhand_item.title.text == "방패")
+			assert(game.part_controls.offhand_item.number.text == "%d/7" % expected and game.part_controls.offhand_item.title.text == "방패")
 			assert(Art.equipped_offhand(game.appearance).id == "one_shield/%d" % expected)
 			game.change_part("offhand_item", direction)
 	assert(previous_frame != game.character_frames.get_frame_texture("idle",0).get_image().get_data())
@@ -259,7 +259,7 @@ func run() -> void:
 		assert(game.player_age == 40 and game.player_name == "파츠 테스트")
 	for old in ["assets/characters", "assets/adventurers", "assets/adventurers_side", "tests/fixtures", "tools/references"]:
 		assert(not DirAccess.dir_exists_absolute("res://" + old))
-	print("PASS: 501 loose parts match their atlas pixels; two weapon slots; 9 selectors; original GIF six-frame/100ms attack, fixed body, left follow-through, trail alignment and two-column scroll-free layout; skin-matched hands; unclipped animations and world entry continuity")
+	print("PASS: 460 loose parts match their atlas pixels; two weapon slots; 9 selectors; original GIF six-frame/100ms attack, fixed body, left follow-through, trail alignment and two-column scroll-free layout; skin-matched hands; unclipped animations and world entry continuity")
 	quit()
 
 func verify_dual_axes() -> void:
@@ -304,7 +304,8 @@ func verify_shield_layers() -> void:
 			for index in range(Art.count(config, "offhand_item")):
 				config.offhand_item = index
 				var shield := Art.equipped_offhand(config)
-				var grip := Vector2i(shield.grip[0], shield.grip[1])
+				var grip := Art.part_rect(shield.sheet, shield.slot).size / 2
+				assert(Vector2i(shield.grip[0], shield.grip[1]) == grip)
 				var expected := Image.create(Art.FRAME_SIZE.x, Art.FRAME_SIZE.y, false, Image.FORMAT_RGBA8)
 				Art.paste(expected, Art.human_data().hand, config.skin, pose.free_hand)
 				Art.paste(expected, shield.sheet, shield.slot, pose.free_hand + Vector2i(8, 8) - grip)
@@ -454,7 +455,7 @@ func verify_equipment(catalog: Dictionary) -> void:
 						if pose.rotation == 0:
 							assert(position == pose.grip - contact, "Idle/walk placement must remain unchanged")
 					else:
-						var pivot := Vector2(0.5, 1.0) if weapon.family == "one_shield" else Vector2(0.5, 0.5)
+						var pivot := Vector2(0.5, 0.5)
 						assert(position + Art.weapon_pivot_offset(source.get_size(),pose.rotation,pivot) == Art.weapon_anchor(config,animation,f))
 				if animation == "attack":
 					var reference: Dictionary = catalog.attack_references[weapon.attack]

@@ -4500,7 +4500,7 @@
         {
           "name": "1",
           "source": "sprites/weapons/melee/one_shield/1.png",
-          "sha256": "3297e071abf1d436f94b2a43f7096d25a56d0e4b9544215f15f02fe6d2ef66b8",
+          "sha256": "df54bc53c0bff6e4021b79135c0d5b7f608b61543aa5f8437d66ac3ac8bb414f",
           "size": [
             32,
             32
@@ -4517,7 +4517,7 @@
         {
           "name": "2",
           "source": "sprites/weapons/melee/one_shield/2.png",
-          "sha256": "ffe6fd0e4ed756bf7cc8db612ee790dbc62f4a3b180295044c08094bbbf48092",
+          "sha256": "81c73006fc7715be2d06463c22f55478a80bd8a9d828b3c74d5d04dc13f24db2",
           "size": [
             32,
             32
@@ -4534,7 +4534,7 @@
         {
           "name": "3",
           "source": "sprites/weapons/melee/one_shield/3.png",
-          "sha256": "a6ed866845a27c01b6c001783df9b3924ed20b41dc03fd10db3152cd6f3d6531",
+          "sha256": "d311d99e1eadc4a741ebdc86b4fef2c192db6ba892260fe3399bea7c483f07ca",
           "size": [
             32,
             32
@@ -4551,7 +4551,7 @@
         {
           "name": "4",
           "source": "sprites/weapons/melee/one_shield/4.png",
-          "sha256": "2fb19a0dbedf7807bbcd4e9d553aa60e77d26677d24954ab43836979e970b449",
+          "sha256": "798ec9eb4b1f1a709c5546b159af6de838c24f0ebb10e36e1a19120b390b9560",
           "size": [
             32,
             32
@@ -4568,7 +4568,7 @@
         {
           "name": "5",
           "source": "sprites/weapons/melee/one_shield/5.png",
-          "sha256": "dc86ef0e93d7bdf81f358c7aced67a6bc8756d731abb34b17b18c8b4188fa220",
+          "sha256": "2b3b394be711933bd49fe16f72014f1ffc201610ce6bba5cd8a467ffe3983410",
           "size": [
             32,
             32
@@ -4585,7 +4585,7 @@
         {
           "name": "6",
           "source": "sprites/weapons/melee/one_shield/6.png",
-          "sha256": "e4ac6ed9e578416742a240c7e476a35e062bac634fa6d27aeaecc2382eaf9cbe",
+          "sha256": "009213600dff4c8b511950e3e1852cf637987b7b3c189740e88c27b1384333a6",
           "size": [
             32,
             32
@@ -4602,7 +4602,7 @@
         {
           "name": "7",
           "source": "sprites/weapons/melee/one_shield/7.png",
-          "sha256": "50d8d808f1b37e2a76e81b0fe38bab21579257cf9948a2cb54509c4c4296f645",
+          "sha256": "b9e1a269ae2ca55becc792458d8336e2fe569b39020f54aa09b1f5453ecf583b",
           "size": [
             32,
             32
@@ -4612,703 +4612,6 @@
           "rect": [
             681,
             273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "8",
-          "source": "sprites/weapons/melee/one_shield/8.png",
-          "sha256": "381c54a49616eb4bf696c6cbef0c295e5a5bddb13a7f258910569b2c9da81244",
-          "size": [
-            32,
-            32
-          ],
-          "id": 8,
-          "atlas": "atlas_00.png",
-          "rect": [
-            715,
-            273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "9",
-          "source": "sprites/weapons/melee/one_shield/9.png",
-          "sha256": "2c9ac1d4a5e433b7405179c6b591d05d4169fc5741e21cbbade08a263636be18",
-          "size": [
-            32,
-            32
-          ],
-          "id": 9,
-          "atlas": "atlas_00.png",
-          "rect": [
-            749,
-            273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "10",
-          "source": "sprites/weapons/melee/one_shield/10.png",
-          "sha256": "69a56913f6a7952c5a3020ad63845719503aa264f617d88a6c2f5a107bead537",
-          "size": [
-            32,
-            32
-          ],
-          "id": 10,
-          "atlas": "atlas_00.png",
-          "rect": [
-            783,
-            273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "11",
-          "source": "sprites/weapons/melee/one_shield/11.png",
-          "sha256": "5742f42b8322819c82991c733d79324ea19d747a80ff8be67ba2498dc1180893",
-          "size": [
-            32,
-            32
-          ],
-          "id": 11,
-          "atlas": "atlas_00.png",
-          "rect": [
-            817,
-            273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "12",
-          "source": "sprites/weapons/melee/one_shield/12.png",
-          "sha256": "1460956f501ae947ff766ab1fa4790226ae37893955ed512fabba895674cc8a9",
-          "size": [
-            32,
-            32
-          ],
-          "id": 12,
-          "atlas": "atlas_00.png",
-          "rect": [
-            851,
-            273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "13",
-          "source": "sprites/weapons/melee/one_shield/13.png",
-          "sha256": "2c5b296c519f11d14bf946ab42b17d64b4b032e3a1c6bea98f92730885ef24ae",
-          "size": [
-            32,
-            32
-          ],
-          "id": 13,
-          "atlas": "atlas_00.png",
-          "rect": [
-            885,
-            273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "14",
-          "source": "sprites/weapons/melee/one_shield/14.png",
-          "sha256": "77b49a3c4f4eee7e45ead76a0377edd002ec6db5d8e5b6d345e5303aa888e31b",
-          "size": [
-            32,
-            32
-          ],
-          "id": 14,
-          "atlas": "atlas_00.png",
-          "rect": [
-            919,
-            273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "15",
-          "source": "sprites/weapons/melee/one_shield/15.png",
-          "sha256": "83b61921032a8df78be636ef113850c9281fcc308bbde19bd1a2270c3f86a4c3",
-          "size": [
-            32,
-            32
-          ],
-          "id": 15,
-          "atlas": "atlas_00.png",
-          "rect": [
-            953,
-            273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "16",
-          "source": "sprites/weapons/melee/one_shield/16.png",
-          "sha256": "bbe399e94502d9c6fd03659314fe365f9a6873baee66176d4ed1cb32f9bbbed1",
-          "size": [
-            32,
-            32
-          ],
-          "id": 16,
-          "atlas": "atlas_00.png",
-          "rect": [
-            987,
-            273,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "17",
-          "source": "sprites/weapons/melee/one_shield/17.png",
-          "sha256": "09a8261b18d2ccfa6bb14524887dbff4e0bee175bda4f8cfad290cbc5090936d",
-          "size": [
-            32,
-            32
-          ],
-          "id": 17,
-          "atlas": "atlas_00.png",
-          "rect": [
-            1,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "18",
-          "source": "sprites/weapons/melee/one_shield/18.png",
-          "sha256": "ada1f90b7487be0549203a583d618fc30650a9bfdc56445f0d1ee54808ecb674",
-          "size": [
-            32,
-            32
-          ],
-          "id": 18,
-          "atlas": "atlas_00.png",
-          "rect": [
-            35,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "19",
-          "source": "sprites/weapons/melee/one_shield/19.png",
-          "sha256": "3e3ac70723a9483e393bc7d3b4be7095d9cdedbcb9809dd77ff1e6daf1f87ecb",
-          "size": [
-            32,
-            32
-          ],
-          "id": 19,
-          "atlas": "atlas_00.png",
-          "rect": [
-            69,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "20",
-          "source": "sprites/weapons/melee/one_shield/20.png",
-          "sha256": "af06de397c6442098be8faffe38d2d85ab2bbb31e47dd675d573c9c0eaa759e9",
-          "size": [
-            32,
-            32
-          ],
-          "id": 20,
-          "atlas": "atlas_00.png",
-          "rect": [
-            103,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "21",
-          "source": "sprites/weapons/melee/one_shield/21.png",
-          "sha256": "351577a83e1eaa738548a8efce1e03d51e8be4d2477c447f5993575d9b8ae3dc",
-          "size": [
-            32,
-            32
-          ],
-          "id": 21,
-          "atlas": "atlas_00.png",
-          "rect": [
-            137,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "22",
-          "source": "sprites/weapons/melee/one_shield/22.png",
-          "sha256": "ded79b3e54fc41249991698c5bd7952beac71ee02d711e00d9c87d55df284ef7",
-          "size": [
-            32,
-            32
-          ],
-          "id": 22,
-          "atlas": "atlas_00.png",
-          "rect": [
-            171,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "23",
-          "source": "sprites/weapons/melee/one_shield/23.png",
-          "sha256": "9e997fd20c91f9d2c4fd0f3f773b9e439fa5a55038b44012f66f1fe7e2533028",
-          "size": [
-            32,
-            32
-          ],
-          "id": 23,
-          "atlas": "atlas_00.png",
-          "rect": [
-            205,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "24",
-          "source": "sprites/weapons/melee/one_shield/24.png",
-          "sha256": "ffe28b0522070393accd15bd8f0021cd84b1021d524196b272ab3f4ccce220bc",
-          "size": [
-            32,
-            32
-          ],
-          "id": 24,
-          "atlas": "atlas_00.png",
-          "rect": [
-            239,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "25",
-          "source": "sprites/weapons/melee/one_shield/25.png",
-          "sha256": "48a58438a0f5b3ffbd28f24eb5ea088073bd7eb19152e84f989e452aaca2fd57",
-          "size": [
-            32,
-            32
-          ],
-          "id": 25,
-          "atlas": "atlas_00.png",
-          "rect": [
-            273,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "26",
-          "source": "sprites/weapons/melee/one_shield/26.png",
-          "sha256": "b9166338e71191f26bdd67a2ffbd23aa43e3f7b80bb092d11f14dcb77d7d66a5",
-          "size": [
-            32,
-            32
-          ],
-          "id": 26,
-          "atlas": "atlas_00.png",
-          "rect": [
-            307,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "27",
-          "source": "sprites/weapons/melee/one_shield/27.png",
-          "sha256": "8d8ca711cba7cefb74282735a2b0a434b0846a514fc79bad10828f1457ed2eec",
-          "size": [
-            32,
-            32
-          ],
-          "id": 27,
-          "atlas": "atlas_00.png",
-          "rect": [
-            341,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "28",
-          "source": "sprites/weapons/melee/one_shield/28.png",
-          "sha256": "da15d1af0c8b5242c77e324e3c2cc1e1d457cf957b6aa7139e8595feec7f1c2d",
-          "size": [
-            32,
-            32
-          ],
-          "id": 28,
-          "atlas": "atlas_00.png",
-          "rect": [
-            375,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "29",
-          "source": "sprites/weapons/melee/one_shield/29.png",
-          "sha256": "9bceac36b2a6a4a8ca2c80f8e6833e90e8bd96ba3fb4c620dc7b604c11b39a34",
-          "size": [
-            32,
-            32
-          ],
-          "id": 29,
-          "atlas": "atlas_00.png",
-          "rect": [
-            409,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "30",
-          "source": "sprites/weapons/melee/one_shield/30.png",
-          "sha256": "cf20cf28e474db60c089cf59057b3366acad78cb88c7476b2ac76a7b07bb0da4",
-          "size": [
-            32,
-            32
-          ],
-          "id": 30,
-          "atlas": "atlas_00.png",
-          "rect": [
-            443,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "31",
-          "source": "sprites/weapons/melee/one_shield/31.png",
-          "sha256": "257a7b0a4d0937b91be4de1c4d77f84b03c1fcc30ff404bdd00d2fa1603cabe9",
-          "size": [
-            32,
-            32
-          ],
-          "id": 31,
-          "atlas": "atlas_00.png",
-          "rect": [
-            477,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "32",
-          "source": "sprites/weapons/melee/one_shield/32.png",
-          "sha256": "58a82b212d4a4e8356ff9d6b87ff3aabce0594c9a819a3525317cee84454a64b",
-          "size": [
-            32,
-            32
-          ],
-          "id": 32,
-          "atlas": "atlas_00.png",
-          "rect": [
-            511,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "33",
-          "source": "sprites/weapons/melee/one_shield/33.png",
-          "sha256": "b813a76a7db4b1909b6783a679a4cab2d6358bd5ac611abfd38c5c4c306faabc",
-          "size": [
-            32,
-            32
-          ],
-          "id": 33,
-          "atlas": "atlas_00.png",
-          "rect": [
-            545,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "34",
-          "source": "sprites/weapons/melee/one_shield/34.png",
-          "sha256": "a456a84bca1a8a677e20482adce1b851125381020bf12c94cdab44acb892d23d",
-          "size": [
-            32,
-            32
-          ],
-          "id": 34,
-          "atlas": "atlas_00.png",
-          "rect": [
-            579,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "35",
-          "source": "sprites/weapons/melee/one_shield/35.png",
-          "sha256": "c9dc51090dea3e4d258749055b8d979c7c0f69c33d3ec854bdd8cfc7518ba2ae",
-          "size": [
-            32,
-            32
-          ],
-          "id": 35,
-          "atlas": "atlas_00.png",
-          "rect": [
-            613,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "36",
-          "source": "sprites/weapons/melee/one_shield/36.png",
-          "sha256": "178289bb4b81820aeba97cebc3dccedf136332600c35887c73fcc9f8ad409640",
-          "size": [
-            32,
-            32
-          ],
-          "id": 36,
-          "atlas": "atlas_00.png",
-          "rect": [
-            647,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "37",
-          "source": "sprites/weapons/melee/one_shield/37.png",
-          "sha256": "f71e7985a30022bbe19993f52d2716b4c0104cf365ca1f265fb6eede6f9d2c2b",
-          "size": [
-            32,
-            32
-          ],
-          "id": 37,
-          "atlas": "atlas_00.png",
-          "rect": [
-            681,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "38",
-          "source": "sprites/weapons/melee/one_shield/38.png",
-          "sha256": "ab6ff5b54341cf4047781584f1ee0f72efbecefb1b0fa92e40cbcc97c7bcd85b",
-          "size": [
-            32,
-            32
-          ],
-          "id": 38,
-          "atlas": "atlas_00.png",
-          "rect": [
-            715,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "39",
-          "source": "sprites/weapons/melee/one_shield/39.png",
-          "sha256": "85a9a1942e0e8a4c47ea5f7c3d59153aad8014d27b0dc3c37536510b6493da35",
-          "size": [
-            32,
-            32
-          ],
-          "id": 39,
-          "atlas": "atlas_00.png",
-          "rect": [
-            749,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "40",
-          "source": "sprites/weapons/melee/one_shield/40.png",
-          "sha256": "c5d5f60a5864b5e986671f94446df7fa4a8a80e449ee76070ce18dafb45bd1b2",
-          "size": [
-            32,
-            32
-          ],
-          "id": 40,
-          "atlas": "atlas_00.png",
-          "rect": [
-            783,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "41",
-          "source": "sprites/weapons/melee/one_shield/41.png",
-          "sha256": "da357ae145540af7aea56121b7d693794795d9c121278cf0f3773cb89c5728fc",
-          "size": [
-            32,
-            32
-          ],
-          "id": 41,
-          "atlas": "atlas_00.png",
-          "rect": [
-            817,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "42",
-          "source": "sprites/weapons/melee/one_shield/42.png",
-          "sha256": "539f308747f013407b514a4d192262335c880e79113fd05e46daa77688b1d0e2",
-          "size": [
-            32,
-            32
-          ],
-          "id": 42,
-          "atlas": "atlas_00.png",
-          "rect": [
-            851,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "43",
-          "source": "sprites/weapons/melee/one_shield/43.png",
-          "sha256": "859200c4fee7c6e0276f567e8452fa7b2f53091b01ee5e6a6d4d06a26f4e42c4",
-          "size": [
-            32,
-            32
-          ],
-          "id": 43,
-          "atlas": "atlas_00.png",
-          "rect": [
-            885,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "44",
-          "source": "sprites/weapons/melee/one_shield/44.png",
-          "sha256": "9ad3c7340b2913d5370bc863d4f1715b3cae533d50ba7583575424d764140490",
-          "size": [
-            32,
-            32
-          ],
-          "id": 44,
-          "atlas": "atlas_00.png",
-          "rect": [
-            919,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "45",
-          "source": "sprites/weapons/melee/one_shield/45.png",
-          "sha256": "282f50d0a4465fe0d4e7ba930b47ab91e1ed90fb1b2590b0c9fd7ab9897a7685",
-          "size": [
-            32,
-            32
-          ],
-          "id": 45,
-          "atlas": "atlas_00.png",
-          "rect": [
-            953,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "46",
-          "source": "sprites/weapons/melee/one_shield/46.png",
-          "sha256": "8d798a5f4be665fa2a4adfa0e824a110ccaeef3c8d9b91f2e1d2fb5c4502f7e5",
-          "size": [
-            32,
-            32
-          ],
-          "id": 46,
-          "atlas": "atlas_00.png",
-          "rect": [
-            987,
-            307,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "47",
-          "source": "sprites/weapons/melee/one_shield/47.png",
-          "sha256": "214eeffe23bbf6d1b2ec088897f4d28e770999e190e0a9c98ac828e10a1818fb",
-          "size": [
-            32,
-            32
-          ],
-          "id": 47,
-          "atlas": "atlas_00.png",
-          "rect": [
-            1,
-            341,
-            32,
-            32
-          ]
-        },
-        {
-          "name": "48",
-          "source": "sprites/weapons/melee/one_shield/48.png",
-          "sha256": "d3627a536cec88850b825df7fb2652148a0415406e1eadb58529f184318f33c7",
-          "size": [
-            32,
-            32
-          ],
-          "id": 48,
-          "atlas": "atlas_00.png",
-          "rect": [
-            35,
-            341,
             32,
             32
           ]
@@ -5328,8 +4631,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            69,
-            341,
+            715,
+            273,
             32,
             32
           ]
@@ -5345,8 +4648,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            103,
-            341,
+            749,
+            273,
             32,
             32
           ]
@@ -5362,8 +4665,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            137,
-            341,
+            783,
+            273,
             32,
             32
           ]
@@ -5379,8 +4682,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            171,
-            341,
+            817,
+            273,
             32,
             32
           ]
@@ -5396,8 +4699,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            205,
-            341,
+            851,
+            273,
             32,
             32
           ]
@@ -5413,8 +4716,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            239,
-            341,
+            885,
+            273,
             32,
             32
           ]
@@ -5430,8 +4733,8 @@
           "id": 7,
           "atlas": "atlas_00.png",
           "rect": [
+            919,
             273,
-            341,
             32,
             32
           ]
@@ -5447,8 +4750,8 @@
           "id": 8,
           "atlas": "atlas_00.png",
           "rect": [
-            307,
-            341,
+            953,
+            273,
             32,
             32
           ]
@@ -5464,8 +4767,8 @@
           "id": 9,
           "atlas": "atlas_00.png",
           "rect": [
-            341,
-            341,
+            987,
+            273,
             32,
             32
           ]
@@ -5481,8 +4784,8 @@
           "id": 10,
           "atlas": "atlas_00.png",
           "rect": [
-            375,
-            341,
+            1,
+            307,
             32,
             32
           ]
@@ -5498,8 +4801,8 @@
           "id": 11,
           "atlas": "atlas_00.png",
           "rect": [
-            409,
-            341,
+            35,
+            307,
             32,
             32
           ]
@@ -5515,8 +4818,8 @@
           "id": 12,
           "atlas": "atlas_00.png",
           "rect": [
-            443,
-            341,
+            69,
+            307,
             32,
             32
           ]
@@ -5532,8 +4835,8 @@
           "id": 13,
           "atlas": "atlas_00.png",
           "rect": [
-            477,
-            341,
+            103,
+            307,
             32,
             32
           ]
@@ -5549,8 +4852,8 @@
           "id": 14,
           "atlas": "atlas_00.png",
           "rect": [
-            511,
-            341,
+            137,
+            307,
             32,
             32
           ]
@@ -5570,8 +4873,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            545,
-            341,
+            171,
+            307,
             32,
             48
           ]
@@ -5587,8 +4890,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            579,
-            341,
+            205,
+            307,
             32,
             48
           ]
@@ -5604,8 +4907,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            613,
-            341,
+            239,
+            307,
             32,
             48
           ]
@@ -5621,8 +4924,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            647,
-            341,
+            273,
+            307,
             32,
             48
           ]
@@ -5638,8 +4941,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            681,
-            341,
+            307,
+            307,
             32,
             48
           ]
@@ -5655,8 +4958,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            715,
             341,
+            307,
             32,
             48
           ]
@@ -5672,8 +4975,8 @@
           "id": 7,
           "atlas": "atlas_00.png",
           "rect": [
-            749,
-            341,
+            375,
+            307,
             32,
             48
           ]
@@ -5689,8 +4992,8 @@
           "id": 8,
           "atlas": "atlas_00.png",
           "rect": [
-            783,
-            341,
+            409,
+            307,
             32,
             48
           ]
@@ -5706,8 +5009,8 @@
           "id": 9,
           "atlas": "atlas_00.png",
           "rect": [
-            817,
-            341,
+            443,
+            307,
             32,
             48
           ]
@@ -5723,8 +5026,8 @@
           "id": 10,
           "atlas": "atlas_00.png",
           "rect": [
-            851,
-            341,
+            477,
+            307,
             32,
             48
           ]
@@ -5744,8 +5047,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            885,
-            341,
+            511,
+            307,
             32,
             48
           ]
@@ -5761,8 +5064,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            919,
-            341,
+            545,
+            307,
             32,
             48
           ]
@@ -5778,8 +5081,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            953,
-            341,
+            579,
+            307,
             32,
             48
           ]
@@ -5795,8 +5098,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            987,
-            341,
+            613,
+            307,
             32,
             48
           ]
@@ -5812,8 +5115,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            1,
-            391,
+            647,
+            307,
             32,
             48
           ]
@@ -5829,8 +5132,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            35,
-            391,
+            681,
+            307,
             32,
             48
           ]
@@ -5850,8 +5153,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            69,
-            391,
+            715,
+            307,
             32,
             48
           ]
@@ -5867,8 +5170,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            103,
-            391,
+            749,
+            307,
             32,
             48
           ]
@@ -5884,8 +5187,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            137,
-            391,
+            783,
+            307,
             32,
             48
           ]
@@ -5901,8 +5204,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            171,
-            391,
+            817,
+            307,
             32,
             48
           ]
@@ -5918,8 +5221,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            205,
-            391,
+            851,
+            307,
             32,
             48
           ]
@@ -5935,8 +5238,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            239,
-            391,
+            885,
+            307,
             32,
             48
           ]
@@ -5952,8 +5255,8 @@
           "id": 7,
           "atlas": "atlas_00.png",
           "rect": [
-            273,
-            391,
+            919,
+            307,
             32,
             48
           ]
@@ -5969,8 +5272,8 @@
           "id": 8,
           "atlas": "atlas_00.png",
           "rect": [
+            953,
             307,
-            391,
             32,
             48
           ]
@@ -5986,8 +5289,8 @@
           "id": 9,
           "atlas": "atlas_00.png",
           "rect": [
-            341,
-            391,
+            987,
+            307,
             32,
             48
           ]
@@ -6003,8 +5306,8 @@
           "id": 10,
           "atlas": "atlas_00.png",
           "rect": [
-            375,
-            391,
+            1,
+            357,
             32,
             48
           ]
@@ -6024,8 +5327,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            409,
-            391,
+            35,
+            357,
             32,
             48
           ]
@@ -6041,8 +5344,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            443,
-            391,
+            69,
+            357,
             32,
             48
           ]
@@ -6058,8 +5361,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            477,
-            391,
+            103,
+            357,
             32,
             48
           ]
@@ -6075,8 +5378,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            511,
-            391,
+            137,
+            357,
             32,
             48
           ]
@@ -6092,8 +5395,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            545,
-            391,
+            171,
+            357,
             32,
             48
           ]
@@ -6109,8 +5412,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            579,
-            391,
+            205,
+            357,
             32,
             48
           ]
@@ -6126,8 +5429,8 @@
           "id": 7,
           "atlas": "atlas_00.png",
           "rect": [
-            613,
-            391,
+            239,
+            357,
             32,
             48
           ]
@@ -6143,8 +5446,8 @@
           "id": 8,
           "atlas": "atlas_00.png",
           "rect": [
-            647,
-            391,
+            273,
+            357,
             32,
             48
           ]
@@ -6160,8 +5463,8 @@
           "id": 9,
           "atlas": "atlas_00.png",
           "rect": [
-            681,
-            391,
+            307,
+            357,
             32,
             48
           ]
@@ -6177,8 +5480,8 @@
           "id": 10,
           "atlas": "atlas_00.png",
           "rect": [
-            715,
-            391,
+            341,
+            357,
             32,
             48
           ]
@@ -6194,8 +5497,8 @@
           "id": 11,
           "atlas": "atlas_00.png",
           "rect": [
-            749,
-            391,
+            375,
+            357,
             32,
             48
           ]
@@ -6211,8 +5514,8 @@
           "id": 12,
           "atlas": "atlas_00.png",
           "rect": [
-            783,
-            391,
+            409,
+            357,
             32,
             48
           ]
@@ -6228,8 +5531,8 @@
           "id": 13,
           "atlas": "atlas_00.png",
           "rect": [
-            817,
-            391,
+            443,
+            357,
             32,
             48
           ]
@@ -6249,8 +5552,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            851,
-            391,
+            477,
+            357,
             32,
             48
           ]
@@ -6266,8 +5569,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            885,
-            391,
+            511,
+            357,
             32,
             48
           ]
@@ -6283,8 +5586,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            919,
-            391,
+            545,
+            357,
             32,
             48
           ]
@@ -6300,8 +5603,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            953,
-            391,
+            579,
+            357,
             32,
             48
           ]
@@ -6317,8 +5620,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            987,
-            391,
+            613,
+            357,
             32,
             48
           ]
@@ -6334,8 +5637,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            1,
-            441,
+            647,
+            357,
             32,
             48
           ]
@@ -6351,8 +5654,8 @@
           "id": 7,
           "atlas": "atlas_00.png",
           "rect": [
-            35,
-            441,
+            681,
+            357,
             32,
             48
           ]
@@ -6368,8 +5671,8 @@
           "id": 8,
           "atlas": "atlas_00.png",
           "rect": [
-            69,
-            441,
+            715,
+            357,
             32,
             48
           ]
@@ -6385,8 +5688,8 @@
           "id": 9,
           "atlas": "atlas_00.png",
           "rect": [
-            103,
-            441,
+            749,
+            357,
             32,
             48
           ]
@@ -6402,8 +5705,8 @@
           "id": 10,
           "atlas": "atlas_00.png",
           "rect": [
-            137,
-            441,
+            783,
+            357,
             32,
             48
           ]
@@ -6419,8 +5722,8 @@
           "id": 11,
           "atlas": "atlas_00.png",
           "rect": [
-            171,
-            441,
+            817,
+            357,
             32,
             48
           ]
@@ -6436,8 +5739,8 @@
           "id": 12,
           "atlas": "atlas_00.png",
           "rect": [
-            205,
-            441,
+            851,
+            357,
             32,
             48
           ]
@@ -6453,8 +5756,8 @@
           "id": 13,
           "atlas": "atlas_00.png",
           "rect": [
-            239,
-            441,
+            885,
+            357,
             32,
             48
           ]
@@ -6470,8 +5773,8 @@
           "id": 14,
           "atlas": "atlas_00.png",
           "rect": [
-            273,
-            441,
+            919,
+            357,
             32,
             48
           ]
@@ -6487,8 +5790,8 @@
           "id": 15,
           "atlas": "atlas_00.png",
           "rect": [
-            307,
-            441,
+            953,
+            357,
             32,
             48
           ]
@@ -6504,8 +5807,8 @@
           "id": 16,
           "atlas": "atlas_00.png",
           "rect": [
-            341,
-            441,
+            987,
+            357,
             32,
             48
           ]
@@ -6521,8 +5824,8 @@
           "id": 17,
           "atlas": "atlas_00.png",
           "rect": [
-            375,
-            441,
+            1,
+            407,
             32,
             48
           ]
@@ -6538,8 +5841,8 @@
           "id": 18,
           "atlas": "atlas_00.png",
           "rect": [
-            409,
-            441,
+            35,
+            407,
             32,
             48
           ]
@@ -6555,8 +5858,8 @@
           "id": 19,
           "atlas": "atlas_00.png",
           "rect": [
-            443,
-            441,
+            69,
+            407,
             32,
             48
           ]
@@ -6572,8 +5875,8 @@
           "id": 20,
           "atlas": "atlas_00.png",
           "rect": [
-            477,
-            441,
+            103,
+            407,
             32,
             48
           ]
@@ -6593,8 +5896,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            511,
-            441,
+            137,
+            407,
             32,
             32
           ]
@@ -6610,8 +5913,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            545,
-            441,
+            171,
+            407,
             32,
             32
           ]
@@ -6627,8 +5930,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            579,
-            441,
+            205,
+            407,
             32,
             32
           ]
@@ -6644,8 +5947,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            613,
-            441,
+            239,
+            407,
             32,
             32
           ]
@@ -6661,8 +5964,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            647,
-            441,
+            273,
+            407,
             32,
             32
           ]
@@ -6678,8 +5981,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            681,
-            441,
+            307,
+            407,
             32,
             32
           ]
@@ -6695,8 +5998,8 @@
           "id": 7,
           "atlas": "atlas_00.png",
           "rect": [
-            715,
-            441,
+            341,
+            407,
             32,
             32
           ]
@@ -6716,8 +6019,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            749,
-            441,
+            375,
+            407,
             32,
             32
           ]
@@ -6733,8 +6036,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            783,
-            441,
+            409,
+            407,
             32,
             32
           ]
@@ -6750,8 +6053,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            817,
-            441,
+            443,
+            407,
             32,
             32
           ]
@@ -6767,8 +6070,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            851,
-            441,
+            477,
+            407,
             32,
             32
           ]
@@ -6788,8 +6091,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            885,
-            441,
+            511,
+            407,
             64,
             32
           ]
@@ -6805,8 +6108,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            951,
-            441,
+            577,
+            407,
             64,
             32
           ]
@@ -6822,8 +6125,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            1,
-            491,
+            643,
+            407,
             64,
             32
           ]
@@ -6839,8 +6142,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            67,
-            491,
+            709,
+            407,
             64,
             32
           ]
@@ -6856,8 +6159,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            133,
-            491,
+            775,
+            407,
             64,
             32
           ]
@@ -6873,8 +6176,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            199,
-            491,
+            841,
+            407,
             64,
             32
           ]
@@ -6890,8 +6193,8 @@
           "id": 7,
           "atlas": "atlas_00.png",
           "rect": [
-            265,
-            491,
+            907,
+            407,
             64,
             32
           ]
@@ -6907,8 +6210,8 @@
           "id": 8,
           "atlas": "atlas_00.png",
           "rect": [
-            331,
-            491,
+            1,
+            457,
             64,
             32
           ]
@@ -6924,8 +6227,8 @@
           "id": 9,
           "atlas": "atlas_00.png",
           "rect": [
-            397,
-            491,
+            67,
+            457,
             64,
             32
           ]
@@ -6941,8 +6244,8 @@
           "id": 10,
           "atlas": "atlas_00.png",
           "rect": [
-            463,
-            491,
+            133,
+            457,
             64,
             32
           ]
@@ -6958,8 +6261,8 @@
           "id": 11,
           "atlas": "atlas_00.png",
           "rect": [
-            529,
-            491,
+            199,
+            457,
             64,
             32
           ]
@@ -6975,8 +6278,8 @@
           "id": 12,
           "atlas": "atlas_00.png",
           "rect": [
-            595,
-            491,
+            265,
+            457,
             64,
             32
           ]
@@ -6992,8 +6295,8 @@
           "id": 13,
           "atlas": "atlas_00.png",
           "rect": [
-            661,
-            491,
+            331,
+            457,
             64,
             32
           ]
@@ -7009,8 +6312,8 @@
           "id": 14,
           "atlas": "atlas_00.png",
           "rect": [
-            727,
-            491,
+            397,
+            457,
             64,
             32
           ]
@@ -7026,8 +6329,8 @@
           "id": 15,
           "atlas": "atlas_00.png",
           "rect": [
-            793,
-            491,
+            463,
+            457,
             64,
             32
           ]
@@ -7047,8 +6350,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            859,
-            491,
+            529,
+            457,
             32,
             32
           ]
@@ -7064,8 +6367,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            893,
-            491,
+            563,
+            457,
             32,
             32
           ]
@@ -7081,8 +6384,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            927,
-            491,
+            597,
+            457,
             32,
             32
           ]
@@ -7098,8 +6401,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            961,
-            491,
+            631,
+            457,
             32,
             32
           ]
@@ -7115,8 +6418,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            1,
-            525,
+            665,
+            457,
             32,
             32
           ]
@@ -7132,8 +6435,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            35,
-            525,
+            699,
+            457,
             32,
             32
           ]
@@ -7149,8 +6452,8 @@
           "id": 7,
           "atlas": "atlas_00.png",
           "rect": [
-            69,
-            525,
+            733,
+            457,
             32,
             32
           ]
@@ -7166,8 +6469,8 @@
           "id": 8,
           "atlas": "atlas_00.png",
           "rect": [
-            103,
-            525,
+            767,
+            457,
             32,
             32
           ]
@@ -7183,8 +6486,8 @@
           "id": 9,
           "atlas": "atlas_00.png",
           "rect": [
-            137,
-            525,
+            801,
+            457,
             32,
             32
           ]
@@ -7200,8 +6503,8 @@
           "id": 10,
           "atlas": "atlas_00.png",
           "rect": [
-            171,
-            525,
+            835,
+            457,
             32,
             32
           ]
@@ -7217,8 +6520,8 @@
           "id": 11,
           "atlas": "atlas_00.png",
           "rect": [
-            205,
-            525,
+            869,
+            457,
             32,
             32
           ]
@@ -7238,8 +6541,8 @@
           "id": 20,
           "atlas": "atlas_00.png",
           "rect": [
-            239,
-            525,
+            903,
+            457,
             32,
             32
           ]
@@ -7259,8 +6562,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            273,
-            525,
+            937,
+            457,
             64,
             32
           ]
@@ -7276,8 +6579,8 @@
           "id": 2,
           "atlas": "atlas_00.png",
           "rect": [
-            339,
-            525,
+            1,
+            491,
             64,
             32
           ]
@@ -7293,8 +6596,8 @@
           "id": 3,
           "atlas": "atlas_00.png",
           "rect": [
-            405,
-            525,
+            67,
+            491,
             64,
             32
           ]
@@ -7310,8 +6613,8 @@
           "id": 4,
           "atlas": "atlas_00.png",
           "rect": [
-            471,
-            525,
+            133,
+            491,
             64,
             32
           ]
@@ -7327,8 +6630,8 @@
           "id": 5,
           "atlas": "atlas_00.png",
           "rect": [
-            537,
-            525,
+            199,
+            491,
             64,
             32
           ]
@@ -7344,8 +6647,8 @@
           "id": 6,
           "atlas": "atlas_00.png",
           "rect": [
-            603,
-            525,
+            265,
+            491,
             64,
             32
           ]
@@ -7361,8 +6664,8 @@
           "id": 7,
           "atlas": "atlas_00.png",
           "rect": [
-            669,
-            525,
+            331,
+            491,
             64,
             32
           ]
@@ -7378,8 +6681,8 @@
           "id": 8,
           "atlas": "atlas_00.png",
           "rect": [
-            735,
-            525,
+            397,
+            491,
             64,
             32
           ]
@@ -7395,8 +6698,8 @@
           "id": 9,
           "atlas": "atlas_00.png",
           "rect": [
-            801,
-            525,
+            463,
+            491,
             64,
             32
           ]
@@ -7412,8 +6715,8 @@
           "id": 10,
           "atlas": "atlas_00.png",
           "rect": [
-            867,
-            525,
+            529,
+            491,
             64,
             32
           ]
@@ -7429,8 +6732,8 @@
           "id": 11,
           "atlas": "atlas_00.png",
           "rect": [
-            933,
-            525,
+            595,
+            491,
             64,
             32
           ]
@@ -7446,8 +6749,8 @@
           "id": 12,
           "atlas": "atlas_00.png",
           "rect": [
-            1,
-            559,
+            661,
+            491,
             64,
             32
           ]
@@ -7463,8 +6766,8 @@
           "id": 13,
           "atlas": "atlas_00.png",
           "rect": [
-            67,
-            559,
+            727,
+            491,
             64,
             32
           ]
@@ -7480,8 +6783,8 @@
           "id": 14,
           "atlas": "atlas_00.png",
           "rect": [
-            133,
-            559,
+            793,
+            491,
             64,
             32
           ]
@@ -7497,8 +6800,8 @@
           "id": 15,
           "atlas": "atlas_00.png",
           "rect": [
-            199,
-            559,
+            859,
+            491,
             64,
             32
           ]
@@ -7514,8 +6817,8 @@
           "id": 16,
           "atlas": "atlas_00.png",
           "rect": [
-            265,
-            559,
+            925,
+            491,
             64,
             32
           ]
@@ -7531,8 +6834,8 @@
           "id": 17,
           "atlas": "atlas_00.png",
           "rect": [
-            331,
-            559,
+            1,
+            525,
             64,
             32
           ]
@@ -7548,8 +6851,8 @@
           "id": 18,
           "atlas": "atlas_00.png",
           "rect": [
-            397,
-            559,
+            67,
+            525,
             64,
             32
           ]
@@ -7565,8 +6868,8 @@
           "id": 19,
           "atlas": "atlas_00.png",
           "rect": [
-            463,
-            559,
+            133,
+            525,
             64,
             32
           ]
@@ -7582,8 +6885,8 @@
           "id": 20,
           "atlas": "atlas_00.png",
           "rect": [
-            529,
-            559,
+            199,
+            525,
             64,
             32
           ]
@@ -7599,8 +6902,8 @@
           "id": 21,
           "atlas": "atlas_00.png",
           "rect": [
-            595,
-            559,
+            265,
+            525,
             64,
             32
           ]
@@ -7616,8 +6919,8 @@
           "id": 22,
           "atlas": "atlas_00.png",
           "rect": [
-            661,
-            559,
+            331,
+            525,
             64,
             32
           ]
@@ -7633,8 +6936,8 @@
           "id": 23,
           "atlas": "atlas_00.png",
           "rect": [
-            727,
-            559,
+            397,
+            525,
             64,
             32
           ]
@@ -7650,8 +6953,8 @@
           "id": 24,
           "atlas": "atlas_00.png",
           "rect": [
-            793,
-            559,
+            463,
+            525,
             64,
             32
           ]
@@ -7667,8 +6970,8 @@
           "id": 25,
           "atlas": "atlas_00.png",
           "rect": [
-            859,
-            559,
+            529,
+            525,
             64,
             32
           ]
@@ -7684,8 +6987,8 @@
           "id": 26,
           "atlas": "atlas_00.png",
           "rect": [
-            925,
-            559,
+            595,
+            525,
             64,
             32
           ]
@@ -7701,8 +7004,8 @@
           "id": 27,
           "atlas": "atlas_00.png",
           "rect": [
-            1,
-            593,
+            661,
+            525,
             64,
             32
           ]
@@ -7718,8 +7021,8 @@
           "id": 28,
           "atlas": "atlas_00.png",
           "rect": [
-            67,
-            593,
+            727,
+            525,
             64,
             32
           ]
@@ -7735,8 +7038,8 @@
           "id": 29,
           "atlas": "atlas_00.png",
           "rect": [
-            133,
-            593,
+            793,
+            525,
             64,
             32
           ]
@@ -7752,8 +7055,8 @@
           "id": 30,
           "atlas": "atlas_00.png",
           "rect": [
-            199,
-            593,
+            859,
+            525,
             64,
             32
           ]
@@ -7769,8 +7072,8 @@
           "id": 31,
           "atlas": "atlas_00.png",
           "rect": [
-            265,
-            593,
+            925,
+            525,
             64,
             32
           ]
@@ -7786,8 +7089,8 @@
           "id": 32,
           "atlas": "atlas_00.png",
           "rect": [
-            331,
-            593,
+            1,
+            559,
             64,
             32
           ]
@@ -7803,8 +7106,8 @@
           "id": 33,
           "atlas": "atlas_00.png",
           "rect": [
-            397,
-            593,
+            67,
+            559,
             64,
             32
           ]
@@ -7820,8 +7123,8 @@
           "id": 34,
           "atlas": "atlas_00.png",
           "rect": [
-            463,
-            593,
+            133,
+            559,
             64,
             32
           ]
@@ -7837,8 +7140,8 @@
           "id": 35,
           "atlas": "atlas_00.png",
           "rect": [
-            529,
-            593,
+            199,
+            559,
             64,
             32
           ]
@@ -7854,8 +7157,8 @@
           "id": 36,
           "atlas": "atlas_00.png",
           "rect": [
-            595,
-            593,
+            265,
+            559,
             64,
             32
           ]
@@ -7871,8 +7174,8 @@
           "id": 37,
           "atlas": "atlas_00.png",
           "rect": [
-            661,
-            593,
+            331,
+            559,
             64,
             32
           ]
@@ -7888,8 +7191,8 @@
           "id": 38,
           "atlas": "atlas_00.png",
           "rect": [
-            727,
-            593,
+            397,
+            559,
             64,
             32
           ]
@@ -7905,8 +7208,8 @@
           "id": 39,
           "atlas": "atlas_00.png",
           "rect": [
-            793,
-            593,
+            463,
+            559,
             64,
             32
           ]
@@ -7922,8 +7225,8 @@
           "id": 40,
           "atlas": "atlas_00.png",
           "rect": [
-            859,
-            593,
+            529,
+            559,
             64,
             32
           ]
@@ -7939,8 +7242,8 @@
           "id": 41,
           "atlas": "atlas_00.png",
           "rect": [
-            925,
-            593,
+            595,
+            559,
             64,
             32
           ]
@@ -7956,8 +7259,8 @@
           "id": 42,
           "atlas": "atlas_00.png",
           "rect": [
-            1,
-            627,
+            661,
+            559,
             64,
             32
           ]
@@ -7973,8 +7276,8 @@
           "id": 43,
           "atlas": "atlas_00.png",
           "rect": [
-            67,
-            627,
+            727,
+            559,
             64,
             32
           ]
@@ -7990,8 +7293,8 @@
           "id": 44,
           "atlas": "atlas_00.png",
           "rect": [
-            133,
-            627,
+            793,
+            559,
             64,
             32
           ]
@@ -8007,8 +7310,8 @@
           "id": 45,
           "atlas": "atlas_00.png",
           "rect": [
-            199,
-            627,
+            859,
+            559,
             64,
             32
           ]
@@ -8024,8 +7327,8 @@
           "id": 46,
           "atlas": "atlas_00.png",
           "rect": [
-            265,
-            627,
+            925,
+            559,
             64,
             32
           ]
@@ -8041,8 +7344,8 @@
           "id": 47,
           "atlas": "atlas_00.png",
           "rect": [
-            331,
-            627,
+            1,
+            593,
             64,
             32
           ]
@@ -8058,8 +7361,8 @@
           "id": 48,
           "atlas": "atlas_00.png",
           "rect": [
-            397,
-            627,
+            67,
+            593,
             64,
             32
           ]
@@ -8075,8 +7378,8 @@
           "id": 49,
           "atlas": "atlas_00.png",
           "rect": [
-            463,
-            627,
+            133,
+            593,
             64,
             32
           ]
@@ -8092,8 +7395,8 @@
           "id": 50,
           "atlas": "atlas_00.png",
           "rect": [
-            529,
-            627,
+            199,
+            593,
             64,
             32
           ]
@@ -8109,8 +7412,8 @@
           "id": 51,
           "atlas": "atlas_00.png",
           "rect": [
-            595,
-            627,
+            265,
+            593,
             64,
             32
           ]
@@ -8126,8 +7429,8 @@
           "id": 52,
           "atlas": "atlas_00.png",
           "rect": [
-            661,
-            627,
+            331,
+            593,
             64,
             32
           ]
@@ -8143,8 +7446,8 @@
           "id": 53,
           "atlas": "atlas_00.png",
           "rect": [
-            727,
-            627,
+            397,
+            593,
             64,
             32
           ]
@@ -8160,8 +7463,8 @@
           "id": 54,
           "atlas": "atlas_00.png",
           "rect": [
-            793,
-            627,
+            463,
+            593,
             64,
             32
           ]
@@ -8177,8 +7480,8 @@
           "id": 55,
           "atlas": "atlas_00.png",
           "rect": [
-            859,
-            627,
+            529,
+            593,
             64,
             32
           ]
@@ -8194,8 +7497,8 @@
           "id": 56,
           "atlas": "atlas_00.png",
           "rect": [
-            925,
-            627,
+            595,
+            593,
             64,
             32
           ]
@@ -8211,8 +7514,8 @@
           "id": 57,
           "atlas": "atlas_00.png",
           "rect": [
-            1,
             661,
+            593,
             64,
             32
           ]
@@ -8228,8 +7531,8 @@
           "id": 58,
           "atlas": "atlas_00.png",
           "rect": [
-            67,
-            661,
+            727,
+            593,
             64,
             32
           ]
@@ -8245,8 +7548,8 @@
           "id": 59,
           "atlas": "atlas_00.png",
           "rect": [
-            133,
-            661,
+            793,
+            593,
             64,
             32
           ]
@@ -8262,8 +7565,8 @@
           "id": 60,
           "atlas": "atlas_00.png",
           "rect": [
-            199,
-            661,
+            859,
+            593,
             64,
             32
           ]
@@ -8279,8 +7582,8 @@
           "id": 61,
           "atlas": "atlas_00.png",
           "rect": [
-            265,
-            661,
+            925,
+            593,
             64,
             32
           ]
@@ -8296,8 +7599,8 @@
           "id": 62,
           "atlas": "atlas_00.png",
           "rect": [
-            331,
-            661,
+            1,
+            627,
             64,
             32
           ]
@@ -8313,8 +7616,8 @@
           "id": 63,
           "atlas": "atlas_00.png",
           "rect": [
-            397,
-            661,
+            67,
+            627,
             64,
             32
           ]
@@ -8330,8 +7633,8 @@
           "id": 64,
           "atlas": "atlas_00.png",
           "rect": [
-            463,
-            661,
+            133,
+            627,
             64,
             32
           ]
@@ -8347,8 +7650,8 @@
           "id": 65,
           "atlas": "atlas_00.png",
           "rect": [
-            529,
-            661,
+            199,
+            627,
             64,
             32
           ]
@@ -8364,8 +7667,8 @@
           "id": 66,
           "atlas": "atlas_00.png",
           "rect": [
-            595,
-            661,
+            265,
+            627,
             64,
             32
           ]
@@ -8381,8 +7684,8 @@
           "id": 67,
           "atlas": "atlas_00.png",
           "rect": [
-            661,
-            661,
+            331,
+            627,
             64,
             32
           ]
@@ -8398,8 +7701,8 @@
           "id": 68,
           "atlas": "atlas_00.png",
           "rect": [
-            727,
-            661,
+            397,
+            627,
             64,
             32
           ]
@@ -8415,8 +7718,8 @@
           "id": 69,
           "atlas": "atlas_00.png",
           "rect": [
-            793,
-            661,
+            463,
+            627,
             64,
             32
           ]
@@ -8432,8 +7735,8 @@
           "id": 70,
           "atlas": "atlas_00.png",
           "rect": [
-            859,
-            661,
+            529,
+            627,
             64,
             32
           ]
@@ -8449,8 +7752,8 @@
           "id": 71,
           "atlas": "atlas_00.png",
           "rect": [
-            925,
-            661,
+            595,
+            627,
             64,
             32
           ]
@@ -8466,8 +7769,8 @@
           "id": 72,
           "atlas": "atlas_00.png",
           "rect": [
-            1,
-            695,
+            661,
+            627,
             64,
             32
           ]
@@ -8483,8 +7786,8 @@
           "id": 73,
           "atlas": "atlas_00.png",
           "rect": [
-            67,
-            695,
+            727,
+            627,
             64,
             32
           ]
@@ -8500,8 +7803,8 @@
           "id": 74,
           "atlas": "atlas_00.png",
           "rect": [
-            133,
-            695,
+            793,
+            627,
             64,
             32
           ]
@@ -8517,8 +7820,8 @@
           "id": 75,
           "atlas": "atlas_00.png",
           "rect": [
-            199,
-            695,
+            859,
+            627,
             64,
             32
           ]
@@ -8534,8 +7837,8 @@
           "id": 76,
           "atlas": "atlas_00.png",
           "rect": [
-            265,
-            695,
+            925,
+            627,
             64,
             32
           ]
@@ -8551,8 +7854,8 @@
           "id": 77,
           "atlas": "atlas_00.png",
           "rect": [
-            331,
-            695,
+            1,
+            661,
             64,
             32
           ]
@@ -8568,8 +7871,8 @@
           "id": 78,
           "atlas": "atlas_00.png",
           "rect": [
-            397,
-            695,
+            67,
+            661,
             64,
             32
           ]
@@ -8585,8 +7888,8 @@
           "id": 79,
           "atlas": "atlas_00.png",
           "rect": [
-            463,
-            695,
+            133,
+            661,
             64,
             32
           ]
@@ -8602,8 +7905,8 @@
           "id": 80,
           "atlas": "atlas_00.png",
           "rect": [
-            529,
-            695,
+            199,
+            661,
             64,
             32
           ]
@@ -8619,8 +7922,8 @@
           "id": 81,
           "atlas": "atlas_00.png",
           "rect": [
-            595,
-            695,
+            265,
+            661,
             64,
             32
           ]
@@ -8636,8 +7939,8 @@
           "id": 82,
           "atlas": "atlas_00.png",
           "rect": [
+            331,
             661,
-            695,
             64,
             32
           ]
@@ -8653,8 +7956,8 @@
           "id": 83,
           "atlas": "atlas_00.png",
           "rect": [
-            727,
-            695,
+            397,
+            661,
             64,
             32
           ]
@@ -8670,8 +7973,8 @@
           "id": 84,
           "atlas": "atlas_00.png",
           "rect": [
-            793,
-            695,
+            463,
+            661,
             64,
             32
           ]
@@ -8691,8 +7994,8 @@
           "id": 1,
           "atlas": "atlas_00.png",
           "rect": [
-            859,
-            695,
+            529,
+            661,
             32,
             32
           ]
@@ -8810,48 +8113,7 @@
       "one_shield/4",
       "one_shield/5",
       "one_shield/6",
-      "one_shield/7",
-      "one_shield/8",
-      "one_shield/9",
-      "one_shield/10",
-      "one_shield/11",
-      "one_shield/12",
-      "one_shield/13",
-      "one_shield/14",
-      "one_shield/15",
-      "one_shield/16",
-      "one_shield/17",
-      "one_shield/18",
-      "one_shield/19",
-      "one_shield/20",
-      "one_shield/21",
-      "one_shield/22",
-      "one_shield/23",
-      "one_shield/24",
-      "one_shield/25",
-      "one_shield/26",
-      "one_shield/27",
-      "one_shield/28",
-      "one_shield/29",
-      "one_shield/30",
-      "one_shield/31",
-      "one_shield/32",
-      "one_shield/33",
-      "one_shield/34",
-      "one_shield/35",
-      "one_shield/36",
-      "one_shield/37",
-      "one_shield/38",
-      "one_shield/39",
-      "one_shield/40",
-      "one_shield/41",
-      "one_shield/42",
-      "one_shield/43",
-      "one_shield/44",
-      "one_shield/45",
-      "one_shield/46",
-      "one_shield/47",
-      "one_shield/48"
+      "one_shield/7"
     ],
     "one_sword": [
       "one_sword/1",
@@ -9578,7 +8840,7 @@
       "price": 100,
       "grip": [
         16,
-        18
+        16
       ],
       "attack": "chop_attack",
       "equip_type": 0,
@@ -9594,7 +8856,7 @@
       "price": 100,
       "grip": [
         16,
-        17
+        16
       ],
       "attack": "chop_attack",
       "equip_type": 0,
@@ -9609,7 +8871,7 @@
       "number": 3,
       "price": 100,
       "grip": [
-        15,
+        16,
         16
       ],
       "attack": "chop_attack",
@@ -9625,8 +8887,8 @@
       "number": 4,
       "price": 100,
       "grip": [
-        15,
-        15
+        16,
+        16
       ],
       "attack": "chop_attack",
       "equip_type": 0,
@@ -9642,7 +8904,7 @@
       "price": 100,
       "grip": [
         16,
-        15
+        16
       ],
       "attack": "chop_attack",
       "equip_type": 0,
@@ -9673,664 +8935,8 @@
       "number": 7,
       "price": 100,
       "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/8": {
-      "id": "one_shield/8",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 7,
-      "number": 8,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/9": {
-      "id": "one_shield/9",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 8,
-      "number": 9,
-      "price": 100,
-      "grip": [
-        15,
-        15
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/10": {
-      "id": "one_shield/10",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 9,
-      "number": 10,
-      "price": 100,
-      "grip": [
-        15,
-        15
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/11": {
-      "id": "one_shield/11",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 10,
-      "number": 11,
-      "price": 100,
-      "grip": [
-        16,
-        15
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/12": {
-      "id": "one_shield/12",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 11,
-      "number": 12,
-      "price": 100,
-      "grip": [
-        16,
-        18
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/13": {
-      "id": "one_shield/13",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 12,
-      "number": 13,
-      "price": 100,
-      "grip": [
-        16,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/14": {
-      "id": "one_shield/14",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 13,
-      "number": 14,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/15": {
-      "id": "one_shield/15",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 14,
-      "number": 15,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/16": {
-      "id": "one_shield/16",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 15,
-      "number": 16,
-      "price": 100,
-      "grip": [
-        16,
-        15
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/17": {
-      "id": "one_shield/17",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 16,
-      "number": 17,
-      "price": 100,
-      "grip": [
         16,
         16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/18": {
-      "id": "one_shield/18",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 17,
-      "number": 18,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/19": {
-      "id": "one_shield/19",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 18,
-      "number": 19,
-      "price": 100,
-      "grip": [
-        15,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/20": {
-      "id": "one_shield/20",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 19,
-      "number": 20,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/21": {
-      "id": "one_shield/21",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 20,
-      "number": 21,
-      "price": 100,
-      "grip": [
-        16,
-        15
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/22": {
-      "id": "one_shield/22",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 21,
-      "number": 22,
-      "price": 100,
-      "grip": [
-        15,
-        15
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/23": {
-      "id": "one_shield/23",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 22,
-      "number": 23,
-      "price": 100,
-      "grip": [
-        16,
-        18
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/24": {
-      "id": "one_shield/24",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 23,
-      "number": 24,
-      "price": 100,
-      "grip": [
-        16,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/25": {
-      "id": "one_shield/25",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 24,
-      "number": 25,
-      "price": 100,
-      "grip": [
-        15,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/26": {
-      "id": "one_shield/26",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 25,
-      "number": 26,
-      "price": 100,
-      "grip": [
-        15,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/27": {
-      "id": "one_shield/27",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 26,
-      "number": 27,
-      "price": 100,
-      "grip": [
-        16,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/28": {
-      "id": "one_shield/28",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 27,
-      "number": 28,
-      "price": 100,
-      "grip": [
-        16,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/29": {
-      "id": "one_shield/29",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 28,
-      "number": 29,
-      "price": 100,
-      "grip": [
-        15,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/30": {
-      "id": "one_shield/30",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 29,
-      "number": 30,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/31": {
-      "id": "one_shield/31",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 30,
-      "number": 31,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/32": {
-      "id": "one_shield/32",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 31,
-      "number": 32,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/33": {
-      "id": "one_shield/33",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 32,
-      "number": 33,
-      "price": 100,
-      "grip": [
-        16,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/34": {
-      "id": "one_shield/34",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 33,
-      "number": 34,
-      "price": 100,
-      "grip": [
-        16,
-        18
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/35": {
-      "id": "one_shield/35",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 34,
-      "number": 35,
-      "price": 100,
-      "grip": [
-        16,
-        18
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/36": {
-      "id": "one_shield/36",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 35,
-      "number": 36,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/37": {
-      "id": "one_shield/37",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 36,
-      "number": 37,
-      "price": 100,
-      "grip": [
-        15,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/38": {
-      "id": "one_shield/38",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 37,
-      "number": 38,
-      "price": 100,
-      "grip": [
-        16,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/39": {
-      "id": "one_shield/39",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 38,
-      "number": 39,
-      "price": 100,
-      "grip": [
-        15,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/40": {
-      "id": "one_shield/40",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 39,
-      "number": 40,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/41": {
-      "id": "one_shield/41",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 40,
-      "number": 41,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/42": {
-      "id": "one_shield/42",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 41,
-      "number": 42,
-      "price": 100,
-      "grip": [
-        15,
-        14
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/43": {
-      "id": "one_shield/43",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 42,
-      "number": 43,
-      "price": 100,
-      "grip": [
-        15,
-        15
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/44": {
-      "id": "one_shield/44",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 43,
-      "number": 44,
-      "price": 100,
-      "grip": [
-        15,
-        16
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/45": {
-      "id": "one_shield/45",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 44,
-      "number": 45,
-      "price": 100,
-      "grip": [
-        15,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/46": {
-      "id": "one_shield/46",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 45,
-      "number": 46,
-      "price": 100,
-      "grip": [
-        15,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/47": {
-      "id": "one_shield/47",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 46,
-      "number": 47,
-      "price": 100,
-      "grip": [
-        15,
-        17
-      ],
-      "attack": "chop_attack",
-      "equip_type": 0,
-      "is_unique": false,
-      "two_handed": false
-    },
-    "one_shield/48": {
-      "id": "one_shield/48",
-      "family": "one_shield",
-      "sheet": "sprites/weapons/melee/one_shield.png",
-      "slot": 47,
-      "number": 48,
-      "price": 100,
-      "grip": [
-        15,
-        17
       ],
       "attack": "chop_attack",
       "equip_type": 0,

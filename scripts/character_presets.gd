@@ -11,6 +11,8 @@ const LEGACY_OUTFITS := [
 const LEGACY_EYES := [9,7,9,7,7,11,7,10,7,7,7,7,5,9,10,9,7,7,7,7,7,10,10,10,10,9,9,10,9,7,9,9,7,10,7,7,10,7,7,10]
 const RENUMBERED_AXES := {"two_axe/11": "two_axe/9", "two_axe/12": "two_axe/10",
 	"two_axe/13": "two_axe/8", "two_axe/14": "two_axe/7"}
+# File numbers from the old set, in the order of the renewed shield artwork.
+const LEGACY_SHIELD_NUMBERS := [37, 26, 38, 39, 33, 44, 23]
 var path: String
 var slots: Array[Dictionary] = [{}, {}, {}]
 
@@ -18,7 +20,8 @@ func _init(storage_path := "user://appearance_presets.cfg") -> void:
 	path = storage_path
 	var data := ConfigFile.new()
 	if data.load(path) != OK: return
-	if data.get_value("presets", "version", 0) != 1: return
+	var version: int = data.get_value("presets", "version", 0)
+	if version not in [1, 2]: return
 	for i in range(SLOT_COUNT):
 		var saved: Variant = data.get_value("presets", str(i), {})
 		if saved is Dictionary and saved.get("face") is int and not saved.has("eye"):
@@ -27,6 +30,10 @@ func _init(storage_path := "user://appearance_presets.cfg") -> void:
 			saved.gender = 0
 		slots[i] = clean_appearance(saved)
 		if slots[i].is_empty(): continue
+		if version == 1 and slots[i].offhand == Art.data().secondary_types.find("one_shield"):
+			var new_index := LEGACY_SHIELD_NUMBERS.find(int(saved.offhand_item) + 1)
+			slots[i].offhand_item = new_index
+			if new_index < 0: slots[i].offhand = -1
 		var outfit_id: String = saved.get("body_id", "")
 		if not saved.has("body_id") and saved.body >= 0 and saved.body < LEGACY_OUTFITS.size():
 			outfit_id = LEGACY_OUTFITS[saved.body]
@@ -71,7 +78,7 @@ func save_appearance(slot: int, appearance: Dictionary) -> Error:
 	var snapshot := clean_appearance(appearance)
 	if snapshot.is_empty(): return ERR_INVALID_DATA
 	var data := ConfigFile.new()
-	data.set_value("presets", "version", 1)
+	data.set_value("presets", "version", 2)
 	for i in range(SLOT_COUNT):
 		var record: Dictionary = (snapshot if i == slot else slots[i]).duplicate()
 		if not record.is_empty() and Art.data().primary_types[record.weapon] == "two_axe":
