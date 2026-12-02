@@ -169,7 +169,18 @@ func run() -> void:
 	assert(map.city_actions[3].text == "광장" and map.city_actions[3].position.y > map.city_actions[2].position.y)
 	assert(map.city_actions[4].text == "나가기" and map.city_actions[4].position.y > map.city_actions[3].position.y)
 	map.city_actions[3].pressed.emit()
-	assert(map.city_panel.visible and not map.inventory.visible)
+	await process_frame
+	var recruitment := map.plaza.get_node("Sheet/Contents/RecruitmentPanel") as PanelContainer
+	var plaza_exit := map.plaza.get_node("Sheet/Contents/Exit") as Button
+	assert(map.plaza.visible and recruitment.get_child_count() == 0 and recruitment.size.y > 0)
+	assert(absf(plaza_exit.get_global_rect().get_center().x - map.plaza.size.x / 2) <= 1.0)
+	assert(plaza_exit.global_position.y >= recruitment.get_global_rect().end.y)
+	assert(not map.can_interact_at(Vector2.ZERO))
+	plaza_exit.pressed.emit()
+	assert(not map.plaza.visible and map.city_panel.visible and map.clock.city_paused)
+	map.city_actions[3].pressed.emit()
+	map._unhandled_input(cancel)
+	assert(not map.plaza.visible and map.city_panel.visible and not map.inventory.visible)
 	var original := map.unit_position
 	var current := map.current_city
 	for i in range(3):

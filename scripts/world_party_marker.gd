@@ -5,7 +5,7 @@ const FRAME = preload("res://assets/world/party/wObj1.png")
 const BACKGROUND = preload("res://assets/world/party/wObj2.png")
 const SIZE := Vector2i(32,32)
 const CENTER := Vector2(16,16)
-const DISPLAY_SCALE := 0.6
+const DISPLAY_SCALE := 0.75
 const PORTRAIT_OFFSET := Vector2(0, 2)
 var portrait: AnimatedSprite2D
 var portrait_mask: Sprite2D

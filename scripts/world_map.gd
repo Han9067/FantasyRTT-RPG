@@ -26,6 +26,7 @@ var current_city: Dictionary = {}
 var entrance_cursor_active := false
 var city_entry_cache: Dictionary = {}
 var city_panel: PanelContainer
+var plaza: ColorRect = preload("res://city_plaza.tscn").instantiate()
 var city_panel_title: Label
 var city_actions: Array[Button] = []
 var inventory := preload("res://scripts/world_inventory.gd").new()
@@ -101,6 +102,8 @@ func _ready() -> void:
 	city_overlay.add_child(clock)
 	create_city_panel()
 	create_world_menu()
+	plaza.theme = city_panel.theme
+	city_overlay.add_child(plaza)
 	Input.set_custom_mouse_cursor(make_blocked_cursor(),Input.CURSOR_FORBIDDEN,Vector2(12,12))
 	get_viewport().size_changed.connect(resize_map)
 
@@ -208,6 +211,12 @@ func layout_world_hud() -> void:
 		if control.position.x < (margin + CITY_PANEL_WIDTH) * factor:
 			city_top = maxf(city_top, control.get_global_rect().end.y + gap * factor)
 	layout_city_panel(Vector2(margin * factor, city_top), viewport.y - margin * factor - city_top, factor)
+
+func open_plaza() -> void:
+	if current_city.is_empty(): return
+	pan_keys.clear()
+	city_popup.hide()
+	plaza.show()
 
 func open_market() -> void:
 	if current_city.is_empty(): return
@@ -335,6 +344,10 @@ func pan_camera(direction: Vector2, delta: float) -> void:
 	clamp_camera()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if plaza.visible:
+		if event.is_action_pressed("ui_cancel"): plaza.hide()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if (event.keycode == KEY_I or event.physical_keycode == KEY_I) and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed):
 			if inventory.visible:
@@ -386,7 +399,7 @@ func restore_travel(position_in_world: Vector2, camera_position: Vector2, zoom: 
 		if city.id == city_id and city_bounds(city).has_point(unit_position): enter_city(city)
 
 func can_interact_at(point: Vector2) -> bool:
-	if inventory.visible: return false
+	if plaza.visible or inventory.visible: return false
 	if not screen_playable_rect().has_point(point): return false
 	if is_instance_valid(city_panel) and city_panel.visible and city_panel.get_global_rect().has_point(point): return false
 	for control in hud_controls:
@@ -505,6 +518,7 @@ func enter_city(city: Dictionary) -> void:
 	queue_redraw()
 
 func exit_city() -> void:
+	plaza.hide()
 	current_city = {}
 	clock.set_city_paused(false)
 	if is_instance_valid(city_panel): city_panel.hide()
@@ -536,6 +550,7 @@ func create_city_panel() -> void:
 		city_actions.append(action)
 		if caption == "나가기": action.pressed.connect(exit_city)
 		if caption == "시장": action.pressed.connect(open_market)
+		if caption == "광장": action.pressed.connect(open_plaza)
 	city_panel.hide()
 
 func layout_city_panel(origin: Vector2, height: float, hud_scale: float) -> void:

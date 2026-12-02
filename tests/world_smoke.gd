@@ -91,7 +91,7 @@ func run() -> void:
 		assert(marker.to_global(WorldPartyMarker.CENTER).is_equal_approx(map.unit_position.round()))
 		assert(not marker.get_child(0).flip_h and not marker.get_child(2).flip_h)
 		assert(not map.player_sprite.flip_h and not map.player_sprite.is_playing() and map.player_sprite.frame == 0)
-		assert(marker.global_scale.is_equal_approx(Vector2(0.6, 0.6)))
+		assert(marker.global_scale.is_equal_approx(Vector2(0.75, 0.75)))
 		assert(map.player_sprite.to_global(expected.get_used_rect().get_center()).is_equal_approx(map.unit_position.round() + Vector2(0, 2)))
 	map.player_sprite.flip_h = false
 	map.update_sprite()
