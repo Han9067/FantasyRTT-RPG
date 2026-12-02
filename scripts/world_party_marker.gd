@@ -5,10 +5,12 @@ const FRAME = preload("res://assets/world/party/wObj1.png")
 const BACKGROUND = preload("res://assets/world/party/wObj2.png")
 const SIZE := Vector2i(32,32)
 const CENTER := Vector2(16,16)
+const DISPLAY_SCALE := 0.6
 var portrait: AnimatedSprite2D
 var portrait_mask: Sprite2D
 
 func setup(appearance: Dictionary) -> void:
+	scale = Vector2.ONE * DISPLAY_SCALE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var background := Sprite2D.new()
 	background.name = "wObj2"
@@ -51,5 +53,5 @@ func freeze_portrait() -> void:
 	portrait.flip_h = false
 
 func place(world_position: Vector2) -> void:
-	position = world_position.round()-CENTER
+	position = world_position.round() - CENTER * scale
 	freeze_portrait()

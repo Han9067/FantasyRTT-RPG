@@ -40,7 +40,7 @@ func run() -> void:
 	assert(map.world_to_screen(map.unit_position).is_equal_approx(Vector2(640,400)))
 	assert(map.character_frames == game.character_frames and map.character_name == "제국의 여행자")
 	assert(map.selected and not map.moving and map.player_sprite.scale == Vector2.ONE)
-	assert(map.player_sprite.get_global_transform_with_canvas().get_scale().is_equal_approx(Vector2(3,3)))
+	assert(map.player_sprite.get_global_transform_with_canvas().get_scale().is_equal_approx(Vector2(1.8,1.8)))
 	assert(map.zoom_level == 3)
 	# One world-only token: fixed original layers, clipped selected character, native pixels.
 	var marker: WorldPartyMarker = map.party_marker
@@ -88,7 +88,7 @@ func run() -> void:
 	for flipped in [false,true]:
 		map.player_sprite.flip_h = flipped
 		map.update_sprite()
-		assert(marker.position+WorldPartyMarker.CENTER == map.unit_position.round())
+		assert(marker.to_global(WorldPartyMarker.CENTER).is_equal_approx(map.unit_position.round()))
 		assert(not marker.get_child(0).flip_h and not marker.get_child(2).flip_h)
 		assert(not map.player_sprite.flip_h and not map.player_sprite.is_playing() and map.player_sprite.frame == 0)
 		assert(map.player_sprite.position + Vector2(expected.get_used_rect().get_center()) == WorldPartyMarker.CENTER)
