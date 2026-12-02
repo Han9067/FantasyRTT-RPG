@@ -119,7 +119,7 @@ func run() -> void:
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	assert(game.game_version == "0.0.97")
+	assert(game.game_version == "0.0.98")
 	for item: Dictionary in Art.data().weapon_items.values():
 		assert(item.price == 100)
 		assert(item["is_unique"] is bool)
@@ -252,7 +252,7 @@ func run() -> void:
 		verify_ui_font(game)
 		assert(game.world.character_frames == frame_set)
 		assert(game.world.unit_position == game.world.spawn_position)
-		assert(game.world.scale == Vector2.ONE and game.world.player_sprite.scale == Vector2.ONE)
+		assert(game.world.scale == Vector2.ONE and game.world.player_sprite.global_scale.is_equal_approx(Vector2.ONE))
 		assert(game.world.character_name == "파츠 테스트")
 		game.show_creation()
 		assert(game.selected_gender == gender and game.appearance == selected)

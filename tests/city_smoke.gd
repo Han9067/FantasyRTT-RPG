@@ -129,7 +129,7 @@ func run() -> void:
 		map._physics_process(1.0)
 		assert(map.clock.speed == 0 and map.clock.elapsed == elapsed and map.clock.speed_buttons[0].button_pressed)
 		for action in map.clock.speed_buttons: assert(action.disabled)
-		map.city_actions[3].pressed.emit()
+		map.city_actions.back().pressed.emit()
 		assert(map.clock.speed == rate)
 		for action in map.clock.speed_buttons: assert(not action.disabled)
 	# The drawn frame has exactly three extra native pixels, not a scaled texture.
@@ -162,11 +162,14 @@ func run() -> void:
 			assert(not map.city_popup.visible and not map.entrance_cursor_active)
 	print("PASS: all four cities at 1x/3x, entrance cursor, walkable routes, arrival-only entry and 320px panel")
 	await process_frame
-	assert(map.city_actions.size() == 4)
+	assert(map.city_actions.size() == 5)
 	for action in map.city_actions:
 		assert(action.size.x == 228, "City buttons must use 80% of their previous 285px width")
 		assert(absf(action.get_global_rect().get_center().x - map.city_panel.get_global_rect().get_center().x) <= 0.5, "Centering may round by half a pixel for an odd button width")
-	assert(map.city_actions[3].text == "나가기" and map.city_actions[3].position.y > map.city_actions[2].position.y)
+	assert(map.city_actions[3].text == "광장" and map.city_actions[3].position.y > map.city_actions[2].position.y)
+	assert(map.city_actions[4].text == "나가기" and map.city_actions[4].position.y > map.city_actions[3].position.y)
+	map.city_actions[3].pressed.emit()
+	assert(map.city_panel.visible and not map.inventory.visible)
 	var original := map.unit_position
 	var current := map.current_city
 	for i in range(3):
@@ -306,7 +309,7 @@ func run() -> void:
 	assert(inv.item_title.text == first.item.name and inv.quantity_text.visible and inv.middle.visible)
 	assert(inv.price_text.text == str(int(bag_slot.item.price)))
 	inv.hide()
-	map.city_actions[3].pressed.emit()
+	map.city_actions.back().pressed.emit()
 	assert(map.current_city.is_empty() and map.party_marker.visible and not map.city_panel.visible)
 	assert(map.unit_position == original and not map.moving, "Exit button must restore the party without issuing travel")
 	map.enter_city(current)

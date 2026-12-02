@@ -6,6 +6,7 @@ const BACKGROUND = preload("res://assets/world/party/wObj2.png")
 const SIZE := Vector2i(32,32)
 const CENTER := Vector2(16,16)
 const DISPLAY_SCALE := 0.6
+const PORTRAIT_OFFSET := Vector2(0, 2)
 var portrait: AnimatedSprite2D
 var portrait_mask: Sprite2D
 
@@ -34,7 +35,8 @@ func setup(appearance: Dictionary) -> void:
 	still.set_animation_loop("idle",false)
 	var image := CharacterArt.compose_body_and_head(appearance)
 	still.add_frame("idle", ImageTexture.create_from_image(image))
-	portrait.position = CENTER - Vector2(image.get_used_rect().get_center())
+	portrait.scale = Vector2.ONE / DISPLAY_SCALE
+	portrait.position = CENTER + (PORTRAIT_OFFSET - Vector2(image.get_used_rect().get_center())) * portrait.scale
 	portrait.sprite_frames = still
 	portrait.animation = "idle"
 	portrait.centered = false
