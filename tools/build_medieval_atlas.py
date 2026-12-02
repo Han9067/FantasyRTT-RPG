@@ -23,6 +23,15 @@ OUTFITS = {
 }
 
 
+# Stable creator identifiers keep old presets and alphabetical color order intact.
+ARMOR_ART = {
+    'tunic_beige': 3001, 'tunic_white': 3002, 'tunic_red': 3003, 'tunic_green': 3004,
+    'tunic_blue': 3005, 'tunic_black': 3006, 'leather vest_brown': 3011,
+    'leather vest_black': 3012, 'gambeson_white': 3021, 'gambeson_red': 3022,
+    'gambeson_green': 3023, 'gambeson_blue': 3024, 'chain mail': 3031,
+}
+
+
 def weapon_grip(family, name, image):
     """Attach to opaque handle pixels at native resolution, including resized art.
 
@@ -82,11 +91,11 @@ def build(source=SOURCE, dest=DEST):
     offsets = load_weapon_offsets()
     pending = []
     def add(group, filename_prefix=None, only_file=None, only_files=None, numeric=False, series=None):
-        key = (f'{group}/{series}' if series else group) + '.png'
+        key = f'{group}/{only_file}' if only_file else (f'{group}/{series}' if series else group) + '.png'
         if key in catalog['sheets']:
             return key
         folder = source / group
-        files = [folder/name for name in only_files] if only_files else ([folder/only_file] if only_file else list(folder.glob('*.png')))
+        files = [folder/name for name in only_files] if only_files is not None else ([folder/only_file] if only_file else list(folder.glob('*.png')))
         if not files:
             raise ValueError(f'No loose PNGs in {folder}')
         slots = []
@@ -100,7 +109,7 @@ def build(source=SOURCE, dest=DEST):
         ids = [number(path) for path in files]
         if len(ids) != len(set(ids)) or any(i < 1 for i in ids):
             raise ValueError(f'Duplicate or invalid part numbers: {folder}')
-        if numeric and only_files is None and ids != list(range(1, len(ids) + 1)):
+        if numeric and only_files is None and only_file is None and ids != list(range(1, len(ids) + 1)):
             raise ValueError(f'Melee numbering must be sequential from 1: {folder}')
         for path in files:
             raw = path.read_bytes()
@@ -138,84 +147,82 @@ def build(source=SOURCE, dest=DEST):
         'hand':add(f'{characters}/hand', numeric=True)}
     catalog['body_ids'] = list(OUTFITS)
     catalog['body_labels'] = list(OUTFITS.values())
+    # Equipment rows describe families. The ZIP identifies each color/style by its resource ID.
+    equipment = json.loads((ROOT / 'data/equipment.json').read_text())['items']
+    catalog['equipment'] = {str(row['item_id']): {**row, 'resources': {}} for row in equipment}
+    def register_gear(resource_id, sheet, kind):
+        family_id = resource_id - (resource_id % 10) + 1
+        entry = catalog['equipment'][str(family_id)]
+        if entry['kind'] != kind:
+            raise ValueError(f'Wrong equipment family for {resource_id}')
+        entry['resources'][str(resource_id)] = sheet
+
     for outfit in OUTFITS:
-        catalog['bodies'].append(add(f'sprites/Characters/body/{outfit}',
-                                     only_files=[f'{i}.png' for i in range(1, 9)], numeric=True))
-    # Register every held weapon by filename, not its position in a sheet.
-    # Projectile/shot PNGs remain editable sources, not separate equipped weapons.
-    for category in ['melee', 'ranged']:
-        for folder in sorted((source / 'sprites/weapons' / category).iterdir()):
-            if not folder.is_dir() or folder.name.endswith('_shot'):
-                continue
-            melee = category == 'melee'
+        resource_id = ARMOR_ART[outfit]
+        sheet = add(f'sprites/Armor/{resource_id}', numeric=True)
+        if len(catalog['sheets'][sheet]['slots']) != 8:
+            raise ValueError(f'Expected eight outfit frames: {resource_id}')
+        catalog['bodies'].append(sheet)
+        register_gear(resource_id, sheet, '갑옷')
+    for helmet in sorted((source / 'sprites/Helmet').glob('*.png')):
+        sheet = add('sprites/Helmet', only_file=helmet.name, numeric=True)
+        register_gear(int(helmet.stem), sheet, '투구')
+    catalog['infantry_helmet'] = catalog['equipment']['4051']['resources']['4051']
+
+    # External IDs name the files. The independent selector numbers keep old presets valid.
+    sheet_items = json.loads((ROOT / 'data/weapon_ids.json').read_text())['items']
+    for key, row in sheet_items.items():
+        if (type(row['item_id']) is not int or row['item_id'] <= 0
+                or type(row['equip_type']) is not int or row['equip_type'] not in range(4)
+                or type(row['is_unique']) is not bool):
+            raise ValueError(f'Invalid weapon sheet data: {key}')
+    key_by_id = {row['item_id']: key for key, row in sheet_items.items()}
+    if len(key_by_id) != len(sheet_items):
+        raise ValueError('Duplicate weapon sheet ID')
+    for category in ('Melee', 'Ranged'):
+        for folder in sorted((source / 'sprites/Weapons' / category).iterdir()):
             family = folder.name
-            if melee:
-                hands, family = folder.name.split('_', 1)
-                if hands not in ('one', 'two'):
-                    raise ValueError(f'Expected one_ or two_ in {folder}')
-            prefix = family + '_big' if melee and hands == 'two' and family in ('axe', 'blunt', 'sword') else family
-            files = None
-            if folder.name in ('two_axe', 'two_blunt'):
-                files = [p.name for p in folder.glob('*.png') if f'{folder.name}/{p.stem}' in offsets]
-                if not files:
-                    continue
-            key = add(folder.relative_to(source).as_posix(), prefix + '_', only_files=files, numeric=melee or family == 'bow')
-            slots = catalog['sheets'][key]['slots']
-            if melee:
-                catalog['melee_groups'][folder.name] = [f"{folder.name}/{slot['id']}" for slot in slots]
-                if family != 'shield':
-                    catalog['primary_types'].append(folder.name)
+            if not folder.is_dir() or (category == 'Ranged' and family != 'bow'):
+                continue
+            key = add(folder.relative_to(source).as_posix(), numeric=True,
+                      only_files=[p.name for p in folder.glob('*.png')])
+            group = []
+            if category == 'Melee':
+                hands, kind = family.split('_', 1)
+                catalog['melee_groups'][family] = group
+                if kind != 'shield':
+                    catalog['primary_types'].append(family)
                 if hands == 'one':
-                    catalog['secondary_types'].append(folder.name)
-            elif family in ('bow', 'crossbow'):
-                # Append to preserve the primary type indices in saved appearances.
+                    catalog['secondary_types'].append(family)
+            else:
+                kind = family
                 catalog['primary_types'].append(family)
-                catalog['ranged_groups'][family] = []
-            for index, slot in enumerate(slots):
-                equipment_id = f"{folder.name}/{slot['id']}" if melee or family == 'bow' else slot['name']
-                if folder.name == 'one_shield':
-                    width, height = slot['size']
+                catalog['ranged_groups'][family] = group
+            for index, slot in enumerate(catalog['sheets'][key]['slots']):
+                item_key = key_by_id[slot['id']]
+                expected_family, number = item_key.split('/')
+                if expected_family != family:
+                    raise ValueError(f'{item_key} does not belong in {folder}')
+                row = sheet_items[item_key]
+                width, height = slot['size']
+                if family == 'one_shield':
                     grip = [width // 2, height // 2]
-                elif folder.name == 'one_axe':
-                    # The secondary slot takes a source pixel as its grip. Match the primary pivot and sheet Y.
-                    width, height = slot['size']
-                    grip = [width // 2, height // 2 + offsets.get(equipment_id, 0)]
+                elif family == 'one_axe':
+                    grip = [width // 2, height // 2 + offsets[item_key]]
                 else:
                     with Image.open(source / slot['source']) as image:
-                        grip = weapon_grip(family, slot['name'], image.convert('RGBA'))
-                if family in catalog['ranged_groups']:
-                    catalog['ranged_groups'][family].append(equipment_id)
-                if equipment_id in catalog['weapon_items']:
-                    raise ValueError(f"Duplicate equipment ID: {slot['name']}")
-                catalog['weapon_items'][equipment_id] = {
-                    'id': equipment_id, 'family': folder.name, 'sheet': key, 'slot': index,
-                    'number': slot['id'], 'price': 100,
-                    'grip': grip, 'attack': 'bow_shot' if family == 'bow' else ('thrust_attack' if family == 'spear' else 'chop_attack')}
-    for equipment_id, y_up in offsets.items():
-        if equipment_id not in catalog['weapon_items']:
-            if equipment_id.startswith('two_axe/'):
-                continue  # The art may arrive after its spreadsheet row.
-            raise ValueError(f'Sheet weapon missing from source: {equipment_id}')
-        catalog['weapon_items'][equipment_id]['y_up'] = y_up
-    weapon_data = json.loads((ROOT / 'data/weapon_ids.json').read_text(encoding='utf-8'))
-    sheet_items = weapon_data['items']
-    ids = [row['item_id'] for row in sheet_items.values()]
-    if any(type(i) is not int or i <= 0 for i in ids) or len(set(ids)) != len(ids):
-        raise ValueError('Weapon sheet IDs must be unique positive integers')
-    for key, row in sheet_items.items():
-        if type(row['equip_type']) is not int or row['equip_type'] not in range(4) or type(row['is_unique']) is not bool:
-            raise ValueError(f'Invalid sheet equipment data: {key}')
-    for key, item in catalog['weapon_items'].items():
-        if key in sheet_items:
-            item.update(sheet_items[key])
-        else:
-            # Shields and crossbows have no sheet rows yet. Preserve their old grips.
-            item['equip_type'] = 1 if item['family'] == 'crossbow' else 0
-            item['is_unique'] = False
-        item['two_handed'] = item['equip_type'] != 0
+                        grip = weapon_grip(kind, slot['name'], image.convert('RGBA'))
+                group.append(item_key)
+                catalog['weapon_items'][item_key] = {
+                    **row, 'id': item_key, 'family': family, 'sheet': key, 'slot': index,
+                    'number': int(number), 'price': 100, 'grip': grip,
+                    'two_handed': row['equip_type'] != 0, 'y_up': offsets.get(item_key, 0),
+                    'attack': 'bow_shot' if kind == 'bow' else ('thrust_attack' if kind == 'spear' else 'chop_attack')}
+            group.sort(key=lambda item: catalog['weapon_items'][item]['number'])
+    if set(catalog['weapon_items']) != set(sheet_items):
+        raise ValueError('Sheet weapons and equipped art differ')
     catalog['attack_effect'] = add('sprites/VFX/weapon/weaponfx03')
     catalog['thrust_effect'] = add('sprites/VFX/weapon/weaponfx02')
-    catalog['infantry_helmet'] = add('sprites/wardrobe/metal/metal', only_file='metal_20.png')
     catalog['attack_references'] = {}
     for attack in ['chop_attack', 'thrust_attack']:
         guide = source / f'Animation Guide/{attack}_sample.gif'
@@ -232,11 +239,11 @@ def build(source=SOURCE, dest=DEST):
 
     # Each numbered bow has twelve consecutive native shooting frames.
     shot_count = 12 * len(catalog['ranged_groups']['bow'])
-    catalog['bow_shot'] = add('sprites/weapons/ranged/bow_shot',
+    catalog['bow_shot'] = add('Animations/bow_shot',
                               only_files=[f'bow_shot_{i:02d}.png' for i in range(1, shot_count + 1)])
-    catalog['arrow'] = add('sprites/weapons/projectiles/arrow', filename_prefix='arrow', only_file='arrow1.png')
+    catalog['arrow'] = add('sprites/Weapons/Projectiles/arrow', filename_prefix='arrow', only_file='arrow1.png')
     catalog['attack_references']['bow_shot'] = {'frames':12, 'durations_ms':[100]*12,
-        'source':'sprites/weapons/ranged/bow_shot', 'release_frame':7}
+        'source':'Animations/bow_shot', 'release_frame':7}
 
     pages = [Image.new('RGBA', (PAGE_SIZE,PAGE_SIZE))]
     x = y = GUTTER

@@ -1,9 +1,8 @@
 {
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1BWG4PpFc1Berv_unuYejSReYtNKQtu-MyeWKj5tWXKY/edit#gid=1008322047",
+  "range": "B1:D123",
+  "synced_on": "2026-12-02",
   "sheet": "무기",
-  "range": "B1:D115",
-  "synced_on": "2026-11-27",
-  "polearm_source": {"range": "B99:D108", "synced_on": "2026-11-29"},
   "rows": [
     ["이름(한글)", "종류", "Y"],
     ["한손검1", "한손검", 6],
@@ -90,6 +89,7 @@
     ["양손둔기4", "양손둔기", 5],
     ["양손둔기5", "양손둔기", 5],
     ["양손둔기6", "양손둔기", 5],
+    ["양손둔기7", "양손둔기", 5],
     ["창1", "창", 6],
     ["창2", "창", 6],
     ["창3", "창", 6],

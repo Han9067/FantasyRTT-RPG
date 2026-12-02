@@ -115,7 +115,7 @@ func art_check() -> void:
 		var actual := frames.get_frame_texture("attack",i).get_image()
 		strip.blit_rect(actual,Rect2i(Vector2i.ZERO,Art.FRAME_SIZE),Vector2i((i%6)*Art.FRAME_SIZE.x,(i/6)*Art.FRAME_SIZE.y))
 		assert(Art.pose("attack",i,"bow_shot",3).body_frame == 0)
-	assert(Art.part_image(catalog.arrow,0).get_data() == Image.load_from_file("res://art/medieval/sprites/weapons/projectiles/arrow/arrow1.png").get_data())
+	assert(Art.part_image(catalog.arrow,0).get_data() == Image.load_from_file("res://art/medieval/sprites/Weapons/Projectiles/arrow/arrow1.png").get_data())
 	strip.save_png("/workspace/outputs/archer-shot-strip.png")
 	print("PASS: infantry appearance, two-handed bow/1, all 12 native bow_shot poses, original arrow1")
 

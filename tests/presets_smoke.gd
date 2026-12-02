@@ -147,13 +147,14 @@ func run() -> void:
 	assert(restored.save_appearance(0, bow) == OK and data.load(path) == OK)
 	assert(data.get_value("presets", "0").primary_item_id == 1807)
 	var crossbow := Art.defaults()
-	crossbow.weapon = Art.data().primary_types.find("crossbow")
+	crossbow.weapon = 9
 	crossbow.weapon_item = 2
-	assert(restored.save_appearance(0, crossbow) == OK)
+	data.set_value("presets", "0", crossbow)
+	assert(data.save(path) == OK)
 	game.preset_store = Store.new(path)
 	game.apply_preset(0)
 	assert(Art.equipped_weapon(game.appearance).id == "bow/1")
-	assert(Art.equipped_weapon(game.preset_store.get_appearance(0)).id == "crossbow_03")
+	assert(Art.equipped_weapon(game.preset_store.get_appearance(0)).id == "bow/1")
 	# Old shield records store a zero-based position in the original 48-item list.
 	var old_shield := Art.defaults()
 	old_shield.offhand = Art.data().secondary_types.find("one_shield")

@@ -28,6 +28,10 @@ func _init(storage_path := "user://appearance_presets.cfg") -> void:
 			var old_face := clampi(int(saved.face), 0, LEGACY_EYES.size() - 1)
 			saved.eye = LEGACY_EYES[old_face]
 			saved.gender = 0
+		# Catalogs through 0.0.99 stored the removed crossbow at index 9.
+		if saved is Dictionary and saved.get("weapon") == 9:
+			saved.weapon = Art.data().primary_types.find("bow")
+			saved.weapon_item = 0
 		slots[i] = clean_appearance(saved)
 		if slots[i].is_empty(): continue
 		if version == 1 and slots[i].offhand == Art.data().secondary_types.find("one_shield"):

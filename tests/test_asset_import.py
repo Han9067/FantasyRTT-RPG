@@ -21,7 +21,7 @@ class AssetImportTest(unittest.TestCase):
             source, runtime = root/'source', root/'runtime'
             shutil.copytree(ROOT/'art/medieval', source)
             runtime.mkdir()
-            weapons = source/'sprites/weapons'
+            weapons = source/'sprites/Weapons'
             archive = root/'weapons.zip'
             inputs = {p.relative_to(weapons).as_posix(): p.read_bytes() for p in weapons.rglob('*.png')}
             untouched = {p.relative_to(source).as_posix(): p.read_bytes() for p in source.rglob('*') if p.is_file() and not p.is_relative_to(weapons)}
@@ -46,7 +46,7 @@ class AssetImportTest(unittest.TestCase):
             source, runtime = root/'source', root/'runtime'
             shutil.copytree(ROOT/'art/medieval', source)
             runtime.mkdir()
-            melee = source/'sprites/weapons/melee'
+            melee = source/'sprites/Weapons/Melee'
             inputs = {p.relative_to(melee).as_posix(): p.read_bytes() for p in melee.rglob('*.png')}
             untouched = {p.relative_to(source).as_posix(): p.read_bytes() for p in source.rglob('*')
                          if p.is_file() and not p.is_relative_to(melee)}
@@ -59,7 +59,7 @@ class AssetImportTest(unittest.TestCase):
             self.assertEqual({p.relative_to(melee).as_posix():p.read_bytes() for p in melee.rglob('*.png')}, inputs)
             for name, data in untouched.items(): self.assertEqual((source/name).read_bytes(), data)
             catalog = (runtime/'catalog.json').read_bytes()
-            with zipfile.ZipFile(archive,'w') as z: z.writestr('one_axe/1.png',inputs['one_axe/1.png'])
+            with zipfile.ZipFile(archive,'w') as z: z.writestr('one_axe/1.png',inputs['one_axe/1201.png'])
             with patch.object(importer,'SOURCE',source), patch.object(importer,'DEST',runtime), patch.object(sys,'argv',['import',str(archive),'--melee']):
                 with self.assertRaises(ValueError): importer.main()
             self.assertEqual((runtime/'catalog.json').read_bytes(), catalog)

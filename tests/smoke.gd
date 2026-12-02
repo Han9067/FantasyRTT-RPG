@@ -31,7 +31,7 @@ func run() -> void:
 			assert(original.get_data() == Art.part_image(path, i).get_data(), "Atlas/import changed source pixels")
 			assert(Rect2i(Vector2i.ZERO, Art.atlas_image(slot.atlas).get_size()).encloses(Art.part_rect(path, i)))
 			part_count += 1
-	assert(part_count == 460)
+	assert(part_count == 467)
 	for sheet in catalog.bodies:
 		var slots: Array = catalog.sheets[sheet].slots
 		assert(slots.size() == 8)
@@ -41,8 +41,8 @@ func run() -> void:
 	assert(Art.count(config, "eye") == 8)
 	assert(Art.count(config, "body") == 13)
 	assert(Art.count(config, "hair") == 8 and Art.count(config, "hair_color") == 6)
-	assert(Art.count(config, "weapon") == 10 and Art.count(config, "offhand") == 5)
-	assert(catalog.weapon_items.size() == 125)
+	assert(Art.count(config, "weapon") == 9 and Art.count(config, "offhand") == 5)
+	assert(catalog.weapon_items.size() == 122)
 	assert(not catalog.primary_types.has("one_shield"))
 	assert(catalog.secondary_types == ["one_axe", "one_blunt", "one_shield", "one_sword"])
 	assert(Art.PRIMARY_WEAPON_PIVOT == Vector2(0.5,0.5))
@@ -119,7 +119,7 @@ func run() -> void:
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	assert(game.game_version == "0.0.99")
+	assert(game.game_version == "0.0.100")
 	for item: Dictionary in Art.data().weapon_items.values():
 		assert(item.price == 100)
 		assert(item["is_unique"] is bool)
@@ -259,7 +259,7 @@ func run() -> void:
 		assert(game.player_age == 40 and game.player_name == "파츠 테스트")
 	for old in ["assets/characters", "assets/adventurers", "assets/adventurers_side", "tests/fixtures", "tools/references"]:
 		assert(not DirAccess.dir_exists_absolute("res://" + old))
-	print("PASS: 460 loose parts match their atlas pixels; two weapon slots; 9 selectors; original GIF six-frame/100ms attack, fixed body, left follow-through, trail alignment and two-column scroll-free layout; skin-matched hands; unclipped animations and world entry continuity")
+	print("PASS: 467 loose parts match their atlas pixels; two weapon slots; 9 selectors; original GIF six-frame/100ms attack, fixed body, left follow-through, trail alignment and two-column scroll-free layout; skin-matched hands; unclipped animations and world entry continuity")
 	quit()
 
 func verify_dual_axes() -> void:
@@ -328,7 +328,7 @@ func verify_equipment(catalog: Dictionary) -> void:
 	for number in range(1, 11):
 		expected_offsets["two_axe/%d" % number] = 5 if number <= 6 else 6
 	assert(catalog.melee_groups.two_axe == expected_offsets.keys())
-	var two_blunt_offsets := [5, 5, 5, 5, 5, 5]
+	var two_blunt_offsets := [5, 5, 5, 5, 5, 5, 5]
 	for index in range(two_blunt_offsets.size()):
 		expected_offsets["two_blunt/%d" % (index + 1)] = two_blunt_offsets[index]
 	var two_spear_offsets := [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
@@ -351,7 +351,7 @@ func verify_equipment(catalog: Dictionary) -> void:
 		expected_offsets["one_sword/%d" % (index + 1)] = sword_offsets[index]
 	for number in range(1, 8): expected_offsets["bow/%d" % number] = 2
 	for removed in ["melee weapons", "ranged weapons", "throwing weapons", "ranged/pistol", "ranged/musket", "ranged/arquebus"]:
-		assert(not DirAccess.dir_exists_absolute("res://art/medieval/sprites/weapons/" + removed))
+		assert(not DirAccess.dir_exists_absolute("res://art/medieval/sprites/Weapons/" + removed))
 	for id in catalog.weapon_items:
 		config.equipped_weapon = id
 		var weapon: Dictionary = Art.equipped_weapon(config)

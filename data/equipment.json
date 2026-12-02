@@ -1,0 +1,18 @@
+{
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1BWG4PpFc1Berv_unuYejSReYtNKQtu-MyeWKj5tWXKY/edit#gid=588920029",
+  "items": [
+    {"item_id": 3001, "name": "튜닉", "kind": "갑옷"},
+    {"item_id": 3011, "name": "가죽 조끼", "kind": "갑옷"},
+    {"item_id": 3021, "name": "갬비슨", "kind": "갑옷"},
+    {"item_id": 3031, "name": "사슬 갑옷", "kind": "갑옷"},
+    {"item_id": 4001, "name": "갬비슨 코이프", "kind": "투구"},
+    {"item_id": 4011, "name": "가죽 모자", "kind": "투구"},
+    {"item_id": 4021, "name": "사슬 코이프", "kind": "투구"},
+    {"item_id": 4031, "name": "스팡겐헬름", "kind": "투구"},
+    {"item_id": 4041, "name": "나살 헬멧", "kind": "투구"},
+    {"item_id": 4051, "name": "케틀햇", "kind": "투구"},
+    {"item_id": 4061, "name": "바시넷", "kind": "투구"},
+    {"item_id": 5001, "name": "가죽 장갑", "kind": "장갑"},
+    {"item_id": 6001, "name": "짧은 신발", "kind": "신발"}
+  ]
+}

@@ -59,7 +59,7 @@ func run() -> void:
 		"one_sword/1": Vector2(PI / 4, 2), "two_axe/2": Vector2(PI / 4, 2),
 		"one_shield/1": Vector2(0, 2), "two_spear/13": Vector2(PI / 4, 1.5),
 		"two_polearm/1": Vector2(PI / 4, 1.5),
-		"bow/1": Vector2(-PI / 4, 2), "crossbow_01": Vector2(-PI / 4, 2)
+		"bow/1": Vector2(-PI / 4, 2)
 	}
 	for id in poses:
 		var item: Dictionary = CharacterArt.data().weapon_items[id]

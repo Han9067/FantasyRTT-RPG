@@ -1,6 +1,6 @@
 extends Control
 
-var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.99")
+var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.100")
 const PresetStore = preload("res://scripts/character_presets.gd")
 const CharacterArt = preload("res://scripts/character_art.gd")
 
@@ -374,10 +374,6 @@ func apply_preset(slot: int) -> void:
 	var saved: Dictionary = preset_store.get_appearance(slot)
 	if saved.is_empty(): return
 	saved.gender = selected_gender
-	# Old presets can contain a crossbow. Substitute the final visible ranged option on load.
-	if CharacterArt.data().primary_types[saved.weapon] == "crossbow":
-		saved.weapon = CharacterArt.data().primary_types.find("bow")
-		saved.weapon_item = 0
 	CharacterArt.normalize(saved)
 	appearance = saved
 	character_frames = CharacterArt.animations(appearance)

@@ -2,6 +2,7 @@
 """Replace the complete source tree with a validated ZIP; never merge stale files.
 For a single image edit, replace its PNG directly and run build_medieval_atlas.py.
 """
+import json
 import shutil
 import stat
 import sys
@@ -12,15 +13,18 @@ from build_medieval_atlas import build, SOURCE, DEST
 
 
 def main():
-    weapons_only = '--weapons' in sys.argv[2:]
-    melee_only = '--melee' in sys.argv[2:]
-    if weapons_only and melee_only:
-        raise ValueError('Choose only one import scope')
-    subtree = 'sprites/weapons/melee' if melee_only else 'sprites/weapons'
+    scopes = {'--melee': 'sprites/Weapons/Melee', '--weapons': 'sprites/Weapons', '--sprites': 'sprites'}
+    flags = sys.argv[2:]
+    if flags and (len(flags) != 1 or flags[0] not in scopes):
+        raise ValueError('Choose one import scope: --sprites, --weapons or --melee')
+    subtree = scopes[flags[0]] if flags else ''
+    weapons_only = subtree == 'sprites/Weapons'
+    melee_only = subtree == 'sprites/Weapons/Melee'
+    sheet_items = json.loads((Path(__file__).resolve().parents[1] / 'data/weapon_ids.json').read_text())['items']
     with tempfile.TemporaryDirectory(prefix='medieval-import-', dir=SOURCE.parent) as temp:
         staging = Path(temp)/'source'
         generated = Path(temp)/'runtime'
-        if weapons_only or melee_only:
+        if subtree:
             shutil.copytree(SOURCE, staging)
             shutil.rmtree(staging/subtree)
             imported = staging/subtree
@@ -38,13 +42,21 @@ def main():
                         or stat.S_ISLNK(info.external_attr >> 16)
                         or path.suffix.lower() not in {'.png', '.gif', '.rtf'}):
                     raise ValueError(f'Invalid asset entry: {info.filename}')
-                if weapons_only and path.parts[0] == 'weapons':
-                    path = path.relative_to('weapons')
+                if weapons_only and path.parts[0].lower() == 'weapons':
+                    path = PurePosixPath(*path.parts[1:])
                 if weapons_only and path.parts[0] in {'melee weapons', 'ranged weapons'}:
                     path = PurePosixPath(path.parts[0].removesuffix(' weapons'), *path.parts[1:])
+                if weapons_only:
+                    path = PurePosixPath(path.parts[0].capitalize(), *path.parts[1:])
+                full_path = PurePosixPath(subtree) / path
+                if (len(full_path.parts) == 5 and full_path.parts[:3] in (
+                        ('sprites', 'Weapons', 'Melee'), ('sprites', 'Weapons', 'Ranged'))):
+                    row = sheet_items.get(f'{full_path.parent.name}/{full_path.stem}')
+                    if row:
+                        path = path.with_name(f"{row['item_id']}.png")
                 if str(path) in names:
                     raise ValueError(f'Duplicate asset entry: {path}')
-                if weapons_only and (path.parts[0] not in {'melee', 'ranged', 'projectiles'} or path.suffix.lower() != '.png'):
+                if weapons_only and (path.parts[0] not in {'Melee', 'Ranged', 'Projectiles'} or path.suffix.lower() != '.png'):
                     raise ValueError(f'Invalid weapon entry: {info.filename}')
                 if melee_only and (len(path.parts) != 2 or path.parts[0] not in {
                         'one_axe', 'one_blunt', 'one_sword', 'one_shield', 'two_axe',
@@ -76,7 +88,7 @@ def main():
             metadata = DEST/(page.name+'.import')
             if metadata.is_file():
                 shutil.copy2(metadata, generated/metadata.name)
-        target = SOURCE/subtree if weapons_only or melee_only else SOURCE
+        target = SOURCE / subtree
         backups, installed = [], []
         try:
             for directory, prepared in [(target, imported), (DEST, generated)]:
@@ -93,7 +105,7 @@ def main():
             for directory, backup in reversed(backups):
                 backup.rename(directory)
             raise
-        print(f'Replaced {"melee" if melee_only else ("weapons" if weapons_only else "source")} with exactly {len(names)} ZIP files; no previous files retained in that subtree.')
+        print(f'Replaced {subtree or "source"} with exactly {len(names)} ZIP files; no previous files retained in that subtree.')
 
 if __name__ == '__main__':
     main()

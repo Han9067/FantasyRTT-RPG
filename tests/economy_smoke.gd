@@ -26,7 +26,7 @@ func run() -> void:
 			assert(union.has(id))
 	var source := "city_01"
 	var dest := "city_02"
-	var silver := 5024
+	var silver := 9024
 	var price := econ.quote(source, silver, true)
 	assert(price < econ.quote(dest, silver, false))
 	econ.change_stock(source, silver, -65)
