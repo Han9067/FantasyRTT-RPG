@@ -172,7 +172,18 @@ func run() -> void:
 	await process_frame
 	var recruitment := map.plaza.get_node("Sheet/Contents/RecruitmentPanel") as PanelContainer
 	var plaza_exit := map.plaza.get_node("Sheet/Contents/Exit") as Button
-	assert(map.plaza.visible and recruitment.get_child_count() == 0 and recruitment.size.y > 0)
+	assert(map.plaza.visible and recruitment.size.y > 0)
+	var cards := map.plaza.get_node("%Cards") as HBoxContainer
+	assert(cards.get_child_count() == 5)
+	var names := ["검병", "도끼병", "둔기병", "창병", "궁병"]
+	for i in names.size():
+		var card := cards.get_child(i) as Button
+		assert(card.accessibility_name == names[i] and card.size.x == card.size.y)
+		assert(not card.disabled and card.pressed.get_connections().is_empty())
+		assert((card.get_child(0) as TextureRect).texture != null)
+	var details := recruitment.get_node("Layout/Details")
+	assert(details.get_node("Portrait").size.x > 0 and details.get_node("Information").position.x > details.get_node("Portrait").position.x)
+	assert(details.get_node("Information/Column/Footer/Recruit").disabled)
 	assert(absf(plaza_exit.get_global_rect().get_center().x - map.plaza.size.x / 2) <= 1.0)
 	assert(plaza_exit.global_position.y >= recruitment.get_global_rect().end.y)
 	assert(not map.can_interact_at(Vector2.ZERO))

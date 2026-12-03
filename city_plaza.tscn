@@ -1,6 +1,10 @@
-[gd_scene format=3]
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/city_plaza.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/silver_crown.png" id="2"]
 
 [node name="CityPlaza" type="ColorRect"]
+script = ExtResource("1")
 visible = false
 texture_filter = 1
 anchor_right = 1.0
@@ -8,13 +12,6 @@ anchor_bottom = 1.0
 color = Color(0.12, 0.08, 0.04, 0.48)
 
 [node name="Sheet" type="PanelContainer" parent="."]
-anchor_left = 0.16
-anchor_top = 0.13
-anchor_right = 0.84
-anchor_bottom = 0.87
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="Contents" type="VBoxContainer" parent="Sheet"]
 theme_override_constants/separation = 14
 
@@ -25,6 +22,53 @@ theme_override_font_sizes/font_size = 26
 
 [node name="RecruitmentPanel" type="PanelContainer" parent="Sheet/Contents"]
 size_flags_vertical = 3
+
+[node name="Layout" type="VBoxContainer" parent="Sheet/Contents/RecruitmentPanel"]
+theme_override_constants/separation = 16
+
+[node name="Cards" type="HBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout"]
+unique_name_in_owner = true
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Details" type="HBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout"]
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="Portrait" type="PanelContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.55
+
+[node name="Information" type="PanelContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details"]
+size_flags_horizontal = 3
+
+[node name="Column" type="VBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information"]
+theme_override_constants/separation = 8
+
+[node name="Stats" type="VBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
+size_flags_vertical = 3
+
+[node name="Divider" type="HSeparator" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
+
+[node name="Footer" type="HBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
+theme_override_constants/separation = 6
+
+[node name="Cost" type="Label" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+text = "모집 비용"
+
+[node name="Crown" type="TextureRect" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+texture = ExtResource("2")
+stretch_mode = 3
+
+[node name="Amount" type="Label" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+text = "—"
+size_flags_horizontal = 3
+
+[node name="Recruit" type="Button" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+text = "모집"
+disabled = true
+focus_mode = 0
 
 [node name="Exit" type="Button" parent="Sheet/Contents"]
 custom_minimum_size = Vector2(144, 44)
