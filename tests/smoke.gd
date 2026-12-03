@@ -120,7 +120,7 @@ func run() -> void:
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	assert(game.game_version == "0.0.104")
+	assert(game.game_version == "0.0.105")
 	for item: Dictionary in Art.data().weapon_items.values():
 		assert(item.price == 100)
 		assert(item["is_unique"] is bool)
@@ -432,7 +432,7 @@ func verify_equipment(catalog: Dictionary) -> void:
 					if weapon.equip_type not in [1, 2]: assert(pose.free_hand.x + 8 == 87)
 				if weapon.family == "two_sword":
 					var baseline := Art.pose(animation, f, weapon.attack, weapon.equip_type)
-					assert(pose.grip == baseline.grip + Vector2i.UP and pose.effect_origin == baseline.effect_origin + Vector2i.UP)
+					assert(pose.grip == baseline.grip + Vector2i(0, -3) and pose.effect_origin == baseline.effect_origin + Vector2i(0, -3))
 				if weapon.family == "one_blunt":
 					assert(pose == Art.pose(animation, f, weapon.attack, 0, "one_axe"))
 				if weapon.family == "one_axe":
