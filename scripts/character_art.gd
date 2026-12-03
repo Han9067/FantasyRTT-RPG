@@ -185,6 +185,7 @@ static func pose(animation: String, frame: int, attack_type := "chop_attack", eq
 		if equip_type >= 0:
 			var shift := CROSSBOW_GRIP_SHIFT if family == "crossbow" else PRIMARY_GRIP_SHIFT
 			if family in ["one_axe", "one_blunt"]: shift += ONE_HAND_GRIP_LIFT
+			if family == "two_sword": shift += Vector2i.UP
 			result.grip += shift
 			result.effect_origin += shift
 		if equip_type in [1, 2]:
