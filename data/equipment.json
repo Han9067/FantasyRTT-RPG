@@ -12,7 +12,7 @@
     {"item_id": 4041, "name": "나살 헬멧", "kind": "투구"},
     {"item_id": 4051, "name": "케틀햇", "kind": "투구"},
     {"item_id": 4061, "name": "바시넷", "kind": "투구"},
-    {"item_id": 5001, "name": "가죽 장갑", "kind": "장갑"},
+    {"item_id": 5001, "name": "가죽 장갑", "kind": "장갑", "hand_variants": [1, 2, 3]},
     {"item_id": 6001, "name": "짧은 신발", "kind": "신발"}
   ]
 }

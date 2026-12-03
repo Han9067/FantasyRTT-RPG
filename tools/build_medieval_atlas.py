@@ -144,7 +144,10 @@ def build(source=SOURCE, dest=DEST):
                  for series in ['m','f']],
         'eye':add(f'{characters}/eye', numeric=True),
         'hair':hair,
-        'hand':add(f'{characters}/hand', numeric=True)}
+        'hand':add(f'{characters}/hand', numeric=True,
+                   only_files=[f'{i}.png' for i in [*range(1, 8), *range(11, 18)]])}
+    catalog['gloves'] = add('sprites/Gloves', numeric=True,
+                            only_files=[f'{i}.png' for i in [1, 2, 3, 4, 11, 12, 13, 14]])
     catalog['body_ids'] = list(OUTFITS)
     catalog['body_labels'] = list(OUTFITS.values())
     # Equipment rows describe families. The ZIP identifies each color/style by its resource ID.

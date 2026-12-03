@@ -187,8 +187,9 @@ static func pose(animation: String, frame: int, attack_type := "chop_attack", eq
 			if family in ["one_axe", "one_blunt"]: shift += ONE_HAND_GRIP_LIFT
 			result.grip += shift
 			result.effect_origin += shift
-		if equip_type == 2:
-			var support_center: Vector2i = result.grip + rotated_offset(SUPPORT_HAND_OFFSET, result.rotation)
+		if equip_type in [1, 2]:
+			var spacing := Vector2i(0, 3) if equip_type == 1 else SUPPORT_HAND_OFFSET
+			var support_center: Vector2i = result.grip + rotated_offset(spacing, result.rotation)
 			result.free_hand = support_center - rotated_point(Vector2i(8, 8), Vector2i(16, 16), result.rotation)
 	result.effect_origin += CANVAS_PADDING
 	return result
@@ -306,6 +307,16 @@ static func compose_body_and_head(config: Dictionary, body_frame := 0, bob := 0)
 		paste(img, race.hair[config.gender][config.hair_color], config.hair - 1, head)
 	return img
 
+static func equipped_gloves(config: Dictionary) -> Dictionary:
+	if not config.has("glove_item_id"): return {}
+	var item_id := int(config.glove_item_id)
+	var item: Dictionary = data().equipment.get(str(item_id), {})
+	var variants: Array = item.get("hand_variants", [])
+	if variants.is_empty(): return {}
+	var variant := int(config.get("glove_variant", variants[0]))
+	if not variants.has(float(variant)): variant = int(variants[0])
+	return {"id": item_id, "family": "gloves", "name": item.name, "sheet": data().gloves, "slot": variant - 1}
+
 static func compose(config: Dictionary, animation := "idle", frame := 0, include_weapon := true) -> Image:
 	assert(FRAME_COUNTS.has(animation) and frame >= 0 and frame < frame_count(config, animation))
 	var weapon := equipped_weapon(config) if include_weapon else {}
@@ -313,7 +324,14 @@ static func compose(config: Dictionary, animation := "idle", frame := 0, include
 	var shield: bool = secondary.get("family", "") == "one_shield"
 	var current_pose := pose(animation, frame, weapon.get("attack", "chop_attack"), weapon.get("equip_type", -1), weapon.get("family", ""), secondary.get("family", ""))
 	var img := compose_body_and_head(config, current_pose.body_frame, current_pose.bob)
-	var race := human_data()
+	var sword_grip: bool = weapon.get("family", "") == "two_sword"
+	var hand_sheet: String = human_data().hand
+	# Both sheets are packed in two ordered sets: standard, then sword grip (+10 files).
+	var hand_slot: int = int(config.skin) + (7 if sword_grip else 0)
+	var gloves := equipped_gloves(config)
+	if not gloves.is_empty():
+		hand_sheet = gloves.sheet
+		hand_slot = int(gloves.slot) + (4 if sword_grip else 0)
 	# Draw back to front. A shield covers the secondary hand; the primary hand is foremost.
 	var offhand_position := Vector2i.ZERO
 	if not secondary.is_empty():
@@ -328,15 +346,15 @@ static func compose(config: Dictionary, animation := "idle", frame := 0, include
 	if include_weapon and current_pose.effect >= 0:
 		paste_rotated(img, current_pose.effect_sheet, current_pose.effect, current_pose.effect_origin, current_pose.effect_rotation)
 	var equip_type: int = weapon.get("equip_type", 0)
-	if equip_type == 2 and current_pose.visible:
-		paste_rotated(img, race.hand, config.skin, current_pose.free_hand, current_pose.rotation)
+	if equip_type in [1, 2] and current_pose.visible:
+		paste_rotated(img, hand_sheet, hand_slot, current_pose.free_hand, current_pose.rotation)
 	elif equip_type in [0, 3]:
-		paste(img, race.hand, config.skin, current_pose.free_hand)
+		paste(img, hand_sheet, hand_slot, current_pose.free_hand)
 	if shield:
 		paste(img, secondary.sheet, secondary.slot, offhand_position)
 	if current_pose.visible:
 		var hand_origin: Vector2i = current_pose.grip - rotated_point(Vector2i(8, 8), Vector2i(16, 16), current_pose.rotation)
-		paste_rotated(img, race.hand, config.skin, hand_origin, current_pose.rotation)
+		paste_rotated(img, hand_sheet, hand_slot, hand_origin, current_pose.rotation)
 	return img
 
 static func animations(config: Dictionary) -> SpriteFrames:

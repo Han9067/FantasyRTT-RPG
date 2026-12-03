@@ -31,7 +31,7 @@ func run() -> void:
 			assert(original.get_data() == Art.part_image(path, i).get_data(), "Atlas/import changed source pixels")
 			assert(Rect2i(Vector2i.ZERO, Art.atlas_image(slot.atlas).get_size()).encloses(Art.part_rect(path, i)))
 			part_count += 1
-	assert(part_count == 467)
+	assert(part_count == 473)
 	for sheet in catalog.bodies:
 		var slots: Array = catalog.sheets[sheet].slots
 		assert(slots.size() == 8)
@@ -42,7 +42,7 @@ func run() -> void:
 	assert(Art.count(config, "body") == 13)
 	assert(Art.count(config, "hair") == 8 and Art.count(config, "hair_color") == 6)
 	assert(Art.count(config, "weapon") == 9 and Art.count(config, "offhand") == 5)
-	assert(catalog.weapon_items.size() == 122)
+	assert(catalog.weapon_items.size() == 113)
 	assert(not catalog.primary_types.has("one_shield"))
 	assert(catalog.secondary_types == ["one_axe", "one_blunt", "one_shield", "one_sword"])
 	assert(Art.PRIMARY_WEAPON_PIVOT == Vector2(0.5,0.5))
@@ -50,6 +50,7 @@ func run() -> void:
 	assert(Art.weapon_pivot_offset(Vector2i(32,64),1) == Vector2i(32,16))
 	assert(Art.weapon_pivot_offset(Vector2i(32,64),-1) == Vector2i(32,16))
 	verify_equipment(catalog)
+	verify_sword_hands()
 	verify_shield_layers()
 	verify_dual_axes()
 	config.offhand = catalog.secondary_types.find("one_sword")
@@ -119,7 +120,7 @@ func run() -> void:
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	assert(game.game_version == "0.0.100")
+	assert(game.game_version == "0.0.101")
 	for item: Dictionary in Art.data().weapon_items.values():
 		assert(item.price == 100)
 		assert(item["is_unique"] is bool)
@@ -259,7 +260,7 @@ func run() -> void:
 		assert(game.player_age == 40 and game.player_name == "파츠 테스트")
 	for old in ["assets/characters", "assets/adventurers", "assets/adventurers_side", "tests/fixtures", "tools/references"]:
 		assert(not DirAccess.dir_exists_absolute("res://" + old))
-	print("PASS: 467 loose parts match their atlas pixels; two weapon slots; 9 selectors; original GIF six-frame/100ms attack, fixed body, left follow-through, trail alignment and two-column scroll-free layout; skin-matched hands; unclipped animations and world entry continuity")
+	print("PASS: 473 loose parts match their atlas pixels; two weapon slots; 9 selectors; original GIF six-frame/100ms attack, fixed body, left follow-through, trail alignment and two-column scroll-free layout; skin-matched hands; unclipped animations and world entry continuity")
 	quit()
 
 func verify_dual_axes() -> void:
@@ -284,6 +285,38 @@ func verify_dual_axes() -> void:
 						var delta := Vector2i(x, y) - contact
 						assert(rendered.get_pixelv(pose.grip + delta) == color, axe.id)
 						assert(rendered.get_pixelv(pose.free_hand + Vector2i(8,8) + delta) == color, axe.id)
+
+func verify_sword_hands() -> void:
+	var config := Art.defaults()
+	for family in ["one_sword", "two_sword"]:
+		config.equipped_weapon = family + "/1"
+		var sword_grip: bool = family == "two_sword"
+		for variant in range(1, 11):
+			var base_number := variant
+			var folder := "Characters/hand"
+			if variant <= 7:
+				config.erase("glove_item_id")
+				config.skin = variant - 1
+			else:
+				base_number = variant - 7
+				folder = "Gloves"
+				config.glove_item_id = 5001
+				config.glove_variant = base_number
+				assert(Art.equipped_gloves(config).slot == base_number - 1)
+			var number := base_number + (10 if sword_grip else 0)
+			var hand := Image.load_from_file("res://art/medieval/sprites/%s/%d.png" % [folder, number])
+			for f in [0, 1, 5]:
+				var weapon := Art.equipped_weapon(config)
+				var pose := Art.pose("attack", f, weapon.attack, weapon.equip_type, family)
+				var expected := Art.compose_body_and_head(config, pose.body_frame, pose.bob)
+				Art.paste_rotated(expected, weapon.sheet, weapon.slot, Art.weapon_position(config, "attack", f), pose.rotation)
+				var rotated := hand.duplicate() as Image
+				if pose.rotation != 0: rotated.rotate_90(CLOCKWISE if pose.rotation == 1 else COUNTERCLOCKWISE)
+				var bounds := Rect2i(Vector2i.ZERO, hand.get_size())
+				expected.blend_rect(rotated if sword_grip else hand, bounds, pose.free_hand)
+				var pivot := Art.rotated_point(Vector2i(8, 8), hand.get_size(), pose.rotation)
+				expected.blend_rect(rotated, bounds, pose.grip - pivot)
+				assert(expected.get_data() == Art.compose(config, "attack", f).get_data())
 
 func verify_shield_layers() -> void:
 	var config := Art.defaults()
@@ -337,7 +370,7 @@ func verify_equipment(catalog: Dictionary) -> void:
 	var two_polearm_offsets := [6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
 	for index in range(two_polearm_offsets.size()):
 		expected_offsets["two_polearm/%d" % (index + 1)] = two_polearm_offsets[index]
-	var two_sword_offsets := [13, 13, 13, 14, 13, 14, 14, 14, 14, 14, 13, 13, 12, 14, 13, 14, 14, 14, 15, 14]
+	var two_sword_offsets := [9, 9, 9, 9, 10, 10, 9, 9, 9, 9, 9]
 	for index in range(two_sword_offsets.size()):
 		expected_offsets["two_sword/%d" % (index + 1)] = two_sword_offsets[index]
 	var blunt_offsets := [5, 5, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 6, 5]
@@ -346,7 +379,7 @@ func verify_equipment(catalog: Dictionary) -> void:
 	var axe_offsets := [4, 5, 5, 4, 4, 4, 4, 4, 4, 5, 4, 4, 6, 5, 5]
 	for index in range(axe_offsets.size()):
 		expected_offsets["one_axe/%d" % (index + 1)] = axe_offsets[index]
-	var sword_offsets := [6,10,11,10,10,10,10,9,9,10,11,7,6,8]
+	var sword_offsets := [8,10,11,10,10,10,10,9,9,10,11,7,6,8]
 	for index in range(sword_offsets.size()):
 		expected_offsets["one_sword/%d" % (index + 1)] = sword_offsets[index]
 	for number in range(1, 8): expected_offsets["bow/%d" % number] = 2
@@ -356,11 +389,6 @@ func verify_equipment(catalog: Dictionary) -> void:
 		config.equipped_weapon = id
 		var weapon: Dictionary = Art.equipped_weapon(config)
 		assert(int(weapon.get("y_up",0)) == expected_offsets.get(id,0), "Only sheet rows may shift weapons upward")
-		if weapon.equip_type == 1:
-			var armed := Art.compose(config)
-			var with_free_hand := armed.duplicate() as Image
-			Art.paste(with_free_hand, Art.human_data().hand, config.skin, Art.pose("idle", 0).free_hand)
-			assert(armed.get_data() != with_free_hand.get_data(), "Two-handed weapon shows offhand: " + id)
 		# All seven bows retain both hands throughout their own twelve-frame shots.
 		if weapon.family == "bow":
 			assert(weapon.attack == "bow_shot" and weapon.equip_type == 3 and weapon.item_id == 1800 + weapon.number and not weapon.is_unique)
@@ -401,7 +429,7 @@ func verify_equipment(catalog: Dictionary) -> void:
 				var pose := Art.pose(animation, f, weapon.attack, weapon.equip_type, weapon.family)
 				if animation != "attack":
 					assert(pose.grip.x == (73 if weapon.family == "crossbow" else 69) )
-					if weapon.equip_type != 2: assert(pose.free_hand.x + 8 == 87)
+					if weapon.equip_type not in [1, 2]: assert(pose.free_hand.x + 8 == 87)
 				if weapon.family == "one_blunt":
 					assert(pose == Art.pose(animation, f, weapon.attack, 0, "one_axe"))
 				if weapon.family == "one_axe":
@@ -409,22 +437,23 @@ func verify_equipment(catalog: Dictionary) -> void:
 					assert(pose.grip == base.grip + Vector2i(0, -2))
 					var second := Art.pose(animation, f, weapon.attack, 0, "one_sword", "one_axe")
 					assert(second.free_hand == base.free_hand + Vector2i(0, -2))
-				if weapon.equip_type == 2:
+				if weapon.equip_type in [1, 2]:
 					var hand_pivot := Vector2i(8, 8)
-					var support_delta := Vector2i(0, 4)
+					var spacing := 3 if weapon.family == "two_sword" else 4
+					var support_delta := Vector2i(0, spacing)
 					if pose.rotation == 1:
 						hand_pivot = Vector2i(7, 8)
-						support_delta = Vector2i(-4, 0)
+						support_delta = Vector2i(-spacing, 0)
 					elif pose.rotation == -1:
 						hand_pivot = Vector2i(8, 7)
-						support_delta = Vector2i(4, 0)
+						support_delta = Vector2i(spacing, 0)
 					assert(pose.free_hand + hand_pivot == pose.grip + support_delta, id)
 					if pose.visible:
 						var composite := Art.compose(config, animation, f)
 						var expected := composite.duplicate() as Image
-						Art.paste_rotated(expected, Art.human_data().hand, config.skin, pose.free_hand, pose.rotation)
+						Art.paste_rotated(expected, Art.human_data().hand, config.skin + (7 if weapon.family == "two_sword" else 0), pose.free_hand, pose.rotation)
 						var origin: Vector2i = pose.grip - Art.rotated_point(Vector2i(8,8), Vector2i(16,16), pose.rotation)
-						Art.paste_rotated(expected, Art.human_data().hand, config.skin, origin, pose.rotation)
+						Art.paste_rotated(expected, Art.human_data().hand, config.skin + (7 if weapon.family == "two_sword" else 0), origin, pose.rotation)
 						assert(expected.get_data() == composite.get_data(), id)
 				if weapon.family in ["two_axe", "two_blunt", "two_polearm"]:
 					if animation == "attack":

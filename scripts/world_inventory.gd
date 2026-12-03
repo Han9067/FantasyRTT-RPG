@@ -110,6 +110,7 @@ func setup(appearance: Dictionary, hero_hp := BattleUnit.HERO_HP) -> void:
 		var item: Dictionary = {}
 		if label == "무기1": item = primary
 		if label == "무기2": item = secondary
+		if label == "장갑": item = CharacterArt.equipped_gloves(appearance)
 		cell.item = item
 		cell.quantity = 0 if item.is_empty() else 1
 		var contents: Control
