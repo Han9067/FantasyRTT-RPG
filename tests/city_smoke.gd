@@ -174,13 +174,20 @@ func run() -> void:
 	var plaza_exit := map.plaza.get_node("Sheet/Contents/Exit") as Button
 	assert(map.plaza.visible and recruitment.size.y > 0)
 	var cards := map.plaza.get_node("%Cards") as HBoxContainer
-	assert(cards.get_child_count() == 5)
+	assert(cards.get_child_count() == 5 and map.plaza.selected_troop == "검병")
 	var names := ["검병", "도끼병", "둔기병", "창병", "궁병"]
 	for i in names.size():
 		var card := cards.get_child(i) as Button
 		assert(card.accessibility_name == names[i] and card.size.x == card.size.y)
-		assert(not card.disabled and card.pressed.get_connections().is_empty())
+		card.pressed.emit()
+		assert(card.button_pressed and card.button_group.get_pressed_button() == card)
+		assert(map.plaza.value_labels["병종 이름"].text == names[i])
+		assert(map.plaza.value_labels["HP"].text == ("16" if i == 4 else "20"))
+		assert(map.plaza.value_labels["명중률"].text == ("60%" if i == 4 else "75%"))
 		assert((card.get_child(0) as TextureRect).texture != null)
+	var stats := map.plaza.get_node("%Stats")
+	assert(stats.get_child_count() == 7)
+	for row in stats.get_children(): assert(row.size == stats.get_child(0).size)
 	var details := recruitment.get_node("Layout/Details")
 	assert(details.get_node("Portrait").size.x > 0 and details.get_node("Information").position.x > details.get_node("Portrait").position.x)
 	assert(details.get_node("Information/Column/Footer/Recruit").disabled)
@@ -190,6 +197,7 @@ func run() -> void:
 	plaza_exit.pressed.emit()
 	assert(not map.plaza.visible and map.city_panel.visible and map.clock.city_paused)
 	map.city_actions[3].pressed.emit()
+	assert(map.plaza.selected_troop == "궁병" and cards.get_child(4).button_pressed)
 	map._unhandled_input(cancel)
 	assert(not map.plaza.visible and map.city_panel.visible and not map.inventory.visible)
 	var original := map.unit_position
@@ -335,6 +343,7 @@ func run() -> void:
 	assert(map.current_city.is_empty() and map.party_marker.visible and not map.city_panel.visible)
 	assert(map.unit_position == original and not map.moving, "Exit button must restore the party without issuing travel")
 	map.enter_city(current)
+	assert(map.plaza.selected_troop == "검병" and cards.get_child(0).button_pressed)
 	mouse(map,Vector2(200,400),MOUSE_BUTTON_RIGHT)
 	assert(map.current_city == current and map.unit_position == original, "Panel clicks cannot issue map orders")
 	map.update_world_cursor(Vector2(200,400))

@@ -508,6 +508,8 @@ func finish_city_arrival() -> void:
 	if unit_position.distance_to(destination)<=0.25 and city_bounds(city).has_point(unit_position): enter_city(city)
 
 func enter_city(city: Dictionary) -> void:
+	if city.id != current_city.get("id", ""):
+		plaza.select_troop(plaza.DEFAULT_TROOP)
 	current_city = city
 	clock.set_city_paused(true)
 	marker_time = 0.0

@@ -1,12 +1,18 @@
 extends ColorRect
 
-const TROOP_CARDS := {
-	"검병": preload("res://assets/ui/plaza/sword.png"),
-	"도끼병": preload("res://assets/ui/plaza/axe.png"),
-	"둔기병": preload("res://assets/ui/plaza/mace.png"),
-	"창병": preload("res://assets/ui/plaza/spear.png"),
-	"궁병": preload("res://assets/ui/plaza/bow.png"),
+# Tier 1 display values from the campaign 병종 sheet, in card order.
+const TROOPS := {
+	"검병": {"icon": preload("res://assets/ui/plaza/sword.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10},
+	"도끼병": {"icon": preload("res://assets/ui/plaza/axe.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10},
+	"둔기병": {"icon": preload("res://assets/ui/plaza/mace.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10},
+	"창병": {"icon": preload("res://assets/ui/plaza/spear.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10},
+	"궁병": {"icon": preload("res://assets/ui/plaza/bow.png"), "HP": 16, "공격력": 8, "방어력": 0, "명중률": 60, "회피율": 10},
 }
+const DEFAULT_TROOP := "검병"
+const FIELDS := ["병종 이름", "HP", "공격력", "방어력", "명중률", "회피율", "모집 비용"]
+var selected_troop := DEFAULT_TROOP
+var card_group := ButtonGroup.new()
+var value_labels: Dictionary[String, Label] = {}
 
 @onready var sheet: PanelContainer = $Sheet
 
@@ -14,15 +20,24 @@ func _ready() -> void:
 	sheet.add_theme_stylebox_override("panel", GameUITheme.paper_style(Color("825538"), GameUITheme.BORDER, 22))
 	$Sheet/Contents/Title.add_theme_color_override("font_color", GameUITheme.IVORY)
 	%Portrait.add_theme_stylebox_override("panel", GameUITheme.paper_style(Color("cdb487"), GameUITheme.BORDER, 12))
-	for troop_name: String in TROOP_CARDS:
-		add_card(troop_name, TROOP_CARDS[troop_name])
+	for troop_name: String in TROOPS:
+		add_card(troop_name, TROOPS[troop_name].icon)
+	for field in FIELDS:
+		add_stat_row(field)
+	select_troop(DEFAULT_TROOP)
 	resized.connect(layout_sheet)
 	layout_sheet()
 
 func add_card(troop_name: String, emblem: Texture2D) -> void:
 	var card := Button.new()
 	card.custom_minimum_size = Vector2(96, 96)
+	card.name = troop_name
 	card.accessibility_name = troop_name
+	card.toggle_mode = true
+	card.button_group = card_group
+	for state in ["pressed", "hover_pressed"]:
+		card.add_theme_stylebox_override(state, GameUITheme.button_style(state, true))
+	card.pressed.connect(select_troop.bind(troop_name))
 	card.focus_mode = Control.FOCUS_NONE
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	%Cards.add_child(card)
@@ -45,8 +60,41 @@ func add_card(troop_name: String, emblem: Texture2D) -> void:
 	label.position = Vector2(0, 64)
 	label.size = Vector2(96, 26)
 
+func add_stat_row(field: String) -> void:
+	var row := HBoxContainer.new()
+	row.custom_minimum_size.y = 30
+	row.add_theme_constant_override("separation", 6)
+	%Stats.add_child(row)
+	var caption := Label.new()
+	caption.text = field
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	caption.add_theme_color_override("font_color", GameUITheme.MUTED)
+	row.add_child(caption)
+	if field == "모집 비용":
+		var crown := TextureRect.new()
+		crown.texture = preload("res://assets/ui/silver_crown.png")
+		crown.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		crown.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		crown.custom_minimum_size = Vector2(24, 24)
+		row.add_child(crown)
+	var value := Label.new()
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(value)
+	value_labels[field] = value
+
+func select_troop(troop_name: String) -> void:
+	selected_troop = troop_name if TROOPS.has(troop_name) else DEFAULT_TROOP
+	var card: Button = %Cards.get_node(selected_troop)
+	card.button_pressed = true
+	value_labels["병종 이름"].text = selected_troop
+	var stats: Dictionary = TROOPS[selected_troop]
+	for field in ["HP", "공격력", "방어력", "명중률", "회피율"]:
+		var suffix := "%" if field in ["명중률", "회피율"] else ""
+		value_labels[field].text = str(stats[field]) + suffix
+	value_labels["모집 비용"].text = "—"
+
 func layout_sheet() -> void:
-	var logical_size := (size * Vector2(0.68, 0.74)).clamp(Vector2(640, 420), Vector2(1040, 720))
+	var logical_size := (size * Vector2(0.68, 0.74)).clamp(Vector2(640, 604), Vector2(1040, 720))
 	var factor := minf(1.0, minf(size.x / (logical_size.x + 16), size.y / (logical_size.y + 16)))
 	sheet.size = logical_size
 	sheet.scale = Vector2.ONE * factor

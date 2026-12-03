@@ -1,6 +1,6 @@
 extends Control
 
-var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.106")
+var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.107")
 const PresetStore = preload("res://scripts/character_presets.gd")
 const CharacterArt = preload("res://scripts/character_art.gd")
 
@@ -478,6 +478,8 @@ func show_world() -> void:
 	if not travel_state.is_empty():
 		world.inventory.restore_slots(world.inventory.slot_grid, travel_state.get("bag", {}))
 		world.restore_travel(travel_state.position,travel_state.camera,travel_state.zoom,travel_state.get("city_id",""))
+		if not world.current_city.is_empty():
+			world.plaza.select_troop(travel_state.get("plaza_troop", world.plaza.DEFAULT_TROOP))
 	battle_button = button("전투맵 이동", enter_battle_from_world)
 	var overview := preload("res://scripts/world_overview.gd").new()
 	overview.world = world
@@ -516,7 +518,7 @@ func create_pause_notice() -> Label:
 func enter_battle_from_world() -> void:
 	if is_instance_valid(world):
 		travel_state = {"position":world.unit_position,"camera":world.camera.position,"zoom":world.zoom_level,"city_id":world.current_city.get("id",""),
-			"elapsed":world.clock.elapsed, "speed":world.clock.travel_speed, "crowns":world.crowns,
+			"plaza_troop":world.plaza.selected_troop, "elapsed":world.clock.elapsed, "speed":world.clock.travel_speed, "crowns":world.crowns,
 			"economy":world.economy, "bag":world.inventory.snapshot(world.inventory.slot_grid)}
 	show_battle()
 

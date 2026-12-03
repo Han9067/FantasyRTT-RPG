@@ -1,7 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scripts/city_plaza.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/ui/silver_crown.png" id="2"]
 
 [node name="CityPlaza" type="ColorRect"]
 script = ExtResource("1")
@@ -47,23 +46,15 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="Stats" type="VBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
+unique_name_in_owner = true
+theme_override_constants/separation = 0
+alignment = 1
 size_flags_vertical = 3
 
 [node name="Divider" type="HSeparator" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
 
 [node name="Footer" type="HBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
-theme_override_constants/separation = 6
-
-[node name="Cost" type="Label" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
-text = "모집 비용"
-
-[node name="Crown" type="TextureRect" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
-texture = ExtResource("2")
-stretch_mode = 3
-
-[node name="Amount" type="Label" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
-text = "—"
-size_flags_horizontal = 3
+alignment = 2
 
 [node name="Recruit" type="Button" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
 text = "모집"
