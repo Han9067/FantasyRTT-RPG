@@ -10286,7 +10286,7 @@
         38
       ],
       "two_handed": true,
-      "y_up": 9,
+      "y_up": 10,
       "attack": "chop_attack"
     },
     "two_sword/2": {
@@ -10305,7 +10305,7 @@
         38
       ],
       "two_handed": true,
-      "y_up": 9,
+      "y_up": 10,
       "attack": "chop_attack"
     },
     "two_sword/3": {
@@ -10324,7 +10324,7 @@
         38
       ],
       "two_handed": true,
-      "y_up": 9,
+      "y_up": 10,
       "attack": "chop_attack"
     },
     "two_sword/4": {
@@ -10343,7 +10343,7 @@
         39
       ],
       "two_handed": true,
-      "y_up": 9,
+      "y_up": 10,
       "attack": "chop_attack"
     },
     "two_sword/5": {
@@ -10362,7 +10362,7 @@
         39
       ],
       "two_handed": true,
-      "y_up": 10,
+      "y_up": 11,
       "attack": "chop_attack"
     },
     "two_sword/6": {
@@ -10381,7 +10381,7 @@
         40
       ],
       "two_handed": true,
-      "y_up": 10,
+      "y_up": 11,
       "attack": "chop_attack"
     },
     "two_sword/7": {
@@ -10400,7 +10400,7 @@
         38
       ],
       "two_handed": true,
-      "y_up": 9,
+      "y_up": 10,
       "attack": "chop_attack"
     },
     "two_sword/8": {
@@ -10419,7 +10419,7 @@
         38
       ],
       "two_handed": true,
-      "y_up": 9,
+      "y_up": 10,
       "attack": "chop_attack"
     },
     "two_sword/9": {
@@ -10438,7 +10438,7 @@
         38
       ],
       "two_handed": true,
-      "y_up": 9,
+      "y_up": 10,
       "attack": "chop_attack"
     },
     "two_sword/10": {
@@ -10457,7 +10457,7 @@
         38
       ],
       "two_handed": true,
-      "y_up": 9,
+      "y_up": 10,
       "attack": "chop_attack"
     },
     "two_sword/11": {
@@ -10476,7 +10476,7 @@
         39
       ],
       "two_handed": true,
-      "y_up": 9,
+      "y_up": 10,
       "attack": "chop_attack"
     },
     "bow/1": {
