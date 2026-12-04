@@ -1,6 +1,6 @@
 extends Control
 
-var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.110")
+var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.111")
 const PresetStore = preload("res://scripts/character_presets.gd")
 const CharacterArt = preload("res://scripts/character_art.gd")
 
@@ -466,6 +466,7 @@ func show_world() -> void:
 	screen.offset_bottom = -14
 	world = WorldMapScene.new()
 	world.economy = travel_state.get("economy")
+	if travel_state.has("roster"): world.campaign_roster = travel_state.roster
 	world.hero_hp = current_hp
 	world.crowns = travel_state.get("crowns", WorldMap.STARTING_CROWNS)
 	world.character_name = player_name if not player_name.is_empty() else "여행자"
@@ -519,7 +520,7 @@ func enter_battle_from_world() -> void:
 	if is_instance_valid(world):
 		travel_state = {"position":world.unit_position,"camera":world.camera.position,"zoom":world.zoom_level,"city_id":world.current_city.get("id",""),
 			"plaza_troop":world.plaza.selected_troop, "elapsed":world.clock.elapsed, "speed":world.clock.travel_speed, "crowns":world.crowns,
-			"economy":world.economy, "bag":world.inventory.snapshot(world.inventory.slot_grid)}
+			"roster":world.campaign_roster, "economy":world.economy, "bag":world.inventory.snapshot(world.inventory.slot_grid)}
 	show_battle()
 
 

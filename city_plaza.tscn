@@ -92,6 +92,7 @@ unique_name_in_owner = true
 size_flags_horizontal = 3
 
 [node name="Recruit" type="Button" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(151, 0)
 text = "고용"
 disabled = true

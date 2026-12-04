@@ -1,5 +1,7 @@
 extends ColorRect
 
+signal hire_requested(kind: String, quantity: int)
+
 # Tier 1 display values from the campaign 병종 sheet, in card order.
 const TROOPS := {
 	"검병": {"icon": preload("res://assets/ui/plaza/sword.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "고용 비용": 20},
@@ -25,6 +27,7 @@ func _ready() -> void:
 		add_card(troop_name, TROOPS[troop_name].icon)
 	for field in FIELDS:
 		add_stat_row(field)
+	%Recruit.pressed.connect(func(): hire_requested.emit(selected_troop, int(%Quantity.value)))
 	%Quantity.value_changed.connect(update_hire_summary)
 	select_troop(DEFAULT_TROOP)
 	resized.connect(layout_sheet)
@@ -109,6 +112,7 @@ func update_recruitment_limit() -> void:
 	slider.min_value = 1 if affordable > 0 else 0
 	slider.max_value = affordable
 	slider.editable = affordable > 1
+	%Recruit.disabled = affordable == 0
 	update_hire_summary(slider.value)
 
 func update_hire_summary(amount: float) -> void:

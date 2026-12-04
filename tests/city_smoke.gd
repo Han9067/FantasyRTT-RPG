@@ -20,7 +20,29 @@ func walk_to_city(map: WorldMap) -> void:
 		assert(map.party_marker.visible and not map.city_panel.visible, "Do not enter before arrival")
 	assert(false, "City order failed to arrive")
 
+func check_roster_limits() -> void:
+	var roster := preload("res://scripts/campaign_roster.gd").new()
+	roster.hire("검병", "보병", 201)
+	roster.hire("궁병", "궁병", 1)
+	var swords := {"검병 · T1": 200}
+	var plan := {1: swords}
+	assert(roster.apply("보병", plan))
+	var identities := roster.soldiers.duplicate(true)
+	assert(roster.apply("보병", plan) and identities == roster.soldiers)
+	assert(not roster.apply("보병", {1: {"검병 · T1": 201}}))
+	assert(not roster.apply("궁병", {1: {"궁병 · T1": 1}}))
+	for id in range(2, 21): plan[id] = {}
+	assert(roster.apply("보병", plan) and roster.free_number("궁병", {}) == 0)
+	roster.remove_empty()
+	assert(roster.squads.size() == 1)
+	assert(roster.apply("보병", {2: swords}))
+	assert(roster.allocation("보병") == {2: swords})
+	assert(roster.apply("보병", {}))
+	for soldier in roster.soldiers: assert(soldier.squad == 0)
+	assert(roster.soldiers.size() == 202)
+
 func run() -> void:
+	check_roster_limits()
 	root.size = Vector2i(1280,800)
 	game = load("res://main.tscn").instantiate()
 	root.add_child(game)
@@ -44,7 +66,7 @@ func run() -> void:
 			var previous_bottom := 0.0
 			for category: String in ["보병", "궁병", "기병"]:
 				var section := map.troops_popup.sheet.find_child(category, true, false) as PanelContainer
-				assert(section.get_child(0).text == category and section.global_position.y >= previous_bottom)
+				assert(section.find_children("*", "Label", true, false)[0].text == category and section.global_position.y >= previous_bottom)
 				previous_bottom = section.get_global_rect().end.y
 			map.troops_popup.sheet.find_child("Close", true, false).pressed.emit()
 			assert(not map.troops_popup.visible)
@@ -218,18 +240,36 @@ func run() -> void:
 	var details := recruitment.get_node("Layout/Details")
 	assert(details.get_node("Portrait").size.x > 0 and details.get_node("Information").position.x > details.get_node("Portrait").position.x)
 	var hire_button := details.get_node("Information/Column/Footer/Recruit") as Button
-	assert(hire_button.disabled and hire_button.text == "고용" and hire_button.size.x == 151)
+	assert(not hire_button.disabled and hire_button.text == "고용" and hire_button.size.x == 151)
 	assert(recruit_quantity.global_position.y + recruit_quantity.size.y <= hire_button.global_position.y)
 	assert(absf(recruit_quantity.get_global_rect().get_center().x - details.get_node("Information").get_global_rect().get_center().x) <= 1)
 	assert(absf(plaza_exit.get_global_rect().get_center().x - map.plaza.size.x / 2) <= 1.0)
 	assert(plaza_exit.global_position.y >= recruitment.get_global_rect().end.y)
 	assert(not map.can_interact_at(Vector2.ZERO))
+	recruit_quantity.value = 3
+	hire_button.pressed.emit()
+	assert(map.crowns == starting_balance - 60 and map.campaign_roster.soldiers.size() == 3)
+	map.crowns = starting_balance
 	plaza_exit.pressed.emit()
 	assert(not map.plaza.visible and map.city_panel.visible and map.clock.city_paused)
 	map.city_actions[3].pressed.emit()
 	assert(map.plaza.selected_troop == "궁병" and cards.get_child(4).button_pressed)
 	map._unhandled_input(cancel)
 	assert(not map.plaza.visible and map.city_panel.visible and not map.inventory.visible)
+	map.open_troops()
+	var popup := map.troops_popup
+	popup.edit("궁병")
+	popup.create_squad()
+	popup.rows[1].slider.value = 2
+	popup.create_squad()
+	popup.apply_changes()
+	assert(map.campaign_roster.squads.size() == 2)
+	popup.edit("궁병")
+	popup.disband(1)
+	popup.back()
+	assert(map.campaign_roster.allocation("궁병")[1]["궁병 · T1"] == 2)
+	popup.back()
+	assert(map.campaign_roster.squads.size() == 1)
 	var original := map.unit_position
 	var current := map.current_city
 	for i in range(3):
@@ -389,6 +429,7 @@ func run() -> void:
 	game.show_world()
 	await process_frame
 	map = game.world
+	assert(map.campaign_roster.allocation("궁병")[1]["궁병 · T1"] == 2)
 	map.set_process(false)
 	map.set_physics_process(false)
 	assert(map.current_city.id == current.id and map.city_panel.visible and not map.party_marker.visible)

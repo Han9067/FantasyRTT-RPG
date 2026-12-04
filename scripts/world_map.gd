@@ -27,6 +27,7 @@ var entrance_cursor_active := false
 var city_entry_cache: Dictionary = {}
 var city_panel: PanelContainer
 var plaza: ColorRect = preload("res://city_plaza.tscn").instantiate()
+var campaign_roster := preload("res://scripts/campaign_roster.gd").new()
 var troops_popup := preload("res://scripts/world_troops.gd").new()
 var city_panel_title: Label
 var city_actions: Array[Button] = []
@@ -110,7 +111,9 @@ func _ready() -> void:
 	var troops_layer := CanvasLayer.new()
 	troops_layer.layer = 21 # Above the world pause notice.
 	add_child(troops_layer)
+	troops_popup.roster = campaign_roster
 	troops_layer.add_child(troops_popup)
+	plaza.hire_requested.connect(hire_soldiers)
 	Input.set_custom_mouse_cursor(make_blocked_cursor(),Input.CURSOR_FORBIDDEN,Vector2(12,12))
 	get_viewport().size_changed.connect(resize_map)
 
@@ -234,10 +237,17 @@ func open_market() -> void:
 	city_popup.hide()
 	inventory.open_market(current_city, crowns)
 
+func hire_soldiers(kind: String, quantity: int) -> void:
+	if not plaza.visible or current_city.is_empty() or not plaza.TROOPS.has(kind) or quantity < 1: return
+	var cost: int = plaza.TROOPS[kind]["고용 비용"] * quantity
+	if cost > crowns: return
+	campaign_roster.hire(kind, "궁병" if kind == "궁병" else "보병", quantity)
+	crowns -= cost
+
 func open_troops() -> void:
 	pan_keys.clear()
 	city_popup.hide()
-	troops_popup.show()
+	troops_popup.open()
 
 func open_inventory() -> void:
 	pan_keys.clear()
@@ -361,7 +371,7 @@ func pan_camera(direction: Vector2, delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if troops_popup.visible or plaza.visible:
 		if event.is_action_pressed("ui_cancel"):
-			if troops_popup.visible: troops_popup.hide()
+			if troops_popup.visible: troops_popup.back()
 			else: plaza.hide()
 		get_viewport().set_input_as_handled()
 		return
