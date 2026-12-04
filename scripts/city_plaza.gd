@@ -2,14 +2,14 @@ extends ColorRect
 
 # Tier 1 display values from the campaign 병종 sheet, in card order.
 const TROOPS := {
-	"검병": {"icon": preload("res://assets/ui/plaza/sword.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "모집 비용": 20},
-	"도끼병": {"icon": preload("res://assets/ui/plaza/axe.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "모집 비용": 20},
-	"둔기병": {"icon": preload("res://assets/ui/plaza/mace.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "모집 비용": 20},
-	"창병": {"icon": preload("res://assets/ui/plaza/spear.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "모집 비용": 20},
-	"궁병": {"icon": preload("res://assets/ui/plaza/bow.png"), "HP": 16, "공격력": 8, "방어력": 0, "명중률": 60, "회피율": 10, "모집 비용": 20},
+	"검병": {"icon": preload("res://assets/ui/plaza/sword.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "고용 비용": 20},
+	"도끼병": {"icon": preload("res://assets/ui/plaza/axe.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "고용 비용": 20},
+	"둔기병": {"icon": preload("res://assets/ui/plaza/mace.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "고용 비용": 20},
+	"창병": {"icon": preload("res://assets/ui/plaza/spear.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "고용 비용": 20},
+	"궁병": {"icon": preload("res://assets/ui/plaza/bow.png"), "HP": 16, "공격력": 8, "방어력": 0, "명중률": 60, "회피율": 10, "고용 비용": 20},
 }
 const DEFAULT_TROOP := "검병"
-const FIELDS := ["병종 이름", "HP", "공격력", "방어력", "명중률", "회피율", "모집 비용"]
+const FIELDS := ["병종 이름", "HP", "공격력", "방어력", "명중률", "회피율", "고용 비용"]
 var selected_troop := DEFAULT_TROOP
 var available_crowns := 0
 var card_group := ButtonGroup.new()
@@ -25,7 +25,7 @@ func _ready() -> void:
 		add_card(troop_name, TROOPS[troop_name].icon)
 	for field in FIELDS:
 		add_stat_row(field)
-	%Quantity.value_changed.connect(update_quantity_label)
+	%Quantity.value_changed.connect(update_hire_summary)
 	select_troop(DEFAULT_TROOP)
 	resized.connect(layout_sheet)
 	layout_sheet()
@@ -73,7 +73,7 @@ func add_stat_row(field: String) -> void:
 	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	caption.add_theme_color_override("font_color", GameUITheme.MUTED)
 	row.add_child(caption)
-	if field == "모집 비용":
+	if field == "고용 비용":
 		var crown := TextureRect.new()
 		crown.texture = preload("res://assets/ui/silver_crown.png")
 		crown.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -94,7 +94,7 @@ func select_troop(troop_name: String) -> void:
 	for field in ["HP", "공격력", "방어력", "명중률", "회피율"]:
 		var suffix := "%" if field in ["명중률", "회피율"] else ""
 		value_labels[field].text = str(stats[field]) + suffix
-	value_labels["모집 비용"].text = str(stats["모집 비용"])
+	value_labels["고용 비용"].text = str(stats["고용 비용"])
 	update_recruitment_limit()
 
 func update_balance(crowns: int) -> void:
@@ -102,20 +102,22 @@ func update_balance(crowns: int) -> void:
 	update_recruitment_limit()
 
 func update_recruitment_limit() -> void:
-	var unit_cost: int = TROOPS[selected_troop]["모집 비용"]
+	var unit_cost: int = TROOPS[selected_troop]["고용 비용"]
 	@warning_ignore("integer_division")
 	var affordable := maxi(0, available_crowns / unit_cost)
 	var slider: HSlider = %Quantity
 	slider.min_value = 1 if affordable > 0 else 0
 	slider.max_value = affordable
 	slider.editable = affordable > 1
-	update_quantity_label(slider.value)
+	update_hire_summary(slider.value)
 
-func update_quantity_label(amount: float) -> void:
-	%QuantityLabel.text = "%d명" % int(amount)
+func update_hire_summary(amount: float) -> void:
+	var count := int(amount)
+	%QuantityLabel.text = "%d명" % count
+	%TotalCost.text = str(count * int(TROOPS[selected_troop]["고용 비용"]))
 
 func layout_sheet() -> void:
-	var logical_size := (size * Vector2(0.68, 0.74)).clamp(Vector2(640, 604), Vector2(1040, 720))
+	var logical_size := (size * Vector2(0.68, 0.74)).clamp(Vector2(640, 646), Vector2(1040, 720))
 	var factor := minf(1.0, minf(size.x / (logical_size.x + 16), size.y / (logical_size.y + 16)))
 	sheet.size = logical_size
 	sheet.scale = Vector2.ONE * factor

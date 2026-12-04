@@ -185,17 +185,19 @@ func run() -> void:
 		assert(map.plaza.value_labels["HP"].text == ("16" if i == 4 else "20"))
 		assert(map.plaza.value_labels["명중률"].text == ("60%" if i == 4 else "75%"))
 		assert((card.get_child(0) as TextureRect).texture != null)
-		assert(map.plaza.value_labels["모집 비용"].text == "20")
+		assert(map.plaza.value_labels["고용 비용"].text == "20")
 	var recruit_quantity := map.plaza.get_node("%Quantity") as HSlider
 	var starting_balance := map.crowns
 	map.crowns = 300
 	assert(recruit_quantity.min_value == 1 and recruit_quantity.max_value == 15 and recruit_quantity.editable)
 	recruit_quantity.value = 15
 	assert(map.plaza.get_node("%QuantityLabel").text == "15명")
+	assert(map.plaza.get_node("%TotalCost").text == "300")
 	for balance in [39, 19, 0]:
 		map.crowns = balance
 		var limit := 1 if balance >= 20 else 0
 		assert(recruit_quantity.max_value == limit and recruit_quantity.value == limit and not recruit_quantity.editable)
+		assert(map.plaza.get_node("%TotalCost").text == str(limit * 20))
 	map.crowns = 40
 	assert(recruit_quantity.min_value == 1 and recruit_quantity.value == 1 and recruit_quantity.max_value == 2 and recruit_quantity.editable)
 	map.crowns = starting_balance
@@ -204,7 +206,10 @@ func run() -> void:
 	for row in stats.get_children(): assert(row.size == stats.get_child(0).size)
 	var details := recruitment.get_node("Layout/Details")
 	assert(details.get_node("Portrait").size.x > 0 and details.get_node("Information").position.x > details.get_node("Portrait").position.x)
-	assert(details.get_node("Information/Column/Footer/Recruit").disabled)
+	var hire_button := details.get_node("Information/Column/Footer/Recruit") as Button
+	assert(hire_button.disabled and hire_button.text == "고용" and hire_button.size.x == 151)
+	assert(recruit_quantity.global_position.y + recruit_quantity.size.y <= hire_button.global_position.y)
+	assert(absf(recruit_quantity.get_global_rect().get_center().x - details.get_node("Information").get_global_rect().get_center().x) <= 1)
 	assert(absf(plaza_exit.get_global_rect().get_center().x - map.plaza.size.x / 2) <= 1.0)
 	assert(plaza_exit.global_position.y >= recruitment.get_global_rect().end.y)
 	assert(not map.can_interact_at(Vector2.ZERO))

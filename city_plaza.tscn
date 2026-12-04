@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/city_plaza.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/silver_crown.png" id="2"]
 
 [node name="CityPlaza" type="ColorRect"]
 script = ExtResource("1")
@@ -53,23 +55,45 @@ size_flags_vertical = 3
 
 [node name="Divider" type="HSeparator" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
 
-[node name="Footer" type="HBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
-alignment = 2
+[node name="QuantityRow" type="HBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
+alignment = 1
 
-[node name="Quantity" type="HSlider" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+[node name="LeftInset" type="Control" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/QuantityRow"]
+custom_minimum_size = Vector2(50, 0)
+mouse_filter = 2
+
+[node name="Quantity" type="HSlider" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/QuantityRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
 size_flags_vertical = 4
-accessibility_name = "모집 수량"
+accessibility_name = "고용 수량"
 step = 1.0
 
-[node name="QuantityLabel" type="Label" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+[node name="QuantityLabel" type="Label" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/QuantityRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 0)
 horizontal_alignment = 1
 
+[node name="Footer" type="HBoxContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column"]
+theme_override_constants/separation = 8
+
+[node name="TotalCaption" type="Label" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+text = "총 고용 비용"
+
+[node name="Crown" type="TextureRect" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+custom_minimum_size = Vector2(24, 24)
+size_flags_vertical = 4
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TotalCost" type="Label" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
 [node name="Recruit" type="Button" parent="Sheet/Contents/RecruitmentPanel/Layout/Details/Information/Column/Footer"]
-text = "모집"
+custom_minimum_size = Vector2(151, 0)
+text = "고용"
 disabled = true
 focus_mode = 0
 
