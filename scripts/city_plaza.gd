@@ -2,15 +2,16 @@ extends ColorRect
 
 # Tier 1 display values from the campaign 병종 sheet, in card order.
 const TROOPS := {
-	"검병": {"icon": preload("res://assets/ui/plaza/sword.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10},
-	"도끼병": {"icon": preload("res://assets/ui/plaza/axe.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10},
-	"둔기병": {"icon": preload("res://assets/ui/plaza/mace.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10},
-	"창병": {"icon": preload("res://assets/ui/plaza/spear.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10},
-	"궁병": {"icon": preload("res://assets/ui/plaza/bow.png"), "HP": 16, "공격력": 8, "방어력": 0, "명중률": 60, "회피율": 10},
+	"검병": {"icon": preload("res://assets/ui/plaza/sword.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "모집 비용": 20},
+	"도끼병": {"icon": preload("res://assets/ui/plaza/axe.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "모집 비용": 20},
+	"둔기병": {"icon": preload("res://assets/ui/plaza/mace.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "모집 비용": 20},
+	"창병": {"icon": preload("res://assets/ui/plaza/spear.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "모집 비용": 20},
+	"궁병": {"icon": preload("res://assets/ui/plaza/bow.png"), "HP": 16, "공격력": 8, "방어력": 0, "명중률": 60, "회피율": 10, "모집 비용": 20},
 }
 const DEFAULT_TROOP := "검병"
 const FIELDS := ["병종 이름", "HP", "공격력", "방어력", "명중률", "회피율", "모집 비용"]
 var selected_troop := DEFAULT_TROOP
+var available_crowns := 0
 var card_group := ButtonGroup.new()
 var value_labels: Dictionary[String, Label] = {}
 
@@ -24,6 +25,7 @@ func _ready() -> void:
 		add_card(troop_name, TROOPS[troop_name].icon)
 	for field in FIELDS:
 		add_stat_row(field)
+	%Quantity.value_changed.connect(update_quantity_label)
 	select_troop(DEFAULT_TROOP)
 	resized.connect(layout_sheet)
 	layout_sheet()
@@ -35,8 +37,9 @@ func add_card(troop_name: String, emblem: Texture2D) -> void:
 	card.accessibility_name = troop_name
 	card.toggle_mode = true
 	card.button_group = card_group
+	var selected_style := GameUITheme.paper_style(GameUITheme.IVORY, GameUITheme.PAUSE, 10)
 	for state in ["pressed", "hover_pressed"]:
-		card.add_theme_stylebox_override(state, GameUITheme.button_style(state, true))
+		card.add_theme_stylebox_override(state, selected_style)
 	card.pressed.connect(select_troop.bind(troop_name))
 	card.focus_mode = Control.FOCUS_NONE
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -91,7 +94,25 @@ func select_troop(troop_name: String) -> void:
 	for field in ["HP", "공격력", "방어력", "명중률", "회피율"]:
 		var suffix := "%" if field in ["명중률", "회피율"] else ""
 		value_labels[field].text = str(stats[field]) + suffix
-	value_labels["모집 비용"].text = "—"
+	value_labels["모집 비용"].text = str(stats["모집 비용"])
+	update_recruitment_limit()
+
+func update_balance(crowns: int) -> void:
+	available_crowns = crowns
+	update_recruitment_limit()
+
+func update_recruitment_limit() -> void:
+	var unit_cost: int = TROOPS[selected_troop]["모집 비용"]
+	@warning_ignore("integer_division")
+	var affordable := maxi(0, available_crowns / unit_cost)
+	var slider: HSlider = %Quantity
+	slider.min_value = 1 if affordable > 0 else 0
+	slider.max_value = affordable
+	slider.editable = affordable > 1
+	update_quantity_label(slider.value)
+
+func update_quantity_label(amount: float) -> void:
+	%QuantityLabel.text = "%d명" % int(amount)
 
 func layout_sheet() -> void:
 	var logical_size := (size * Vector2(0.68, 0.74)).clamp(Vector2(640, 604), Vector2(1040, 720))

@@ -39,6 +39,7 @@ var crowns := STARTING_CROWNS:
 		crowns = value
 		if is_node_ready():
 			balance_label.text = str(crowns)
+			plaza.update_balance(crowns)
 			if not inventory.market_city.is_empty(): inventory.update_balance(crowns)
 var hero_hp := BattleUnit.HERO_HP
 var status_panel := PanelContainer.new()
@@ -104,6 +105,7 @@ func _ready() -> void:
 	create_world_menu()
 	plaza.theme = city_panel.theme
 	city_overlay.add_child(plaza)
+	plaza.update_balance(crowns)
 	Input.set_custom_mouse_cursor(make_blocked_cursor(),Input.CURSOR_FORBIDDEN,Vector2(12,12))
 	get_viewport().size_changed.connect(resize_map)
 

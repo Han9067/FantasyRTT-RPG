@@ -185,6 +185,20 @@ func run() -> void:
 		assert(map.plaza.value_labels["HP"].text == ("16" if i == 4 else "20"))
 		assert(map.plaza.value_labels["명중률"].text == ("60%" if i == 4 else "75%"))
 		assert((card.get_child(0) as TextureRect).texture != null)
+		assert(map.plaza.value_labels["모집 비용"].text == "20")
+	var recruit_quantity := map.plaza.get_node("%Quantity") as HSlider
+	var starting_balance := map.crowns
+	map.crowns = 300
+	assert(recruit_quantity.min_value == 1 and recruit_quantity.max_value == 15 and recruit_quantity.editable)
+	recruit_quantity.value = 15
+	assert(map.plaza.get_node("%QuantityLabel").text == "15명")
+	for balance in [39, 19, 0]:
+		map.crowns = balance
+		var limit := 1 if balance >= 20 else 0
+		assert(recruit_quantity.max_value == limit and recruit_quantity.value == limit and not recruit_quantity.editable)
+	map.crowns = 40
+	assert(recruit_quantity.min_value == 1 and recruit_quantity.value == 1 and recruit_quantity.max_value == 2 and recruit_quantity.editable)
+	map.crowns = starting_balance
 	var stats := map.plaza.get_node("%Stats")
 	assert(stats.get_child_count() == 7)
 	for row in stats.get_children(): assert(row.size == stats.get_child(0).size)
