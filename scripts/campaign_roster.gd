@@ -8,10 +8,29 @@ var squads: Dictionary = {} # Global squad number -> category
 var soldiers: Array[Dictionary] = []
 var next_soldier_id := 1
 
+const WEAPONS := {"검병": "one_sword/1", "도끼병": "one_axe/1", "둔기병": "one_blunt/1", "창병": "two_spear/1", "궁병": CharacterArt.ARCHER_BOW}
+
+static func outfit(soldier: Dictionary) -> void:
+	if not soldier.has("tunic"):
+		var tunics: Array = CharacterArt.data().body_ids.filter(func(id: String): return id.begins_with("tunic_"))
+		soldier.tunic = tunics.pick_random()
+	if not soldier.has("weapon"): soldier.weapon = WEAPONS[soldier.kind]
+
+static func appearance_of(soldier: Dictionary) -> Dictionary:
+	outfit(soldier)
+	var appearance := CharacterArt.infantry_appearance(true, 2)
+	appearance.body = CharacterArt.data().body_ids.find(soldier.tunic)
+	appearance.equipped_weapon = soldier.weapon
+	if soldier.kind in ["궁병", "창병"]:
+		appearance.offhand = -1
+		appearance.offhand_item = -1
+	return appearance
+
 func hire(kind: String, category: String, count: int) -> void:
 	for i in count:
 		soldiers.append({"id": next_soldier_id, "kind": kind, "category": category,
 			"tier": 1, "experience": 0, "squad": 0})
+		outfit(soldiers.back())
 		next_soldier_id += 1
 
 func group_of(soldier: Dictionary) -> String:

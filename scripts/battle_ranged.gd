@@ -10,8 +10,10 @@ var projectiles: Array[BattleArrow] = []
 func _init(battle: Node2D) -> void:
 	map = battle
 
-func targets() -> Array[BattleUnit]:
-	var key: String = map.combat.orders.get("archers", {}).get("target_key", "enemy")
+func targets(squad := "archers") -> Array[BattleUnit]:
+	var key: String = map.combat.orders.get(squad, {}).get("target_key", "enemy")
+	if not map.groups.has(key) or map.combat.living(map.combat.group(key)).is_empty():
+		return map.combat.foes(squad)
 	return map.combat.living(map.combat.group(key))
 
 func in_range(unit: BattleUnit, opponents: Array[BattleUnit]) -> Array[BattleUnit]:
@@ -21,26 +23,26 @@ func in_range(unit: BattleUnit, opponents: Array[BattleUnit]) -> Array[BattleUni
 			available.append(enemy)
 	return available
 
-func prepare() -> void:
-	var members: Array[BattleUnit] = map.combat.living(map.archers)
-	var opponents := targets()
+func prepare(squad := "archers") -> void:
+	var members: Array[BattleUnit] = map.combat.living(map.combat.group(squad))
+	var opponents := targets(squad)
 	if members.is_empty() or opponents.is_empty():
-		map.combat.cancel("archers", not members.is_empty())
+		map.combat.cancel(squad, not members.is_empty())
 		return
 	# Finish drawing before pursuing a target that has just left range.
 	if members.any(func(unit: BattleUnit) -> bool: return unit.shot_time >= 0.0): return
 	var ready := 0
 	for unit in members:
 		if not in_range(unit, opponents).is_empty(): ready += 1
-	var holding: bool = map.combat.engaged("archers")
+	var holding: bool = map.combat.engaged(squad)
 	if ready == members.size() or (holding and ready > 0):
 		if not holding:
-			map.combat.orders.archers.engaged = true
+			map.combat.orders[squad].engaged = true
 			for unit in members:
 				unit.target = unit.position
 				unit.march_path.clear()
 		return
-	map.combat.orders.archers.engaged = false
+	map.combat.orders[squad].engaged = false
 	var target_center: Vector2 = map.combat.center(opponents)
 	var direction: Vector2 = (map.combat.center(members)-target_center).normalized()
 	map.order_formation(members, target_center+direction*(RANGE-80.0))
@@ -102,9 +104,12 @@ func step(delta: float) -> void:
 			resolve_impact(arrow)
 			projectiles.erase(arrow)
 			arrow.queue_free()
-	if not map.combat.orders.has("archers"): return
-	var opponents := targets()
-	for unit: BattleUnit in map.combat.living(map.archers):
+	for squad: String in map.ranged_keys:
+		if map.combat.orders.has(squad): step_squad(delta, squad)
+
+func step_squad(delta: float, squad: String) -> void:
+	var opponents := targets(squad)
+	for unit: BattleUnit in map.combat.living(map.combat.group(squad)):
 		if unit.shot_time >= 0.0:
 			unit.shot_time += delta
 			if not unit.shot_released and unit.shot_time >= RELEASE_TIME:
@@ -118,7 +123,7 @@ func step(delta: float) -> void:
 				unit.shot_time = -1.0
 				unit.enter_idle()
 			continue
-		if not map.combat.engaged("archers") or unit.cooldown > 0.0: continue
+		if not map.combat.engaged(squad) or unit.cooldown > 0.0: continue
 		var available := in_range(unit, opponents)
 		if available.is_empty(): continue
 		unit.shot_target = available.pick_random()

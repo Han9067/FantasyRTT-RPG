@@ -26,7 +26,7 @@ func select(map: BattleMap, unit: BattleUnit) -> void:
 	mouse(map, point, MOUSE_BUTTON_LEFT, false)
 
 func fresh_battle() -> BattleMap:
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	var map: BattleMap = game.battle
 	map.set_physics_process(false)
 	return map

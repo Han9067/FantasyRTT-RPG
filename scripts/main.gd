@@ -1,6 +1,6 @@
 extends Control
 
-var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.111")
+var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.112")
 const PresetStore = preload("res://scripts/character_presets.gd")
 const CharacterArt = preload("res://scripts/character_art.gd")
 
@@ -22,7 +22,6 @@ var battle: BattleMap
 var battle_hud: CanvasLayer
 var world: WorldMap
 var world_overview: Control
-var battle_button: Button
 var travel_state: Dictionary = {}
 var screen: VBoxContainer
 var selected_gender: int:
@@ -451,6 +450,7 @@ func show_world() -> void:
 	var current_hp := BattleUnit.HERO_HP
 	if is_instance_valid(battle):
 		current_hp = battle.hero_group[0].hp
+		if not battle.encounter.is_empty(): battle.record_battle_result()
 	clear_screen()
 	current_screen = "world"
 	battle_hud = CanvasLayer.new()
@@ -466,6 +466,7 @@ func show_world() -> void:
 	screen.offset_bottom = -14
 	world = WorldMapScene.new()
 	world.economy = travel_state.get("economy")
+	world.bandits = travel_state.get("bandits", {})
 	if travel_state.has("roster"): world.campaign_roster = travel_state.roster
 	world.hero_hp = current_hp
 	world.crowns = travel_state.get("crowns", WorldMap.STARTING_CROWNS)
@@ -481,7 +482,7 @@ func show_world() -> void:
 		world.restore_travel(travel_state.position,travel_state.camera,travel_state.zoom,travel_state.get("city_id",""))
 		if not world.current_city.is_empty():
 			world.plaza.select_troop(travel_state.get("plaza_troop", world.plaza.DEFAULT_TROOP))
-	battle_button = button("전투맵 이동", enter_battle_from_world)
+	world.bandit_encounter.connect(enter_battle_from_world, CONNECT_DEFERRED)
 	var overview := preload("res://scripts/world_overview.gd").new()
 	overview.world = world
 	world_overview = overview
@@ -493,7 +494,7 @@ func show_world() -> void:
 		notice.visible = paused
 	world.clock.pause_changed.connect(update_notice)
 	update_notice.call(world.clock.speed == 0)
-	world.setup_navigation(battle_button, overview)
+	world.setup_navigation(overview)
 	ignore_battle_overlay_input(screen)
 
 func create_pause_notice() -> Label:
@@ -520,7 +521,7 @@ func enter_battle_from_world() -> void:
 	if is_instance_valid(world):
 		travel_state = {"position":world.unit_position,"camera":world.camera.position,"zoom":world.zoom_level,"city_id":world.current_city.get("id",""),
 			"plaza_troop":world.plaza.selected_troop, "elapsed":world.clock.elapsed, "speed":world.clock.travel_speed, "crowns":world.crowns,
-			"roster":world.campaign_roster, "economy":world.economy, "bag":world.inventory.snapshot(world.inventory.slot_grid)}
+			"bandits":world.bandits, "hero_hp":world.hero_hp, "roster":world.campaign_roster, "economy":world.economy, "bag":world.inventory.snapshot(world.inventory.slot_grid)}
 	show_battle()
 
 
@@ -529,7 +530,7 @@ func ignore_battle_overlay_input(node: Node) -> void:
 		node.mouse_filter = Control.MOUSE_FILTER_STOP if node is Button else Control.MOUSE_FILTER_IGNORE
 	for child in node.get_children(): ignore_battle_overlay_input(child)
 
-func show_battle() -> void:
+func show_battle(field: BattleMap = null) -> void:
 	clear_screen()
 	current_screen = "battle"
 	battle_hud = CanvasLayer.new()
@@ -544,7 +545,11 @@ func show_battle() -> void:
 	screen.offset_right = -24
 	screen.offset_top = 18
 	screen.offset_bottom = -14
-	battle = BattleMapScene.new()
+	battle = field if field != null else BattleMapScene.new()
+	if field == null:
+		battle.campaign = travel_state.roster
+		battle.encounter = travel_state.bandits
+		battle.starting_hp = travel_state.hero_hp
 	battle.character_name = player_name if not player_name.is_empty() else "여행자"
 	battle.character_frames = character_frames
 	add_child(battle)
@@ -557,7 +562,7 @@ func show_battle() -> void:
 	pause_button.toggled.connect(battle.set_battle_paused)
 	battle.pause_changed.connect(pause_button.show_pause_state)
 	battle.pause_changed.connect(create_pause_notice().set_visible)
-	var title := label_text("서부 초원  /  전투 시험장", 22)
+	var title := label_text("도적과의 전투", 22)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_color_override("font_color",GameUITheme.IVORY)
 	title.add_theme_color_override("font_outline_color",GameUITheme.BORDER)

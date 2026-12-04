@@ -6,7 +6,7 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func fresh() -> BattleMap:
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	var map: BattleMap = game.battle
 	map.set_physics_process(false)
 	# Keep these legacy formation scenarios isolated from the new ranged group.

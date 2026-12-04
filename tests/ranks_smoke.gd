@@ -6,7 +6,7 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func fresh() -> BattleMap:
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	var map: BattleMap = game.battle
 	map.set_physics_process(false)
 	# Keep these legacy formation scenarios isolated from the new ranged group.
@@ -63,6 +63,7 @@ func setup_pressure(extra_column := false) -> BattleMap:
 	if extra_column:
 		for row in range(5):
 			var unit := BattleUnit.new()
+			unit.squad_key = "infantry"
 			unit.sprite_frames = map.infantry[0].sprite_frames
 			unit.position = origin + Vector2(-62.5, (row-2)*18)
 			unit.formation_slot = unit.position-origin

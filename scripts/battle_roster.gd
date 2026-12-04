@@ -1,5 +1,5 @@
-extends HBoxContainer
-## Three screen-space cards composed from original idle artwork.
+extends ScrollContainer
+## One selectable card per deployed allied formation.
 const Art = preload("res://scripts/character_art.gd")
 const CARD_SIZE := Vector2(112, 162)
 const GAP := 12
@@ -14,11 +14,14 @@ func _ready() -> void:
 	theme = GameUITheme.build()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	add_theme_constant_override("separation", GAP)
+	vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", GAP)
+	add_child(row)
 	for margin in [8.0,6.0]:
 		normal_panels.append(GameUITheme.panel_style(margin))
 		selected_panels.append(GameUITheme.paper_style(GameUITheme.PAPER.lightened(0.12),GameUITheme.PAUSE,margin))
-	for key: String in ["hero", "infantry", "archers"]:
+	for key: String in battle.allied_keys:
 		var members: Array[BattleUnit] = battle.combat.group(key)
 		var card := VBoxContainer.new()
 		card.custom_minimum_size = CARD_SIZE
@@ -26,8 +29,8 @@ func _ready() -> void:
 		card.mouse_filter = Control.MOUSE_FILTER_STOP
 		card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		card.gui_input.connect(on_card_input.bind(key))
-		card.tooltip_text = battle.character_name if key == "hero" else ("보병" if key == "infantry" else "궁병")
-		add_child(card)
+		card.tooltip_text = battle.group_titles[key]
+		row.add_child(card)
 		cards[key] = card
 		var portrait_panel := PanelContainer.new()
 		portrait_panel.custom_minimum_size = Vector2(CARD_SIZE.x, 120)
@@ -41,7 +44,7 @@ func _ready() -> void:
 		var texture := members[0].sprite_frames.get_frame_texture(&"idle", 0)
 		if key != "hero":
 			# Card-only appearance: first skin for both troop types, original equipment.
-			var appearance := Art.archer_appearance(true, 0) if key == "archers" else Art.infantry_appearance(true, 0)
+			var appearance := members[0].appearance.duplicate()
 			appearance.skin = 0
 			texture = ImageTexture.create_from_image(Art.compose(appearance))
 		var region := texture.get_image().get_used_rect()
@@ -61,12 +64,20 @@ func _ready() -> void:
 		count_panel.add_theme_stylebox_override("panel", normal_panels[1])
 		count_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(count_panel)
+		var col := VBoxContainer.new()
+		count_panel.add_child(col)
+		if key.begins_with("squad_"):
+			var name_label := Label.new()
+			name_label.text = battle.group_titles[key]
+			name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			name_label.add_theme_font_size_override("font_size", 14)
+			col.add_child(name_label)
 		var count := Label.new()
 		count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		count.add_theme_font_size_override("font_size", 20)
 		count.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		count_panel.add_child(count)
+		col.add_child(count)
 		counts[key] = count
 	battle.status_changed.connect(refresh_counts)
 	get_viewport().size_changed.connect(layout_cards)
@@ -76,8 +87,10 @@ func _ready() -> void:
 func layout_cards() -> void:
 	if not is_inside_tree(): return
 	var width := CARD_SIZE.x * cards.size() + GAP * (cards.size() - 1)
-	size = Vector2(width, CARD_SIZE.y)
-	position = Vector2(roundf((get_viewport_rect().size.x - width) * 0.5), get_viewport_rect().size.y - CARD_SIZE.y - 18)
+	var viewport := get_viewport_rect().size
+	var overflow := width > viewport.x - 16
+	size = Vector2(minf(width, viewport.x - 16), maxf(CARD_SIZE.y, get_child(0).get_combined_minimum_size().y) + (18 if overflow else 0))
+	position = Vector2(roundf((viewport.x - size.x) * 0.5), viewport.y - size.y - 18)
 
 func on_card_input(event: InputEvent, key: String) -> void:
 	if event is InputEventMouseButton:

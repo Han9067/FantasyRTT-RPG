@@ -104,10 +104,8 @@ func run() -> void:
 	var notice: Label = game.battle_hud.find_child("PauseNotice", true, false)
 	assert(notice.mouse_filter == Control.MOUSE_FILTER_IGNORE and notice.get_parent().layer > map.city_overlay.layer)
 	assert(notice.get_global_rect().get_center().distance_to(Vector2(640,352)) < 1)
-	assert(game.battle_button.global_position.is_equal_approx(Vector2(clock.time_panel.global_position.x, clock.time_panel.get_global_rect().end.y + 4)))
 	assert(clock.date_label.text == "436년 3월 1일" and clock.time_label.text == "12 AM")
 	assert(clock.date_label.get_global_rect().get_center().x == 640 and clock.gauge.size.y >= 22)
-	assert(not clock.get_global_rect().intersects(game.battle_button.get_global_rect()))
 	assert(game.world_overview.position.y == map.menu_bar.get_global_rect().end.y + 8)
 	assert(game.world_overview.get_global_rect().end.x == map.menu_bar.get_global_rect().end.x)
 	assert(is_equal_approx(game.world_overview.self_modulate.a, 0.7))
@@ -257,8 +255,6 @@ func run() -> void:
 	assert(map.terrain.get_child(0).texture == texture and map.map_size == Vector2(2560,1280))
 	assert(not clock.get_global_rect().intersects(map.status_panel.get_global_rect()))
 	assert(not clock.get_global_rect().intersects(game.world_overview.get_global_rect()))
-	assert(game.battle_button.global_position.is_equal_approx(Vector2(clock.time_panel.global_position.x, clock.time_panel.get_global_rect().end.y + 4)))
-	assert(not map.menu_bar.get_global_rect().intersects(game.battle_button.get_global_rect()))
 	root.size = Vector2i(640,480)
 	await process_frame
 	await process_frame
@@ -346,7 +342,7 @@ func run() -> void:
 	map.crowns = 217
 	assert(map.balance_label.text == "217")
 	var saved_elapsed: float = clock.elapsed
-	game.battle_button.pressed.emit()
+	game.enter_battle_from_world()
 	await process_frame
 	assert(game.current_screen == "battle" and not is_instance_valid(game.world))
 	assert(game.battle.character_frames == game.character_frames and game.battle.character_name == "제국의 여행자")

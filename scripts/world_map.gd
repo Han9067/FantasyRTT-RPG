@@ -45,7 +45,11 @@ var crowns := STARTING_CROWNS:
 			if not inventory.market_city.is_empty(): inventory.update_balance(crowns)
 var hero_hp := BattleUnit.HERO_HP
 var status_panel := PanelContainer.new()
-var battle_link: Button
+signal bandit_encounter
+var bandits: Dictionary
+var bandit_marker: WorldPartyMarker
+var bandit_popup := PanelContainer.new()
+var pursuing_bandits := false
 var minimap: Control
 var hp_label := Label.new()
 var menu_bar := HBoxContainer.new()
@@ -77,6 +81,7 @@ func _ready() -> void:
 		goods.id = int(goods.id)
 		inventory.goods_by_id[goods.id] = goods
 	create_city_popup()
+	create_bandits()
 	party_marker = PartyMarker.new()
 	party_marker.name = "PartyMarker"
 	party_marker.setup(character_appearance)
@@ -179,14 +184,9 @@ func add_status_value(row: HBoxContainer, label: Label, texture: Texture2D, titl
 	label.accessibility_name = title
 	group.add_child(label)
 
-func setup_navigation(action: Button, overview: Control) -> void:
-	battle_link = action
+func setup_navigation(overview: Control) -> void:
 	minimap = overview
-	action.theme = GameUITheme.build()
-	action.focus_mode = Control.FOCUS_NONE
-	city_overlay.add_child(action)
-	city_overlay.move_child(action, inventory.get_index())
-	hud_controls.assign([clock, status_panel, menu_bar, action, overview])
+	hud_controls.assign([clock, status_panel, menu_bar, overview])
 	get_viewport().size_changed.connect(layout_world_hud)
 	layout_world_hud()
 
@@ -216,13 +216,9 @@ func layout_world_hud() -> void:
 	status_panel.size = Vector2(status_width, 52)
 	minimap.position = Vector2(mini_x, mini_y) * factor
 	clock.position = Vector2(clock_x, clock_y) * factor
-	var time_offset := clock_width - clock.time_panel.custom_minimum_size.x
-	battle_link.size = Vector2(clock.time_panel.custom_minimum_size.x, 44)
-	battle_link.position = clock.position + Vector2(time_offset, clock.get_combined_minimum_size().y + 4) * factor
 	var city_top := status_panel.get_global_rect().end.y + gap * factor
-	for control in [clock, battle_link]:
-		if control.position.x < (margin + CITY_PANEL_WIDTH) * factor:
-			city_top = maxf(city_top, control.get_global_rect().end.y + gap * factor)
+	if clock.position.x < (margin + CITY_PANEL_WIDTH) * factor:
+		city_top = maxf(city_top, clock.get_global_rect().end.y + gap * factor)
 	layout_city_panel(Vector2(margin * factor, city_top), viewport.y - margin * factor - city_top, factor)
 
 func open_plaza() -> void:
@@ -277,6 +273,7 @@ func issue_move(point: Vector2) -> void:
 	var path := navigation.route(unit_position,point)
 	if path.is_empty(): return
 	pending_city = {}
+	pursuing_bandits = false
 	exit_city()
 	destination = point
 	route_points = path
@@ -305,6 +302,11 @@ func _physics_process(delta: float) -> void:
 			remaining = 0
 		update_sprite()
 		queue_redraw()
+	if pursuing_bandits and not moving:
+		pursuing_bandits = false
+		if unit_position.distance_to(bandits.position) < 1:
+			bandit_encounter.emit()
+			return
 	finish_city_arrival()
 	if marker_time>0:
 		marker_time = maxf(0,marker_time-simulation_delta)
@@ -326,6 +328,7 @@ func _process(_delta: float) -> void:
 	var hovered := get_viewport().gui_get_hovered_control()
 	var over_ui := is_instance_valid(hovered) and hovered.mouse_filter!=Control.MOUSE_FILTER_IGNORE
 	update_city_hover(point,over_ui)
+	update_bandit_hover(point, over_ui)
 	update_world_cursor(point,over_ui)
 
 func _notification(what: int) -> void:
@@ -333,6 +336,7 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_WM_MOUSE_EXIT,NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
 		pointer_inside = false
 		if is_instance_valid(city_popup): city_popup.hide()
+		if is_instance_valid(bandit_popup): bandit_popup.hide()
 		hovered_city = {}
 		blocked_cursor = false
 		entrance_cursor_active = false
@@ -401,6 +405,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
+		if bandit_at(screen_to_world(event.position)):
+			issue_move(bandits.position)
+			pursuing_bandits = destination.is_equal_approx(bandits.position)
+			get_viewport().set_input_as_handled()
+			return
 		var city := city_at(screen_to_world(event.position))
 		if not city.is_empty():
 			issue_city_entry(city)
@@ -412,6 +421,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func restore_travel(position_in_world: Vector2, camera_position: Vector2, zoom: float, city_id := "") -> void:
 	pending_city = {}
+	pursuing_bandits = false
 	exit_city()
 	unit_position = clamp_point(position_in_world) if navigation.open_cell(navigation.cell_at(clamp_point(position_in_world))) else spawn_position
 	destination = unit_position
@@ -432,6 +442,43 @@ func can_interact_at(point: Vector2) -> bool:
 	for control in hud_controls:
 		if is_instance_valid(control) and control.is_visible_in_tree() and control.get_global_rect().has_point(point): return false
 	return true
+
+func create_bandits() -> void:
+	if bandits.is_empty(): bandits = preload("res://scripts/bandit_party.gd").generate(self)
+	if bandits.is_empty() or (bandits.soldiers.is_empty() and bandits.chief.hp <= 0):
+		bandit_popup.free()
+		return
+	bandit_marker = PartyMarker.new()
+	bandit_marker.setup(campaign_roster.appearance_of(bandits.chief))
+	bandit_marker.get_node("wObj1").modulate = Color("ef785c")
+	add_child(bandit_marker)
+	bandit_marker.place(bandits.position)
+	bandit_popup.theme = GameUITheme.build()
+	bandit_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bandit_popup.add_theme_stylebox_override("panel", GameUITheme.panel_style(12))
+	city_overlay.add_child(bandit_popup)
+	var contents := VBoxContainer.new()
+	contents.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bandit_popup.add_child(contents)
+	var title := Label.new()
+	title.text = "도적"
+	contents.add_child(title)
+	var divider := HSeparator.new()
+	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	contents.add_child(divider)
+	var details := Label.new()
+	details.text = preload("res://scripts/bandit_party.gd").description(bandits)
+	contents.add_child(details)
+	bandit_popup.hide()
+
+func bandit_at(point: Vector2) -> bool:
+	return is_instance_valid(bandit_marker) and point.distance_squared_to(bandits.position) <= 13.0 * 13.0
+
+func update_bandit_hover(point: Vector2, over_ui: bool) -> void:
+	if not is_instance_valid(bandit_marker): return
+	bandit_popup.visible = pointer_inside and not over_ui and can_interact_at(point) and bandit_at(screen_to_world(point))
+	if bandit_popup.visible:
+		bandit_popup.position = (point + Vector2(18, 16)).clamp(Vector2(6,6), (viewport_size-bandit_popup.size-Vector2(6,6)).max(Vector2(6,6)))
 
 func create_city_popup() -> void:
 	city_overlay = CanvasLayer.new()

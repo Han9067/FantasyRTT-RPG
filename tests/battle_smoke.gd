@@ -228,7 +228,7 @@ func check_tactical_pause(game: Control) -> void:
 	game.show_world()
 	await process_frame
 	assert(not paused and game.current_screen == "world")
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	await process_frame
 	assert(not game.battle.battle_paused)
 	assert(game.battle.player_sprite.speed_scale == 1.0)
@@ -242,7 +242,7 @@ func run() -> void:
 	game.show_creation()
 	game.name_input.text = "전장 테스트"
 	game.name_input.text_changed.emit(game.name_input.text)
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	await process_frame
 	var map: BattleMap = game.battle
 	var overlay := map.standard.get_parent() as CanvasLayer
@@ -370,7 +370,7 @@ func run() -> void:
 	assert(not is_instance_valid(game.battle) and not is_instance_valid(game.battle_hud))
 	assert(root.content_scale_mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS)
 	assert(game.player_name == "전장 테스트")
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	await process_frame
 	assert(game.battle.unit_position == original_position)
 	assert(game.battle.zoom_level == 1 and not game.battle.selected and not game.battle.moving)
@@ -380,7 +380,7 @@ func run() -> void:
 	await process_frame
 	game.battle.set_physics_process(false)
 	check_group_orders(game.battle)
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	await process_frame
 	game.battle.set_physics_process(false)
 	await check_tactical_pause(game)

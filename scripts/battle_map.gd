@@ -32,13 +32,25 @@ var joint_members: Array[BattleUnit] = []
 var enemies: Array[BattleUnit] = []
 var hero_group: Array[BattleUnit] = []
 var selection: Array[BattleUnit] = []
-var packed_counts := {"hero": 1, "infantry": 20, "enemy": 20, "archers": 20}
+const Campaign = preload("res://scripts/campaign_roster.gd")
+const TroopData = preload("res://scripts/city_plaza.gd")
+var campaign: Campaign
+var encounter: Dictionary
+var hero_spawn := MAP_SIZE * 0.5 + Vector2(-DEPLOYMENT_OFFSET + 84, 0)
+var starting_hp := BattleUnit.HERO_HP
+var frame_cache := {}
+var groups := {}
+var group_titles := {}
+var allied_keys: Array[String] = []
+var enemy_keys: Array[String] = []
+var ranged_keys: Array[String] = []
+var packed_counts := {}
 var reform_anchors: Dictionary = {}
 var joint_order := false
 var battle_paused := false
 var standard: AnimatedSprite2D # Infantry flag retained for existing callers.
 var standards: Dictionary = {}
-var roster: HBoxContainer
+var roster: ScrollContainer
 var order_marker := Vector2.ZERO
 var character_frames: SpriteFrames
 var character_name := "여행자"
@@ -79,7 +91,8 @@ func _ready() -> void:
 	Input.set_custom_mouse_cursor(ATTACK_CURSOR, Input.CURSOR_CROSS, Vector2(27, 5))
 	var hero := BattleUnit.new()
 	hero.max_hp = BattleUnit.HERO_HP
-	hero.hp = hero.max_hp
+	hero.hp = starting_hp
+	hero.squad_key = "hero"
 	hero.attack_damage = BattleUnit.HERO_DAMAGE
 	hero.accuracy = BattleUnit.HERO_ACCURACY
 	player_sprite = hero
@@ -89,9 +102,8 @@ func _ready() -> void:
 	units.add_child(player_sprite)
 	friendlies.append(hero)
 	hero_group.append(hero)
-	deploy_infantry(units, true)
-	deploy_infantry(units, false)
-	deploy_infantry(units, true, true)
+	register_group("hero", hero_group, character_name)
+	deploy_forces(units)
 	create_standard()
 	var roster_layer := CanvasLayer.new()
 	roster_layer.layer = HUD_LAYER + 2
@@ -111,50 +123,97 @@ func _ready() -> void:
 	add_child(camera)
 	camera.make_current()
 	resize_map()
-	unit_position = map_size * 0.5 + Vector2(-DEPLOYMENT_OFFSET + 84, 0)
+	unit_position = hero_spawn
 	destination = unit_position
 	hero.position = unit_position
 	hero.target = unit_position
 	hero.flip_h = true
 	hero.offset = -sprite_anchor(true)
 	hero.enter_idle()
+	if not encounter.is_empty(): combat.command(enemies, hero)
 	get_viewport().size_changed.connect(resize_map)
 
-func deploy_infantry(units: Node2D, allied: bool, archer := false) -> void:
-	var group: StringName = &"allied_archers" if archer else (&"allied_infantry" if allied else &"enemy_infantry")
-	var variants: Array[SpriteFrames] = []
-	for i in range(5):
-		var appearance := CharacterArt.archer_appearance(allied, i) if archer else CharacterArt.infantry_appearance(allied, i)
-		variants.append(CharacterArt.infantry_frames(appearance, true))
-	for row in range(INFANTRY_ROWS):
-		for column in range(INFANTRY_COLUMNS):
-			var sprite := BattleUnit.new()
-			sprite.allied = allied
-			sprite.ranged = archer
-			if archer:
-				sprite.max_hp = 6
-				sprite.hp = 6
-				sprite.accuracy = 0.6
-			sprite.avoid_side = -1.0 if row < INFANTRY_ROWS / 2 else 1.0
-			sprite.centered = false
-			sprite.flip_h = allied
-			sprite.sprite_frames = variants[(row + 2 * column) % variants.size()]
-			var side := -1 if allied else 1
-			var slot := Vector2(column - (INFANTRY_COLUMNS - 1) * 0.5, row - (INFANTRY_ROWS - 1) * 0.5)
-			sprite.position = map_size * 0.5 + Vector2(side * DEPLOYMENT_OFFSET, 0) + slot * FORMATION_SPACING
-			if archer: sprite.position.y += 160.0
-			sprite.formation_slot = slot * FORMATION_SPACING
-			sprite.target = sprite.position
-			sprite.offset = -sprite_anchor(sprite.flip_h)
-			if allied:
-				if archer: archers.append(sprite)
-				else: infantry.append(sprite)
-				friendlies.append(sprite)
-			else:
-				enemies.append(sprite)
-			units.add_child(sprite)
-			sprite.add_to_group(group)
-			sprite.enter_idle()
+func register_group(key: String, members: Array[BattleUnit], title: String) -> void:
+	if members.is_empty(): return
+	groups[key] = members
+	group_titles[key] = title
+	packed_counts[key] = members.size()
+	if members[0].allied: allied_keys.append(key)
+	else: enemy_keys.append(key)
+	if members[0].ranged: ranged_keys.append(key)
+
+func deploy_forces(units: Node2D) -> void:
+	var by_squad := {}
+	for soldier: Dictionary in campaign.soldiers:
+		if soldier.squad == 0: continue
+		if not by_squad.has(soldier.squad): by_squad[soldier.squad] = []
+		by_squad[soldier.squad].append(soldier)
+	var ids := by_squad.keys()
+	ids.sort()
+	var lanes := mini(5, ids.size())
+	var front_x := maxf(840.0, 215 + 380 * floori(maxi(0, ids.size()-1) / 5.0))
+	var front_edge := front_x
+	for i in ids.size():
+		var id: int = ids[i]
+		var anchor := Vector2(front_x - 380 * floori(i / 5.0), 800 + (i % 5 - (lanes-1)*0.5) * 270)
+		var key := "squad_%d" % id
+		spawn_group(units, by_squad[id], key, "%d부대" % id, true, anchor)
+		for unit: BattleUnit in groups[key]: front_edge = maxf(front_edge, unit.position.x)
+	hero_spawn = Vector2(front_edge + 65, 800)
+	if not encounter.is_empty():
+		spawn_group(units, encounter.soldiers, "enemy", "도적 보병", false, Vector2(1720, 800))
+		if encounter.chief.get("hp", BattleUnit.HERO_HP) > 0:
+			spawn_group(units, [encounter.chief], "chief", "도적 두목", false, Vector2(1590, 800))
+
+func spawn_group(units: Node2D, records: Array, key: String, title: String, allied: bool, anchor: Vector2) -> void:
+	var members: Array[BattleUnit] = []
+	var rows := formation_rows(records.size())
+	var columns := ceili(records.size() / float(rows))
+	for i in records.size():
+		var record: Dictionary = records[i]
+		var unit := BattleUnit.new()
+		unit.campaign_record = record
+		unit.squad_key = key
+		unit.allied = allied
+		unit.ranged = record.kind == "궁병"
+		unit.appearance = Campaign.appearance_of(record)
+		var cache_key := str([record.weapon, record.tunic, record.kind])
+		if not frame_cache.has(cache_key):
+			frame_cache[cache_key] = CharacterArt.infantry_frames(unit.appearance, true)
+		unit.sprite_frames = frame_cache[cache_key]
+		var stats: Dictionary = TroopData.TROOPS[record.kind]
+		unit.max_hp = BattleUnit.HERO_HP if key == "chief" else int(stats.HP)
+		unit.hp = record.get("hp", unit.max_hp)
+		unit.attack_damage = BattleUnit.HERO_DAMAGE if key == "chief" else int(stats["공격력"])
+		unit.accuracy = BattleUnit.HERO_ACCURACY if key == "chief" else float(stats["명중률"]) / 100
+		var col := floori(i / float(rows))
+		var height := mini(rows, records.size()-col*rows)
+		unit.formation_slot = Vector2((col-(columns-1)*0.5) * (-1 if allied else 1), i%rows-(height-1)*0.5) * FORMATION_SPACING
+		unit.position = anchor + unit.formation_slot
+		unit.target = unit.position
+		unit.avoid_side = -1.0 if unit.formation_slot.y < 0 else 1.0
+		unit.centered = false
+		unit.flip_h = allied
+		unit.offset = -sprite_anchor(allied)
+		units.add_child(unit)
+		members.append(unit)
+		if allied:
+			friendlies.append(unit)
+			if unit.ranged: archers.append(unit)
+			else: infantry.append(unit)
+		else: enemies.append(unit)
+		unit.enter_idle()
+	register_group(key, members, title)
+
+func formation_rows(count: int) -> int:
+	return maxi(INFANTRY_ROWS, ceili(sqrt(float(count))))
+
+func record_battle_result() -> void:
+	for unit in friendlies + enemies:
+		if not unit.campaign_record.is_empty(): unit.campaign_record.hp = unit.hp
+	campaign.soldiers.assign(campaign.soldiers.filter(func(s): return s.get("hp", 1) > 0))
+	campaign.remove_empty()
+	encounter.soldiers = encounter.soldiers.filter(func(s): return s.get("hp", 1) > 0)
 
 func create_standard() -> void:
 	var overlay := CanvasLayer.new()
@@ -166,7 +225,8 @@ func create_standard() -> void:
 		frames.add_frame(&"default", load("res://assets/battle/flag/flag_%02d.png" % i))
 	frames.set_animation_speed(&"default", 8.0)
 	frames.set_animation_loop(&"default", true)
-	for key: String in ["infantry", "archers"]:
+	for key: String in allied_keys:
+		if key == "hero": continue
 		var flag := AnimatedSprite2D.new()
 		flag.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		flag.sprite_frames = frames
@@ -176,7 +236,7 @@ func create_standard() -> void:
 		flag.hide()
 		overlay.add_child(flag)
 		standards[key] = flag
-	standard = standards.infantry
+	if not standards.is_empty(): standard = standards.values()[0]
 
 func place_standard() -> void:
 	for key: String in standards:
@@ -221,7 +281,7 @@ func issue_attack(enemy: BattleUnit) -> void:
 	combat.command(selection, enemy)
 	joint_order = false
 	joint_members.clear()
-	for key: String in ["hero", "infantry", "archers"]:
+	for key: String in allied_keys:
 		if combat.orders.has(key): order_formation(Combat.living(combat.group(key)), Combat.center(Combat.living(enemies)))
 	order_marker = enemy.position
 	marker_time = 0.8
@@ -300,7 +360,7 @@ func finish_selection(screen_point: Vector2) -> void:
 	var selected_keys: Dictionary = {}
 	for unit in selection: selected_keys[combat.key_for(unit)] = true
 	selection.clear()
-	for key: String in ["hero", "infantry", "archers"]:
+	for key: String in allied_keys:
 		if selected_keys.has(key): selection.append_array(Combat.living(combat.group(key)))
 	refresh_selection()
 
@@ -374,19 +434,20 @@ func pack_survivors(key: String) -> void:
 	if members.size() == packed_counts.get(key, -1): return
 	packed_counts[key] = members.size()
 	if members.is_empty(): return
-	var side := 1.0 if key == "enemy" else -1.0
+	var side := -1.0 if members[0].allied else 1.0
+	var depth := formation_rows(members.size())
 	members.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool:
 		return a.position.x * side < b.position.x * side if a.position.x != b.position.x else a.position.y < b.position.y)
-	for start in range(0, members.size(), INFANTRY_ROWS):
-		var column := members.slice(start, start + INFANTRY_ROWS)
+	for start in range(0, members.size(), depth):
+		var column := members.slice(start, start + depth)
 		column.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool: return a.position.y < b.position.y)
 		for row in range(column.size()): members[start + row] = column[row]
 	var slots: Array[Vector2] = []
 	var average := Vector2.ZERO
 	for i in range(members.size()):
-		var column := i / INFANTRY_ROWS
-		var row := i % INFANTRY_ROWS
-		var count := mini(INFANTRY_ROWS, members.size() - column * INFANTRY_ROWS)
+		var column := i / depth
+		var row := i % depth
+		var count := mini(depth, members.size() - column * depth)
 		var slot := Vector2(column * FORMATION_SPACING.x * side, (row - (count-1)*0.5) * FORMATION_SPACING.y)
 		slots.append(slot)
 		average += slot
@@ -465,7 +526,7 @@ func _physics_process(delta: float) -> void:
 	march.begin_frame(delta)
 	for unit: BattleUnit in combat.all_units(): unit.motion_start = unit.position
 	combat.prepare(delta)
-	for key: String in ["infantry", "enemy", "archers"]:
+	for key: String in groups:
 		var members: Array[BattleUnit] = Combat.living(combat.group(key))
 		if not combat.orders.has(key) and not members.is_empty() and members.size() != packed_counts[key]:
 			var stationary := members.all(func(unit: BattleUnit) -> bool: return unit.position.is_equal_approx(unit.target))
@@ -485,14 +546,19 @@ func _physics_process(delta: float) -> void:
 		var others := Combat.living(friendlies)
 		for unit: BattleUnit in together: others.erase(unit)
 		advance_formation(together, Combat.living(enemies), delta, others)
-	for key: String in ["hero", "infantry", "archers"]:
+	for key: String in allied_keys:
 		if combat.engaged(key) or together_keys.has(key): continue
 		var members := Combat.living(combat.group(key))
+		if members.all(func(u): return u.position.is_equal_approx(u.target)): continue
 		var others := Combat.living(friendlies)
 		for unit in members: others.erase(unit)
 		advance_formation(members, Combat.living(enemies), delta, others)
-	if not combat.engaged("enemy"):
-		advance_formation(Combat.living(enemies), Combat.living(friendlies), delta)
+	for key in enemy_keys:
+		if not combat.engaged(key):
+			var members := Combat.living(combat.group(key))
+			var others := Combat.living(enemies)
+			for unit in members: others.erase(unit)
+			advance_formation(members, Combat.living(friendlies), delta, others)
 	combat.step(delta)
 	if selection.any(func(unit: BattleUnit) -> bool: return not unit.alive()): refresh_selection()
 	unit_position = player_sprite.position
@@ -573,7 +639,8 @@ func ellipse_points(center: Vector2, radius: float) -> PackedVector2Array:
 
 func movement_guides() -> Array[Dictionary]:
 	var guides: Array[Dictionary] = []
-	for group in [Combat.living(hero_group), Combat.living(infantry), Combat.living(enemies), Combat.living(archers)]:
+	for key: String in groups:
+		var group := Combat.living(groups[key])
 		if group.is_empty(): continue
 		var start := Vector2.ZERO
 		var finish := Vector2.ZERO
@@ -595,17 +662,19 @@ func destination_slots() -> Array[Vector2]:
 		for unit in members: slots.append(unit.target)
 	return slots
 
-func selected_archer_range() -> Dictionary:
-	var members: Array[BattleUnit] = Combat.living(archers)
+func selected_archer_range(key := "archers") -> Dictionary:
+	if not groups.has(key): return {}
+	var members: Array[BattleUnit] = Combat.living(groups[key])
 	if members.is_empty() or not members.any(func(unit: BattleUnit) -> bool: return selection.has(unit)): return {}
 	return {"center":Combat.center(members),"radius":combat.ranged.RANGE}
 
 func _draw() -> void:
 	# World-space range indicator stays under soldiers, flags and the screen-space HUD.
-	var firing_range := selected_archer_range()
-	if not firing_range.is_empty():
-		draw_circle(firing_range.center,firing_range.radius,Color(1,1,1,0.06))
-		draw_arc(firing_range.center,firing_range.radius,0,TAU,192,Color(1,1,1,0.45),1.5/zoom_level)
+	for key in ranged_keys:
+		var firing_range := selected_archer_range(key)
+		if not firing_range.is_empty():
+			draw_circle(firing_range.center,firing_range.radius,Color(1,1,1,0.06))
+			draw_arc(firing_range.center,firing_range.radius,0,TAU,192,Color(1,1,1,0.45),1.5/zoom_level)
 	# Native 20px footprints share the actual movement goals, including paused orders.
 	for slot in destination_slots():
 		draw_circle(slot, 10.0, Color(0.20, 0.53, 1.0, 0.30))

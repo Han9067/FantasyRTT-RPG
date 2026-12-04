@@ -33,15 +33,13 @@ func all_units() -> Array[BattleUnit]:
 	return result
 
 func group(key: String) -> Array[BattleUnit]:
-	if key == "hero": return map.hero_group
-	if key == "archers": return map.archers
-	return map.infantry if key == "infantry" else map.enemies
+	return map.groups[key]
 
 func key_for(unit: BattleUnit) -> String:
-	return "hero" if unit == map.player_sprite else ("archers" if unit.ranged else ("infantry" if unit.allied else "enemy"))
+	return unit.squad_key
 
 func foes(key: String) -> Array[BattleUnit]:
-	return living(map.friendlies if key == "enemy" else map.enemies)
+	return living(map.friendlies if key in map.enemy_keys else map.enemies)
 
 static func center(units: Array[BattleUnit]) -> Vector2:
 	var point := Vector2.ZERO
@@ -74,13 +72,13 @@ func cancel_for(units: Array[BattleUnit]) -> void:
 		if orders.has(key_for(unit)): cancel(key_for(unit))
 
 func begin_melee(key: String, focus := Vector2.INF) -> void:
-	if key == "archers":
+	if key in map.ranged_keys:
 		if not orders.has(key): command(group(key))
 		return
 	var members := living(group(key))
 	var direction := (center(foes(key)) if focus == Vector2.INF else focus) - center(members)
 	var axis := Vector2(signf(direction.x), 0) if absf(direction.x) >= absf(direction.y) else Vector2(0, signf(direction.y))
-	if axis == Vector2.ZERO: axis = Vector2.RIGHT if key != "enemy" else Vector2.LEFT
+	if axis == Vector2.ZERO: axis = Vector2.RIGHT if key not in map.enemy_keys else Vector2.LEFT
 	var lateral := axis.orthogonal()
 	# Read actual formation columns, including partial columns and vertical approaches.
 	var columns: Dictionary = {}
@@ -153,15 +151,15 @@ func replace_fronts(key: String) -> void:
 
 func is_front(unit: BattleUnit) -> bool:
 	var key := key_for(unit)
-	return engaged(key) and key != "archers" and orders[key].fronts.has(unit)
+	return engaged(key) and key not in map.ranged_keys and orders[key].fronts.has(unit)
 
 func prepare(delta: float) -> void:
 	for unit in all_units():
 		unit.tick_health(delta)
 		unit.cooldown = maxf(0.0, unit.cooldown - delta)
 	for key: String in orders.keys():
-		if key == "archers":
-			ranged.prepare()
+		if key in map.ranged_keys:
+			ranged.prepare(key)
 			continue
 		var members := living(group(key))
 		var opponents := foes(key)
@@ -325,7 +323,7 @@ func contact_slot(unit: BattleUnit, axis: Vector2, lane: float, opponents: Array
 
 func plan_slots() -> void:
 	for key: String in orders:
-		if not engaged(key) or key == "archers": continue
+		if not engaged(key) or key in map.ranged_keys: continue
 		replace_fronts(key)
 		var order: Dictionary = orders[key]
 		var axis: Vector2 = order.axis
@@ -440,7 +438,7 @@ func step(delta: float) -> void:
 		plan_time = 0.2
 	var hits: Array[Dictionary] = []
 	for key: String in orders:
-		if not engaged(key) or key == "archers": continue
+		if not engaged(key) or key in map.ranged_keys: continue
 		for unit in living(group(key)):
 			if unit.swing_time >= 0.0:
 				unit.swing_time += delta

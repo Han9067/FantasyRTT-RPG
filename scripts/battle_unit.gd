@@ -3,6 +3,9 @@ extends AnimatedSprite2D
 
 const CONTACT_SIZE := Vector2(5, 5)
 const BODY_CENTER_FROM_FEET := Vector2(0, -13)
+var squad_key := ""
+var campaign_record: Dictionary = {}
+var appearance: Dictionary = {}
 var target := Vector2.ZERO
 var motion_start := Vector2.ZERO
 var velocity := Vector2.ZERO

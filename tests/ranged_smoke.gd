@@ -20,7 +20,7 @@ func click(map: BattleMap, unit: BattleUnit) -> void:
 	map._unhandled_input(event)
 
 func fresh() -> BattleMap:
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	var map: BattleMap = game.battle
 	map.set_physics_process(false)
 	return map

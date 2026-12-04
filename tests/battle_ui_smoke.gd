@@ -12,7 +12,7 @@ func run() -> void:
 	game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	await process_frame
 	await process_frame
 	var map: BattleMap = game.battle

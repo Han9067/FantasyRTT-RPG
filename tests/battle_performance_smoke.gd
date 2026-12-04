@@ -37,7 +37,7 @@ func run() -> void:
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	game.show_battle()
+	game.show_battle(preload("res://tests/reference_battle.gd").new())
 	var map: BattleMap = game.battle
 	map.set_physics_process(false)
 	var unit := map.infantry[0]
