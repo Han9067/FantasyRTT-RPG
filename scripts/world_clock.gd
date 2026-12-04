@@ -9,8 +9,9 @@ const DATE_WIDTH := 172
 var elapsed := 0.0
 var travel_speed := 1
 var city_paused := false
+var encounter_paused := false
 var speed: int:
-	get: return 0 if city_paused else travel_speed
+	get: return 0 if city_paused or encounter_paused else travel_speed
 var date_label := Label.new()
 var time_panel := PanelContainer.new()
 var time_label := Label.new()
@@ -108,7 +109,7 @@ func speed_icon(index: int) -> ImageTexture:
 	return ImageTexture.create_from_image(image)
 
 func set_speed(rate: int) -> void:
-	if city_paused: return
+	if city_paused or encounter_paused: return
 	travel_speed = rate
 	refresh_speed_controls()
 
@@ -117,8 +118,12 @@ func set_city_paused(value: bool) -> void:
 	city_paused = value
 	refresh_speed_controls()
 
+func set_encounter_paused(value: bool) -> void:
+	encounter_paused = value
+	refresh_speed_controls()
+
 func refresh_speed_controls() -> void:
-	for action in speed_buttons: action.disabled = city_paused
+	for action in speed_buttons: action.disabled = city_paused or encounter_paused
 	speed_buttons[SPEEDS.find(speed)].set_pressed_no_signal(true)
 	pause_changed.emit(speed == 0)
 

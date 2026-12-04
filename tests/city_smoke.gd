@@ -51,6 +51,7 @@ func run() -> void:
 	await process_frame
 	var map: WorldMap = game.world
 	map.set_physics_process(false)
+	map.escape_remaining = INF # Exercise these travel routes independently of random encounters.
 	map.set_process(false)
 	assert(not map.city_panel.visible and map.current_city.is_empty())
 	for index in range(4):
@@ -432,6 +433,7 @@ func run() -> void:
 	assert(map.campaign_roster.allocation("궁병")[1]["궁병 · T1"] == 2)
 	map.set_process(false)
 	map.set_physics_process(false)
+	map.escape_remaining = INF # Exercise these travel routes independently of random encounters.
 	assert(map.current_city.id == current.id and map.city_panel.visible and not map.party_marker.visible)
 	assert(map.clock.speed == 0 and map.clock.travel_speed == 4)
 	map.open_market()

@@ -49,7 +49,10 @@ signal bandit_encounter
 var bandits: Dictionary
 var bandit_marker: WorldPartyMarker
 var bandit_popup := PanelContainer.new()
-var pursuing_bandits := false
+const CONTACT_DISTANCE := PartyMarker.SIZE.x * PartyMarker.DISPLAY_SCALE
+const ESCAPE_SECONDS := 2.0
+var encounter_dialog: ColorRect = preload("res://bandit_encounter.tscn").instantiate()
+var escape_remaining := 0.0
 var minimap: Control
 var hp_label := Label.new()
 var menu_bar := HBoxContainer.new()
@@ -118,6 +121,10 @@ func _ready() -> void:
 	add_child(troops_layer)
 	troops_popup.roster = campaign_roster
 	troops_layer.add_child(troops_popup)
+	troops_layer.add_child(encounter_dialog)
+	encounter_dialog.theme = GameUITheme.build()
+	encounter_dialog.get_node("%Fight").pressed.connect(confirm_battle)
+	encounter_dialog.get_node("%Flee").pressed.connect(flee_encounter)
 	plaza.hire_requested.connect(hire_soldiers)
 	Input.set_custom_mouse_cursor(make_blocked_cursor(),Input.CURSOR_FORBIDDEN,Vector2(12,12))
 	get_viewport().size_changed.connect(resize_map)
@@ -269,11 +276,10 @@ func can_move_to(point: Vector2) -> bool:
 
 func issue_move(point: Vector2) -> void:
 	# Reject blocked/unreachable orders without cancelling an existing valid route.
-	if not can_move_to(point): return
+	if encounter_dialog.visible or not can_move_to(point): return
 	var path := navigation.route(unit_position,point)
 	if path.is_empty(): return
 	pending_city = {}
-	pursuing_bandits = false
 	exit_city()
 	destination = point
 	route_points = path
@@ -283,14 +289,28 @@ func issue_move(point: Vector2) -> void:
 	queue_redraw()
 
 func _physics_process(delta: float) -> void:
+	if encounter_dialog.visible: return
+	escape_remaining = maxf(0.0, escape_remaining - delta)
 	var direction := Vector2(int(pan_keys.get(KEY_D,false))-int(pan_keys.get(KEY_A,false)),int(pan_keys.get(KEY_S,false))-int(pan_keys.get(KEY_W,false)))
 	pan_camera(direction,delta)
 	var simulation_delta := delta * clock.speed
 	if simulation_delta <= 0: return
+	var check_contact := escape_remaining <= 0.0 and current_city.is_empty() and is_instance_valid(bandit_marker)
+	if check_contact and unit_position.distance_to(bandits.position) <= CONTACT_DISTANCE + 0.001:
+		open_encounter()
+		return
 	clock.advance(simulation_delta)
 	var remaining := MOVE_SPEED * simulation_delta
 	while moving and remaining>0:
 		var target := route_points[route_index]
+		if check_contact:
+			var next := unit_position.move_toward(target, remaining)
+			var hit := Geometry2D.segment_intersects_circle(unit_position, next, bandits.position, CONTACT_DISTANCE)
+			if hit >= 0.0:
+				unit_position = unit_position.lerp(next, hit)
+				update_sprite()
+				open_encounter()
+				return
 		var distance := unit_position.distance_to(target)
 		if distance<=remaining:
 			unit_position = target
@@ -302,11 +322,6 @@ func _physics_process(delta: float) -> void:
 			remaining = 0
 		update_sprite()
 		queue_redraw()
-	if pursuing_bandits and not moving:
-		pursuing_bandits = false
-		if unit_position.distance_to(bandits.position) < 1:
-			bandit_encounter.emit()
-			return
 	finish_city_arrival()
 	if marker_time>0:
 		marker_time = maxf(0,marker_time-simulation_delta)
@@ -373,6 +388,9 @@ func pan_camera(direction: Vector2, delta: float) -> void:
 	clamp_camera()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if encounter_dialog.visible:
+		get_viewport().set_input_as_handled()
+		return
 	if troops_popup.visible or plaza.visible:
 		if event.is_action_pressed("ui_cancel"):
 			if troops_popup.visible: troops_popup.back()
@@ -407,7 +425,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
 		if bandit_at(screen_to_world(event.position)):
 			issue_move(bandits.position)
-			pursuing_bandits = destination.is_equal_approx(bandits.position)
 			get_viewport().set_input_as_handled()
 			return
 		var city := city_at(screen_to_world(event.position))
@@ -421,7 +438,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func restore_travel(position_in_world: Vector2, camera_position: Vector2, zoom: float, city_id := "") -> void:
 	pending_city = {}
-	pursuing_bandits = false
 	exit_city()
 	unit_position = clamp_point(position_in_world) if navigation.open_cell(navigation.cell_at(clamp_point(position_in_world))) else spawn_position
 	destination = unit_position
@@ -436,12 +452,39 @@ func restore_travel(position_in_world: Vector2, camera_position: Vector2, zoom: 
 		if city.id == city_id and city_bounds(city).has_point(unit_position): enter_city(city)
 
 func can_interact_at(point: Vector2) -> bool:
-	if troops_popup.visible or plaza.visible or inventory.visible: return false
+	if encounter_dialog.visible or troops_popup.visible or plaza.visible or inventory.visible: return false
 	if not screen_playable_rect().has_point(point): return false
 	if is_instance_valid(city_panel) and city_panel.visible and city_panel.get_global_rect().has_point(point): return false
 	for control in hud_controls:
 		if is_instance_valid(control) and control.is_visible_in_tree() and control.get_global_rect().has_point(point): return false
 	return true
+
+func open_encounter() -> void:
+	pending_city = {}
+	route_points.clear()
+	route_index = 0
+	destination = unit_position
+	set_moving(false)
+	marker_time = 0
+	pan_keys.clear()
+	city_popup.hide()
+	bandit_popup.hide()
+	encounter_dialog.show()
+	encounter_dialog.get_node("%Fight").grab_focus()
+	clock.set_encounter_paused(true)
+
+func confirm_battle() -> void:
+	var fight: Button = encounter_dialog.get_node("%Fight")
+	if not encounter_dialog.visible or fight.disabled: return
+	fight.disabled = true
+	encounter_dialog.get_node("%Flee").disabled = true
+	bandit_encounter.emit()
+
+func flee_encounter() -> void:
+	if not encounter_dialog.visible: return
+	escape_remaining = ESCAPE_SECONDS
+	encounter_dialog.hide()
+	clock.set_encounter_paused(false)
 
 func create_bandits() -> void:
 	if bandits.is_empty(): bandits = preload("res://scripts/bandit_party.gd").generate(self)

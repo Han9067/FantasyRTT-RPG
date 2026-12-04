@@ -1,6 +1,6 @@
 extends Control
 
-var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.112")
+var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.113")
 const PresetStore = preload("res://scripts/character_presets.gd")
 const CharacterArt = preload("res://scripts/character_art.gd")
 
@@ -479,6 +479,7 @@ func show_world() -> void:
 	move_child(world,0)
 	if not travel_state.is_empty():
 		world.inventory.restore_slots(world.inventory.slot_grid, travel_state.get("bag", {}))
+		world.escape_remaining = world.ESCAPE_SECONDS
 		world.restore_travel(travel_state.position,travel_state.camera,travel_state.zoom,travel_state.get("city_id",""))
 		if not world.current_city.is_empty():
 			world.plaza.select_troop(travel_state.get("plaza_troop", world.plaza.DEFAULT_TROOP))
@@ -491,7 +492,7 @@ func show_world() -> void:
 	var update_notice := func(paused: bool):
 		# Keep city dialogs above the automatic pause notice.
 		notice.get_parent().layer = battle_hud.layer if world.clock.city_paused else 20
-		notice.visible = paused
+		notice.visible = paused and not world.clock.encounter_paused
 	world.clock.pause_changed.connect(update_notice)
 	update_notice.call(world.clock.speed == 0)
 	world.setup_navigation(overview)

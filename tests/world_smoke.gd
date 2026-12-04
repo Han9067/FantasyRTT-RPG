@@ -31,6 +31,7 @@ func run() -> void:
 	await process_frame
 	var map: WorldMap = game.world
 	map.set_physics_process(false)
+	map.escape_remaining = INF # Exercise these travel routes independently of random encounters.
 	assert(game.current_screen == "world" and not is_instance_valid(game.battle))
 	assert(map.map_size == Vector2(2560,1280) and map.cities.size() == 4)
 	assert(map.TERRAIN.get_size() == Vector2(1024,512))

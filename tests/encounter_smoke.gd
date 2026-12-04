@@ -36,10 +36,33 @@ func run() -> void:
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
 	world._unhandled_input(click)
-	assert(world.pursuing_bandits and game.current_screen == "world")
+	assert(world.moving and game.current_screen == "world")
+	world.clock.set_speed(4)
 	for tick in 600:
 		world._physics_process(1.0/60)
-		if not world.pursuing_bandits: break
+		if world.encounter_dialog.visible: break
+	assert(world.encounter_dialog.visible and world.clock.speed == 0)
+	assert(absf(world.unit_position.distance_to(spot) - world.CONTACT_DISTANCE) < 0.01)
+	var elapsed := world.clock.elapsed
+	world._physics_process(3.0)
+	assert(world.clock.elapsed == elapsed and not world.moving)
+	world.encounter_dialog.get_node("%Flee").pressed.emit()
+	assert(world.clock.speed == 4 and not world.encounter_dialog.visible)
+	for tick in 119: world._physics_process(1.0/60)
+	assert(not world.encounter_dialog.visible)
+	world._physics_process(0.02)
+	assert(world.encounter_dialog.visible)
+	world.encounter_dialog.get_node("%Flee").pressed.emit()
+	# Ordinary ground travel can cross the bandit, even with a destination beyond it.
+	var direction := (world.unit_position - spot).normalized()
+	world.restore_travel(world.spawn_position, world.spawn_position, 1)
+	world._physics_process(2.01)
+	world.issue_move(spot - direction * 4)
+	for tick in 600:
+		world._physics_process(1.0/60)
+		if world.encounter_dialog.visible: break
+	assert(world.encounter_dialog.visible and game.current_screen == "world")
+	world.encounter_dialog.get_node("%Fight").pressed.emit()
 	await process_frame
 	await process_frame
 	var field: BattleMap = game.battle
