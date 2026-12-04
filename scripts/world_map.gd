@@ -27,6 +27,7 @@ var entrance_cursor_active := false
 var city_entry_cache: Dictionary = {}
 var city_panel: PanelContainer
 var plaza: ColorRect = preload("res://city_plaza.tscn").instantiate()
+var troops_popup := preload("res://scripts/world_troops.gd").new()
 var city_panel_title: Label
 var city_actions: Array[Button] = []
 var inventory := preload("res://scripts/world_inventory.gd").new()
@@ -106,6 +107,10 @@ func _ready() -> void:
 	plaza.theme = city_panel.theme
 	city_overlay.add_child(plaza)
 	plaza.update_balance(crowns)
+	var troops_layer := CanvasLayer.new()
+	troops_layer.layer = 21 # Above the world pause notice.
+	add_child(troops_layer)
+	troops_layer.add_child(troops_popup)
 	Input.set_custom_mouse_cursor(make_blocked_cursor(),Input.CURSOR_FORBIDDEN,Vector2(12,12))
 	get_viewport().size_changed.connect(resize_map)
 
@@ -149,6 +154,9 @@ func create_world_menu() -> void:
 			action.tooltip_text = "인벤토리 (I)"
 			action.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			action.pressed.connect(open_inventory)
+		elif title == "부대":
+			action.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			action.pressed.connect(open_troops)
 	city_overlay.add_child(inventory)
 	inventory.setup(character_appearance, hero_hp)
 	inventory.trade_requested.connect(func(slot, count): crowns += inventory.trade(slot, crowns, count))
@@ -225,6 +233,11 @@ func open_market() -> void:
 	pan_keys.clear()
 	city_popup.hide()
 	inventory.open_market(current_city, crowns)
+
+func open_troops() -> void:
+	pan_keys.clear()
+	city_popup.hide()
+	troops_popup.show()
 
 func open_inventory() -> void:
 	pan_keys.clear()
@@ -346,8 +359,10 @@ func pan_camera(direction: Vector2, delta: float) -> void:
 	clamp_camera()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if plaza.visible:
-		if event.is_action_pressed("ui_cancel"): plaza.hide()
+	if troops_popup.visible or plaza.visible:
+		if event.is_action_pressed("ui_cancel"):
+			if troops_popup.visible: troops_popup.hide()
+			else: plaza.hide()
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -401,7 +416,7 @@ func restore_travel(position_in_world: Vector2, camera_position: Vector2, zoom: 
 		if city.id == city_id and city_bounds(city).has_point(unit_position): enter_city(city)
 
 func can_interact_at(point: Vector2) -> bool:
-	if plaza.visible or inventory.visible: return false
+	if troops_popup.visible or plaza.visible or inventory.visible: return false
 	if not screen_playable_rect().has_point(point): return false
 	if is_instance_valid(city_panel) and city_panel.visible and city_panel.get_global_rect().has_point(point): return false
 	for control in hud_controls:

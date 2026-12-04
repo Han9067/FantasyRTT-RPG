@@ -37,7 +37,18 @@ func run() -> void:
 		assert(action.accessibility_name == ["캐릭터", "인벤토리", "부대", "저널"][index])
 		assert(action.size == Vector2(48, 48))
 		assert(not map.can_interact_at(action.get_global_rect().get_center()))
-		if index != 1:
+		if index == 2:
+			action.pressed.emit()
+			await process_frame
+			assert(map.troops_popup.visible and not map.can_interact_at(Vector2(20, 320)))
+			var previous_bottom := 0.0
+			for category: String in ["보병", "궁병", "기병"]:
+				var section := map.troops_popup.sheet.find_child(category, true, false) as PanelContainer
+				assert(section.get_child(0).text == category and section.global_position.y >= previous_bottom)
+				previous_bottom = section.get_global_rect().end.y
+			map.troops_popup.sheet.find_child("Close", true, false).pressed.emit()
+			assert(not map.troops_popup.visible)
+		elif index != 1:
 			action.pressed.emit()
 			assert(not map.inventory.visible)
 	map.enter_city(map.cities[0])
