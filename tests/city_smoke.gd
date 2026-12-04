@@ -22,6 +22,7 @@ func walk_to_city(map: WorldMap) -> void:
 
 func check_roster_limits() -> void:
 	var roster := preload("res://scripts/campaign_roster.gd").new()
+	assert(not roster.apply("기병", {1: {}}))
 	roster.hire("검병", "보병", 201)
 	roster.hire("궁병", "궁병", 1)
 	var swords := {"검병 · T1": 200}
@@ -68,6 +69,7 @@ func run() -> void:
 			for category: String in ["보병", "궁병", "기병"]:
 				var section := map.troops_popup.sheet.find_child(category, true, false) as PanelContainer
 				assert(section.find_children("*", "Label", true, false)[0].text == category and section.global_position.y >= previous_bottom)
+				assert((section.find_children("*", "Button", true, false).back() as Button).disabled)
 				previous_bottom = section.get_global_rect().end.y
 			map.troops_popup.sheet.find_child("Close", true, false).pressed.emit()
 			assert(not map.troops_popup.visible)
@@ -425,7 +427,7 @@ func run() -> void:
 	assert(map.city_panel.size.x == 320 and map.city_panel.get_global_rect().end.y == 702)
 	for action in map.city_actions: assert(action.size.x == 228)
 	# A battle round trip preserves the occupied city and hidden party.
-	game.enter_battle_from_world()
+	game.enter_battle_from_world(map.live_parties[0])
 	await process_frame
 	game.show_world()
 	await process_frame

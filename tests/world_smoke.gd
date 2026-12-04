@@ -343,7 +343,7 @@ func run() -> void:
 	map.crowns = 217
 	assert(map.balance_label.text == "217")
 	var saved_elapsed: float = clock.elapsed
-	game.enter_battle_from_world()
+	game.enter_battle_from_world(map.live_parties[0])
 	await process_frame
 	assert(game.current_screen == "battle" and not is_instance_valid(game.world))
 	assert(game.battle.character_frames == game.character_frames and game.battle.character_name == "제국의 여행자")

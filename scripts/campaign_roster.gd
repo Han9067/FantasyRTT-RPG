@@ -68,6 +68,7 @@ func free_number(category: String, plan: Dictionary) -> int:
 func apply(category: String, plan: Dictionary) -> bool:
 	if category not in CATEGORIES: return false
 	var remaining := totals(category)
+	if remaining.is_empty() and not plan.is_empty(): return false
 	for id: int in plan:
 		if id < 1 or id > MAX_SQUADS or squads.get(id, category) != category: return false
 		var counts: Dictionary = plan[id]

@@ -3,7 +3,10 @@ extends RefCounted
 const Campaign = preload("res://scripts/campaign_roster.gd")
 const KINDS := ["검병", "도끼병", "둔기병"]
 
-static func generate(map: WorldMap) -> Dictionary:
+const PARTY_COUNT := 3
+const MIN_SEPARATION := 56.0
+
+static func generate(map: WorldMap) -> Array[Dictionary]:
 	var candidates: Array[Vector2] = []
 	for y in range(-120, 121, 8):
 		for x in range(-120, 121, 8):
@@ -20,16 +23,26 @@ static func generate(map: WorldMap) -> Dictionary:
 						break
 				if not clear: break
 			if clear: candidates.append(point)
-	if candidates.is_empty(): return {}
+	candidates.shuffle()
+	var parties: Array[Dictionary] = []
+	for point in candidates:
+		if parties.any(func(p): return point.distance_to(p.position) < MIN_SEPARATION): continue
+		parties.append(create_party(point))
+		if parties.size() == PARTY_COUNT: break
+	return parties
+
+static func create_party(point: Vector2) -> Dictionary:
+	var guaranteed_kinds := KINDS.duplicate()
+	guaranteed_kinds.shuffle()
 	var soldiers := []
-	for i in randi_range(5,50):
-		var kind: String = KINDS[i] if i < KINDS.size() else KINDS.pick_random()
+	for i in randi_range(2,20):
+		var kind: String = guaranteed_kinds[i] if i < guaranteed_kinds.size() else KINDS.pick_random()
 		var soldier := {"id":i+1, "kind":kind, "tier":1}
 		Campaign.outfit(soldier)
 		soldiers.append(soldier)
 	soldiers.shuffle()
 	var chief := {"kind":"도끼병", "tier":1, "hp":BattleUnit.HERO_HP, "tunic":"tunic_black", "weapon":"one_axe/1"}
-	return {"position":candidates.pick_random(), "soldiers":soldiers, "chief":chief}
+	return {"position":point, "soldiers":soldiers, "chief":chief}
 
 static func description(party: Dictionary) -> String:
 	var soldiers: Array = party.soldiers

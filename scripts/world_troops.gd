@@ -73,7 +73,8 @@ func overview() -> void:
 	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	for branch: String in Roster.CATEGORIES:
 		var groups := roster.allocation(branch)
-		var reserve := Roster.headcount(roster.totals(branch))
+		var total := Roster.headcount(roster.totals(branch))
+		var reserve := total
 		for counts: Dictionary in groups.values(): reserve -= Roster.headcount(counts)
 		var section := PanelContainer.new()
 		section.name = branch
@@ -106,7 +107,10 @@ func overview() -> void:
 				var style := card.get_theme_stylebox(state).duplicate() as StyleBox
 				style.set_content_margin_all(6)
 				card.add_theme_stylebox_override(state, style)
-		button(row, "부대 배정", edit.bind(branch)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var assign_button := button(row, "부대 배정", edit.bind(branch))
+		assign_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		assign_button.disabled = total == 0
+		if assign_button.disabled: assign_button.mouse_default_cursor_shape = Control.CURSOR_ARROW
 	var close := button(content, "닫기", back)
 	close.name = "Close"
 	close.custom_minimum_size = Vector2(144, 44)
@@ -120,8 +124,9 @@ func back() -> void:
 		hide()
 
 func edit(branch: String, focus_id := 0) -> void:
+	totals = roster.totals(branch)
+	if totals.is_empty(): return
 	category = branch
-	totals = roster.totals(category)
 	plan = roster.allocation(category)
 	var keys := totals.keys()
 	keys.sort()
@@ -159,6 +164,7 @@ func edit(branch: String, focus_id := 0) -> void:
 	build_rows(focus_id)
 
 func create_squad() -> void:
+	if category.is_empty() or totals.is_empty(): return
 	var id := roster.free_number(category, plan)
 	if id == 0: return
 	plan[id] = {}

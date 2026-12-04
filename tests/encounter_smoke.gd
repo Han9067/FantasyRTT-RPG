@@ -10,13 +10,27 @@ func run() -> void:
 	game.show_world()
 	await process_frame
 	var world: WorldMap = game.world
-	var party := world.bandits
+	assert(world.bandit_parties.size() == 3 and world.live_parties.size() == 3)
+	for p in world.live_parties:
+		assert(world.can_move_to(p.position) and world.spawn_position.distance_to(p.position) <= 120)
+		for city in world.cities: assert(not world.city_bounds(city).grow(40).has_point(p.position))
+		assert(p.soldiers.size() >= 2 and p.soldiers.size() <= 20 and p.chief.hp == BattleUnit.HERO_HP)
+		var kinds := {}
+		for soldier in p.soldiers: kinds[soldier.kind] = true
+		assert(kinds.size() == mini(3, p.soldiers.size()))
+		for other in world.live_parties:
+			if not is_same(p, other): assert(p.position.distance_to(other.position) >= 56)
+	var party := world.live_parties[1]
+	var untouched := [world.live_parties[0], world.live_parties[2]].duplicate(true)
 	var spot: Vector2 = party.position
-	assert(world.can_move_to(spot) and world.spawn_position.distance_to(spot) <= 120)
-	for city in world.cities: assert(not world.city_bounds(city).grow(40).has_point(spot))
-	assert(party.soldiers.size() >= 5 and party.soldiers.size() <= 50)
-	for kind in ["검병", "도끼병", "둔기병"]:
-		assert(party.soldiers.any(func(s): return s.kind == kind))
+	var approach := spot
+	for direction in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+		var start: Vector2 = spot + direction * 29
+		if world.navigation.segment_clear(spot,start) and world.bandit_at(start,world.CONTACT_DISTANCE).is_empty():
+			approach = start
+			break
+	assert(approach != spot)
+	world.restore_travel(approach, world.spawn_position, 1)
 	world.zoom_level = 1
 	world.clamp_camera()
 	var screen := world.world_to_screen(spot)
@@ -55,7 +69,7 @@ func run() -> void:
 	world.encounter_dialog.get_node("%Flee").pressed.emit()
 	# Ordinary ground travel can cross the bandit, even with a destination beyond it.
 	var direction := (world.unit_position - spot).normalized()
-	world.restore_travel(world.spawn_position, world.spawn_position, 1)
+	world.restore_travel(approach, world.spawn_position, 1)
 	world._physics_process(2.01)
 	world.issue_move(spot - direction * 4)
 	for tick in 600:
@@ -85,19 +99,21 @@ func run() -> void:
 	game.show_world()
 	await process_frame
 	world = game.world
-	assert(world.bandits.position == spot and world.bandits.soldiers.size()+1 == enemies_left)
+	assert(world.bandit_at(spot).soldiers.size()+1 == enemies_left)
+	assert(world.bandit_parties[0] == untouched[0] and world.bandit_parties[2] == untouched[1])
 	assert(army.soldiers.size() == old_members.size()-1)
 	for s in army.soldiers:
 		var before: Dictionary = old_members[s.id-1]
 		assert(before.weapon == s.weapon and before.tunic == s.tunic)
-	game.enter_battle_from_world()
+	game.enter_battle_from_world(world.bandit_at(spot))
 	await process_frame
 	field = game.battle
 	assert(field.enemies.size() == enemies_left and field.friendlies.size() == 6)
 	for u in field.enemies: u.take_damage(999)
 	game.show_world()
 	await process_frame
-	assert(not is_instance_valid(game.world.bandit_marker))
+	assert(game.world.bandit_at(spot).is_empty() and game.world.live_parties.size() == 2)
+	assert(game.world.live_parties == untouched)
 	game.show_creation()
 	await process_frame
 	print("PASS: reachable bandit encounter, hover and arrival, real squad cards, reserves excluded, fixed equipment, casualties and defeated marker cleanup")

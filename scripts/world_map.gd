@@ -45,9 +45,12 @@ var crowns := STARTING_CROWNS:
 			if not inventory.market_city.is_empty(): inventory.update_balance(crowns)
 var hero_hp := BattleUnit.HERO_HP
 var status_panel := PanelContainer.new()
-signal bandit_encounter
-var bandits: Dictionary
-var bandit_marker: WorldPartyMarker
+signal bandit_encounter(party: Dictionary)
+var bandit_parties: Array[Dictionary] = []
+var live_parties: Array[Dictionary] = []
+var encounter_party: Dictionary
+var hover_details := Label.new()
+var hovered_bandit: Dictionary
 var bandit_popup := PanelContainer.new()
 const CONTACT_DISTANCE := PartyMarker.SIZE.x * PartyMarker.DISPLAY_SCALE
 const ESCAPE_SECONDS := 2.0
@@ -295,21 +298,29 @@ func _physics_process(delta: float) -> void:
 	pan_camera(direction,delta)
 	var simulation_delta := delta * clock.speed
 	if simulation_delta <= 0: return
-	var check_contact := escape_remaining <= 0.0 and current_city.is_empty() and is_instance_valid(bandit_marker)
-	if check_contact and unit_position.distance_to(bandits.position) <= CONTACT_DISTANCE + 0.001:
-		open_encounter()
-		return
+	var check_contact := escape_remaining <= 0.0 and current_city.is_empty() and not live_parties.is_empty()
+	if check_contact:
+		var touching := bandit_at(unit_position, CONTACT_DISTANCE + 0.001)
+		if not touching.is_empty():
+			open_encounter(touching)
+			return
 	clock.advance(simulation_delta)
 	var remaining := MOVE_SPEED * simulation_delta
 	while moving and remaining>0:
 		var target := route_points[route_index]
 		if check_contact:
 			var next := unit_position.move_toward(target, remaining)
-			var hit := Geometry2D.segment_intersects_circle(unit_position, next, bandits.position, CONTACT_DISTANCE)
-			if hit >= 0.0:
-				unit_position = unit_position.lerp(next, hit)
+			var first_hit := INF
+			var hit_party: Dictionary
+			for party in live_parties:
+				var hit := Geometry2D.segment_intersects_circle(unit_position, next, party.position, CONTACT_DISTANCE)
+				if hit >= 0 and hit < first_hit:
+					first_hit = hit
+					hit_party = party
+			if not hit_party.is_empty():
+				unit_position = unit_position.lerp(next, first_hit)
 				update_sprite()
-				open_encounter()
+				open_encounter(hit_party)
 				return
 		var distance := unit_position.distance_to(target)
 		if distance<=remaining:
@@ -423,8 +434,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
-		if bandit_at(screen_to_world(event.position)):
-			issue_move(bandits.position)
+		var party := bandit_at(screen_to_world(event.position))
+		if not party.is_empty():
+			issue_move(party.position)
 			get_viewport().set_input_as_handled()
 			return
 		var city := city_at(screen_to_world(event.position))
@@ -459,7 +471,8 @@ func can_interact_at(point: Vector2) -> bool:
 		if is_instance_valid(control) and control.is_visible_in_tree() and control.get_global_rect().has_point(point): return false
 	return true
 
-func open_encounter() -> void:
+func open_encounter(party: Dictionary) -> void:
+	encounter_party = party
 	pending_city = {}
 	route_points.clear()
 	route_index = 0
@@ -478,24 +491,26 @@ func confirm_battle() -> void:
 	if not encounter_dialog.visible or fight.disabled: return
 	fight.disabled = true
 	encounter_dialog.get_node("%Flee").disabled = true
-	bandit_encounter.emit()
+	bandit_encounter.emit(encounter_party)
 
 func flee_encounter() -> void:
 	if not encounter_dialog.visible: return
 	escape_remaining = ESCAPE_SECONDS
+	encounter_party = {}
 	encounter_dialog.hide()
 	clock.set_encounter_paused(false)
 
 func create_bandits() -> void:
-	if bandits.is_empty(): bandits = preload("res://scripts/bandit_party.gd").generate(self)
-	if bandits.is_empty() or (bandits.soldiers.is_empty() and bandits.chief.hp <= 0):
-		bandit_popup.free()
-		return
-	bandit_marker = PartyMarker.new()
-	bandit_marker.setup(campaign_roster.appearance_of(bandits.chief))
-	bandit_marker.get_node("wObj1").modulate = Color("ef785c")
-	add_child(bandit_marker)
-	bandit_marker.place(bandits.position)
+	if bandit_parties.is_empty():
+		bandit_parties = preload("res://scripts/bandit_party.gd").generate(self)
+	for party in bandit_parties:
+		if party.soldiers.is_empty() and party.chief.hp <= 0: continue
+		live_parties.append(party)
+		var marker := PartyMarker.new()
+		marker.setup(campaign_roster.appearance_of(party.chief))
+		marker.get_node("wObj1").modulate = Color("ef785c")
+		add_child(marker)
+		marker.place(party.position)
 	bandit_popup.theme = GameUITheme.build()
 	bandit_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bandit_popup.add_theme_stylebox_override("panel", GameUITheme.panel_style(12))
@@ -509,18 +524,22 @@ func create_bandits() -> void:
 	var divider := HSeparator.new()
 	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	contents.add_child(divider)
-	var details := Label.new()
-	details.text = preload("res://scripts/bandit_party.gd").description(bandits)
-	contents.add_child(details)
+	contents.add_child(hover_details)
 	bandit_popup.hide()
 
-func bandit_at(point: Vector2) -> bool:
-	return is_instance_valid(bandit_marker) and point.distance_squared_to(bandits.position) <= 13.0 * 13.0
+func bandit_at(point: Vector2, radius := 13.0) -> Dictionary:
+	for party in live_parties:
+		if point.distance_squared_to(party.position) <= radius * radius: return party
+	return {}
 
 func update_bandit_hover(point: Vector2, over_ui: bool) -> void:
-	if not is_instance_valid(bandit_marker): return
-	bandit_popup.visible = pointer_inside and not over_ui and can_interact_at(point) and bandit_at(screen_to_world(point))
+	var party := bandit_at(screen_to_world(point)) if pointer_inside and not over_ui and can_interact_at(point) else {}
+	bandit_popup.visible = not party.is_empty()
 	if bandit_popup.visible:
+		if not is_same(hovered_bandit, party):
+			hovered_bandit = party
+			hover_details.text = preload("res://scripts/bandit_party.gd").description(party)
+			bandit_popup.reset_size()
 		bandit_popup.position = (point + Vector2(18, 16)).clamp(Vector2(6,6), (viewport_size-bandit_popup.size-Vector2(6,6)).max(Vector2(6,6)))
 
 func create_city_popup() -> void:

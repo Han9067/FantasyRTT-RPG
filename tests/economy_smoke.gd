@@ -40,7 +40,7 @@ func run() -> void:
 	map._physics_process(map.clock.SECONDS_PER_DAY * 30)
 	assert(map.clock.elapsed > elapsed and econ.markets == saved_markets)
 	assert(econ.quote(source, silver, true) == price)
-	game.enter_battle_from_world()
+	game.enter_battle_from_world(map.live_parties[0])
 	game.show_world()
 	assert(game.world.economy == econ and econ.markets == saved_markets)
 	game.start_journey()
