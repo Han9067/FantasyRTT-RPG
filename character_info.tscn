@@ -1,6 +1,9 @@
-[gd_scene format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/character_info.gd" id="1"]
 
 [node name="CharacterInfo" type="ColorRect"]
+script = ExtResource("1")
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -8,12 +11,6 @@ texture_filter = 1
 color = Color(0.12, 0.08, 0.04, 0.48)
 
 [node name="Sheet" type="PanelContainer" parent="."]
-anchor_left = 0.16
-anchor_top = 0.15
-anchor_right = 0.84
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Contents" type="VBoxContainer" parent="Sheet"]
 theme_override_constants/separation = 14
@@ -43,15 +40,44 @@ focus_mode = 0
 [node name="Details" type="PanelContainer" parent="Sheet/Contents"]
 size_flags_vertical = 3
 
-[node name="PortraitFrame" type="PanelContainer" parent="Sheet/Contents/Details"]
+[node name="Layout" type="BoxContainer" parent="Sheet/Contents/Details"]
+unique_name_in_owner = true
+theme_override_constants/separation = 16
+
+[node name="PortraitFrame" type="PanelContainer" parent="Sheet/Contents/Details/Layout"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(168, 168)
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="Portrait" type="TextureRect" parent="Sheet/Contents/Details/PortraitFrame"]
+[node name="Portrait" type="TextureRect" parent="Sheet/Contents/Details/Layout/PortraitFrame"]
 unique_name_in_owner = true
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
+
+[node name="Abilities" type="VBoxContainer" parent="Sheet/Contents/Details/Layout"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Sheet/Contents/Details/Layout/Abilities"]
+text = "능력치"
+theme_override_font_sizes/font_size = 20
+
+[node name="AbilityCards" type="GridContainer" parent="Sheet/Contents/Details/Layout/Abilities"]
+unique_name_in_owner = true
+columns = 5
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Description" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+
+[node name="DescriptionText" type="Label" parent="Description"]
+unique_name_in_owner = true
+mouse_filter = 2
+autowrap_mode = 3
 
 [connection signal="pressed" from="Sheet/Contents/Header/Close" to="." method="hide"]

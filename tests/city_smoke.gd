@@ -67,7 +67,16 @@ func run() -> void:
 			assert(map.character_info.visible and not map.can_interact_at(Vector2(20, 320)))
 			var portrait := map.character_info.get_node("%Portrait").texture as AtlasTexture
 			assert(portrait.atlas == game.character_frames.get_frame_texture("idle", 0))
+			var cards := map.character_info.get_node("%AbilityCards") as GridContainer
+			assert(cards.columns == 5 and cards.get_child_count() == 11)
+			var last_card := cards.get_child(-1) as PanelContainer
+			assert(last_card.position.x == cards.get_child(0).position.x)
+			assert(last_card.position.y > cards.get_child(5).position.y)
+			last_card.mouse_entered.emit()
+			assert(map.character_info.get_node("%Description").visible)
+			assert(map.character_info.get_node("%DescriptionText").text == "레벨이 향상 될 수록 거래, 인물간의 호감에 영향")
 			map.character_info.get_node("%Close").pressed.emit()
+			assert(not map.character_info.get_node("%Description").visible)
 			assert(not map.character_info.visible)
 		elif index == 2:
 			action.pressed.emit()
