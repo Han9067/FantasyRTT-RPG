@@ -54,8 +54,8 @@ func run() -> void:
 	hover(map, enemy_point)
 	assert(not map.attack_cursor_active)
 	select(map, hero)
-	assert(map.selected and hero.material == map.outline_material)
-	assert(game.character_frames == hero.sprite_frames, "Outline must not modify shared animation images")
+	assert(map.selected and hero.material == null and map.selection_ring != null)
+	assert(game.character_frames == hero.sprite_frames, "Selection must not modify shared animation images")
 	hover(map, enemy_point)
 	assert(map.attack_cursor_active) # OS cursor appearance is checked in the browser.
 	map.set_battle_paused(true)
@@ -151,5 +151,5 @@ func run() -> void:
 	game.show_world()
 	await process_frame
 	assert(not paused)
-	print("PASS: player-only silhouette outline, contextual attack cursor, paused attack orders, stats, timed impacts, 4-second health bars, deaths, solid melee collision and rear-rank combat")
+	print("PASS: blue ground selection, contextual attack cursor, paused attack orders, stats, timed impacts, 4-second health bars, deaths, solid melee collision and rear-rank combat")
 	quit()

@@ -1,6 +1,6 @@
 extends Control
 
-var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.118")
+var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.119")
 const PresetStore = preload("res://scripts/character_presets.gd")
 const CharacterArt = preload("res://scripts/character_art.gd")
 
@@ -38,6 +38,8 @@ var name_input: LineEdit
 var age_slider: HSlider
 var create_button: Button
 var paper_background: StyleBoxTexture
+var campaign_menu := preload("res://scripts/campaign_menu.gd").new()
+var fade := preload("res://scripts/scene_fade.gd").new()
 var preset_store = PresetStore.new()
 var preset_save_button: Button
 var preset_buttons: Array[Button] = []
@@ -50,6 +52,11 @@ func _ready() -> void:
 	resized.connect(queue_redraw)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	theme = GameUITheme.build()
+	add_child(campaign_menu)
+	add_child(fade)
+	campaign_menu.visibility_changed.connect(func(): get_tree().paused = campaign_menu.visible)
+	campaign_menu.save_requested.connect(save_campaign)
+	campaign_menu.load_requested.connect(func(data): fade.transition(load_campaign.bind(data)))
 	paper_background = GameUITheme.panel_style(0)
 	character_frames = CharacterArt.animations(appearance)
 	show_menu()
@@ -153,6 +160,7 @@ func show_menu() -> void:
 	menu.add_theme_constant_override("separation", 12)
 	center.add_child(menu)
 	menu.add_child(button("새 게임", show_creation))
+	menu.add_child(button("불러오기", campaign_menu.slots.bind(false)))
 	menu.add_child(button("게임 종료", func(): get_tree().quit()))
 	spacer(screen)
 	var footer := label_text("버전 : " + game_version, 14)
@@ -226,6 +234,7 @@ func show_creation() -> void:
 	name_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_input.text_changed.connect(func(value: String):
 		player_name = value
+		create_button.disabled = name_edges.sub(value, "", true).is_empty()
 		if name_error.visible and not name_edges.sub(value, "", true).is_empty():
 			name_error.hide())
 	inputs.add_child(name_input)
@@ -327,8 +336,11 @@ func show_creation() -> void:
 		right.accessibility_name = entry[1] + " 다음"
 		row.add_child(right)
 		part_controls[key] = {"left": left, "right": right, "number": number, "title": title}
-	create_button = button("캐릭터 생성", start_journey)
-	create_button.custom_minimum_size.y = 50
+	create_button = button("캐릭터 생성", func():
+		if not create_button.disabled: fade.transition(start_journey))
+	create_button.disabled = name_edges.sub(name_input.text, "", true).is_empty()
+	create_button.custom_minimum_size = Vector2(300, 50)
+	create_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	screen.add_child(create_button)
 	select_gender(selected_gender)
 	refresh_part_controls()
@@ -372,7 +384,7 @@ func open_preset_popup() -> void:
 	preset_choices[0].grab_focus()
 
 func save_preset(slot: int) -> void:
-	if preset_store.save_appearance(slot, appearance) != OK:
+	if preset_store.save_appearance(slot, appearance, {"name": name_input.text, "age": player_age}) != OK:
 		preset_message.text = "저장하지 못했습니다. 다시 시도해 주세요."
 		return
 	refresh_preset_buttons()
@@ -382,6 +394,13 @@ func save_preset(slot: int) -> void:
 func apply_preset(slot: int) -> void:
 	var saved: Dictionary = preset_store.get_appearance(slot)
 	if saved.is_empty(): return
+	var profile: Dictionary = preset_store.profiles[slot]
+	if not profile.is_empty():
+		name_input.text = profile.name
+		name_input.text_changed.emit(name_input.text)
+		player_age = profile.age
+		age_slider.value = player_age
+		age_label.text = "나이  ·  %d세" % player_age
 	saved.gender = selected_gender
 	CharacterArt.normalize(saved)
 	appearance = saved
@@ -463,7 +482,7 @@ func start_journey() -> void:
 	show_world()
 
 func show_world() -> void:
-	var current_hp := BattleUnit.HERO_HP
+	var current_hp := int(travel_state.get("hero_hp", BattleUnit.HERO_HP))
 	if is_instance_valid(battle):
 		current_hp = battle.hero_group[0].hp
 		if not battle.encounter.is_empty(): battle.record_battle_result()
@@ -501,7 +520,8 @@ func show_world() -> void:
 		world.restore_travel(travel_state.position,travel_state.camera,travel_state.zoom,travel_state.get("city_id",""))
 		if not world.current_city.is_empty():
 			world.plaza.select_troop(travel_state.get("plaza_troop", world.plaza.DEFAULT_TROOP))
-	world.bandit_encounter.connect(enter_battle_from_world, CONNECT_DEFERRED)
+	world.options_requested.connect(campaign_menu.options)
+	world.bandit_encounter.connect(func(party): fade.transition(enter_battle_from_world.bind(party)), CONNECT_DEFERRED)
 	var overview := preload("res://scripts/world_overview.gd").new()
 	overview.world = world
 	world_overview = overview
@@ -536,13 +556,53 @@ func create_pause_notice() -> Label:
 	notice.hide()
 	return notice
 
+func world_state() -> Dictionary:
+	return {"position":world.unit_position, "camera":world.camera.position, "zoom":world.zoom_level,
+		"city_id":world.current_city.get("id", ""), "plaza_troop":world.plaza.selected_troop,
+		"elapsed":world.clock.elapsed, "speed":world.clock.travel_speed, "crowns":world.crowns,
+		"parties":world.bandit_parties, "hero_hp":world.hero_hp, "bag":world.inventory.snapshot(world.inventory.slot_grid)}
+
+func save_campaign(slot: int) -> void:
+	if current_screen != "world" or not campaign_menu.visible: return
+	var state := world_state()
+	state.merge({"destination":world.destination, "route":world.route_points, "route_index":world.route_index,
+		"moving":world.moving, "pending_city":world.pending_city.get("id", ""), "escape":world.escape_remaining})
+	var army := world.campaign_roster
+	var snapshot := {"name":player_name, "age":player_age, "appearance":appearance, "world":state,
+		"levels":ability_progress.levels, "experience":ability_progress.experience, "markets":world.economy.markets,
+		"squads":army.squads, "soldiers":army.soldiers, "next_id":army.next_soldier_id}
+	campaign_menu.report_saved(slot, campaign_menu.store.write_slot(slot, snapshot))
+
+func load_campaign(data: Dictionary) -> void:
+	player_name = data.name
+	player_age = data.age
+	appearance = data.appearance.duplicate(true)
+	CharacterArt.normalize(appearance)
+	character_frames = CharacterArt.animations(appearance)
+	ability_progress = preload("res://scripts/ability_progress.gd").new()
+	ability_progress.levels.assign(data.levels)
+	ability_progress.experience.assign(data.experience)
+	var army := preload("res://scripts/campaign_roster.gd").new()
+	army.soldiers.assign(data.soldiers)
+	army.squads = data.squads
+	army.next_soldier_id = data.next_id
+	travel_state = data.world.duplicate(true)
+	travel_state.roster = army
+	show_world()
+	world.economy.markets = data.markets
+	world.escape_remaining = travel_state.escape
+	world.route_points = travel_state.route
+	world.route_index = travel_state.route_index
+	world.destination = travel_state.destination
+	for city: Dictionary in world.cities:
+		if city.id == travel_state.pending_city: world.pending_city = city
+	world.set_moving(travel_state.moving)
+
 func enter_battle_from_world(party: Dictionary) -> void:
 	if is_instance_valid(world):
-		travel_state = {"position":world.unit_position,"camera":world.camera.position,"zoom":world.zoom_level,"city_id":world.current_city.get("id",""),
-			"plaza_troop":world.plaza.selected_troop, "elapsed":world.clock.elapsed, "speed":world.clock.travel_speed, "crowns":world.crowns,
-			"parties":world.bandit_parties, "opponent":party, "hero_hp":world.hero_hp, "roster":world.campaign_roster, "economy":world.economy, "bag":world.inventory.snapshot(world.inventory.slot_grid)}
+		travel_state = world_state()
+		travel_state.merge({"opponent":party, "roster":world.campaign_roster, "economy":world.economy})
 	show_battle()
-
 
 func ignore_battle_overlay_input(node: Node) -> void:
 	if node is Control:
@@ -587,6 +647,6 @@ func show_battle(field: BattleMap = null) -> void:
 	title.add_theme_color_override("font_outline_color",GameUITheme.BORDER)
 	title.add_theme_constant_override("outline_size",4)
 	header.add_child(title)
-	header.add_child(button("← 월드맵", show_world))
+	header.add_child(button("← 월드맵", func(): fade.transition(show_world)))
 	spacer(screen)
 	ignore_battle_overlay_input(screen)

@@ -5,7 +5,7 @@ signal pause_changed(paused: bool)
 const Ground = preload("res://scripts/battle_ground.gd")
 const March = preload("res://scripts/battle_march.gd")
 const Combat = preload("res://scripts/battle_combat.gd")
-const Outline = preload("res://scripts/selection_outline.gdshader")
+const Layout = preload("res://scripts/formation_layout.gd")
 const ATTACK_CURSOR = preload("res://assets/ui/attack_cursor.svg")
 const MOVE_SPEED := 76.0
 const DRAG_THRESHOLD := 4.0
@@ -71,7 +71,11 @@ var zoom_level := MIN_ZOOM
 var pan_keys: Dictionary = {}
 var march: RefCounted
 var combat: RefCounted
-var outline_material: ShaderMaterial
+var selection_ring: Texture2D
+var formation_pressed := false
+var formation_origin := Vector2.ZERO
+var formation_screen_start := Vector2.ZERO
+var preview_targets := {}
 var pointer_screen := Vector2(-1, -1)
 var attack_cursor_active := false
 
@@ -86,8 +90,7 @@ func _ready() -> void:
 	add_child(units)
 	combat = Combat.new(self)
 	march = March.new(self)
-	outline_material = ShaderMaterial.new()
-	outline_material.shader = Outline
+	selection_ring = make_selection_ring()
 	Input.set_custom_mouse_cursor(ATTACK_CURSOR, Input.CURSOR_CROSS, Vector2(27, 5))
 	var hero := BattleUnit.new()
 	hero.max_hp = BattleUnit.HERO_HP
@@ -253,7 +256,7 @@ func place_standard() -> void:
 func refresh_selection() -> void:
 	selection.assign(Combat.living(selection))
 	selected = selection.has(player_sprite)
-	player_sprite.material = outline_material if selected else null
+	cancel_formation_drag()
 	place_standard()
 	refresh_attack_cursor()
 	status_changed.emit()
@@ -364,10 +367,65 @@ func finish_selection(screen_point: Vector2) -> void:
 		if selected_keys.has(key): selection.append_array(Combat.living(combat.group(key)))
 	refresh_selection()
 
+static func make_selection_ring() -> Texture2D:
+	var img := Image.create(23, 11, false, Image.FORMAT_RGBA8)
+	for y in 11:
+		for x in 23:
+			var distance := (Vector2(x-11, y-5) / Vector2(11, 5)).length_squared()
+			if distance <= 1:
+				img.set_pixel(x, y, Color("65b7ff") if distance > 0.56 else Color("287fce68"))
+	return ImageTexture.create_from_image(img)
+
+func cancel_formation_drag() -> void:
+	formation_pressed = false
+	preview_targets.clear()
+
+func update_formation_preview(point: Vector2) -> void:
+	if formation_screen_start.distance_to(point) < DRAG_THRESHOLD or selection.size() <= 1:
+		preview_targets.clear()
+	else:
+		preview_targets = Layout.targets(selection, formation_origin, screen_to_world(point), playable_rect())
+	queue_redraw()
+
+func finish_formation_drag(point: Vector2) -> void:
+	update_formation_preview(point)
+	if preview_targets.is_empty():
+		var enemy := enemy_at(screen_to_world(point))
+		if enemy != null: issue_attack(enemy)
+		else: issue_move(screen_to_world(point))
+	else:
+		combat.cancel_for(selection)
+		var centers := {}
+		var counts := {}
+		for unit: BattleUnit in preview_targets:
+			var key := unit.squad_key
+			centers[key] = centers.get(key, Vector2.ZERO) + preview_targets[unit]
+			counts[key] = 1 + int(counts.get(key, 0))
+		for unit: BattleUnit in preview_targets:
+			var key := unit.squad_key
+			unit.target = preview_targets[unit]
+			unit.formation_slot = unit.target - centers[key] / counts[key]
+			unit.march_path.clear()
+			packed_counts[key] = counts[key]
+			reform_anchors.erase(key)
+			if not battle_paused: update_unit_animation(unit)
+		order_marker = (formation_origin + screen_to_world(point)) * 0.5
+		finish_move_order()
+	cancel_formation_drag()
+	queue_redraw()
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouse:
 		pointer_screen = event.position
 		refresh_attack_cursor()
+	if formation_pressed and event is InputEventMouse:
+		if event is InputEventMouseMotion:
+			update_formation_preview(event.position)
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and not event.pressed:
+			if field_input_at(event.position): finish_formation_drag(event.position)
+			else: cancel_formation_drag()
+			queue_redraw()
+			get_viewport().set_input_as_handled()
 	# A drag begun on the field still ends if the pointer is released over the HUD.
 	if dragging and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		finish_selection(event.position)
@@ -386,7 +444,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var point := screen_to_world(event.position)
 		var over_field := field_input_at(event.position)
-		if event.pressed and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT] and attack_cursor_active:
+		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT and attack_cursor_active:
 			dragging = false
 			issue_attack(enemy_at(point))
 			get_viewport().set_input_as_handled()
@@ -405,7 +463,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				finish_selection(event.position)
 			else: return
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and over_field:
-			issue_move(point)
+			if not selection.is_empty():
+				formation_pressed = true
+				formation_screen_start = event.position
+				formation_origin = point
+		elif event.button_index == MOUSE_BUTTON_RIGHT and not event.pressed and formation_pressed:
+			finish_formation_drag(event.position)
 		else: return
 		get_viewport().set_input_as_handled()
 		queue_redraw()
@@ -418,6 +481,9 @@ func issue_move(point: Vector2) -> void:
 	if selection.is_empty(): return
 	combat.cancel_for(selection)
 	order_marker = order_formation(selection, point)
+	finish_move_order()
+
+func finish_move_order() -> void:
 	joint_members.assign(selection)
 	var keys: Dictionary = {}
 	for unit in selection: keys[combat.key_for(unit)] = true
@@ -624,6 +690,7 @@ static func sprite_anchor(facing_right: bool) -> Vector2:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		cancel_formation_drag()
 		dragging = false
 		pan_keys.clear()
 		pointer_screen = Vector2(-1, -1)
@@ -676,7 +743,10 @@ func _draw() -> void:
 			draw_circle(firing_range.center,firing_range.radius,Color(1,1,1,0.06))
 			draw_arc(firing_range.center,firing_range.radius,0,TAU,192,Color(1,1,1,0.45),1.5/zoom_level)
 	# Native 20px footprints share the actual movement goals, including paused orders.
-	for slot in destination_slots():
+	var slots := destination_slots()
+	if not preview_targets.is_empty():
+		slots.assign(preview_targets.values())
+	for slot in slots:
 		draw_circle(slot, 10.0, Color(0.20, 0.53, 1.0, 0.30))
 		draw_arc(slot, 10.0, 0, TAU, 32, Color(0.35, 0.65, 1.0, 0.6), 1.0)
 	# One persistent route per formation/hero, including orders queued in pause.
@@ -692,6 +762,8 @@ func _draw() -> void:
 			draw_line(finish, wing, color, 2.0 / zoom_level)
 	# Ground shadow and selection feedback remain at native resolution.
 	draw_colored_polygon(ellipse_points(unit_position+Vector2(1,1),10),Color(0.25,0.27,0.18,0.30))
+	for unit in selection:
+		if unit.alive(): draw_texture(selection_ring, unit.position.round() - Vector2(11, 5))
 	if marker_time > 0:
 		var color := Color("f0dfaa")
 		color.a = minf(1,marker_time*3)

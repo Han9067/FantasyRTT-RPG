@@ -77,6 +77,7 @@ func run() -> void:
 		if world.encounter_dialog.visible: break
 	assert(world.encounter_dialog.visible and game.current_screen == "world")
 	world.encounter_dialog.get_node("%Fight").pressed.emit()
+	await game.fade.finished
 	await process_frame
 	await process_frame
 	var field: BattleMap = game.battle

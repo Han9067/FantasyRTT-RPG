@@ -120,7 +120,7 @@ func run() -> void:
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await process_frame
-	assert(game.game_version == "0.0.118")
+	assert(game.game_version == "0.0.119")
 	for item: Dictionary in Art.data().weapon_items.values():
 		assert(item.price == 100)
 		assert(item["is_unique"] is bool)
@@ -249,6 +249,7 @@ func run() -> void:
 				game._process(0.0)
 				assert(game.portrait.texture.atlas == frames.get_frame_texture(animation, i))
 		game.create_button.pressed.emit()
+		await game.fade.finished
 		await process_frame
 		verify_ui_font(game)
 		assert(game.world.character_frames == frame_set)

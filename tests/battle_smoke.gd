@@ -11,6 +11,9 @@ func click(map: BattleMap, point: Vector2, button := MOUSE_BUTTON_LEFT, pressed 
 	event.button_index = button
 	event.pressed = pressed
 	map._unhandled_input(event)
+	if button == MOUSE_BUTTON_RIGHT and pressed:
+		event.pressed = false
+		map._unhandled_input(event)
 
 func select_click(map: BattleMap, point: Vector2) -> void:
 	click(map,point)

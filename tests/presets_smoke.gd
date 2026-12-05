@@ -33,6 +33,9 @@ func run() -> void:
 		game.preset_choices[i].pressed.emit()
 		assert(not game.preset_popup.visible and not game.preset_buttons[i].disabled)
 		for j in range(i + 1, 3): assert(game.preset_buttons[j].disabled)
+	game.name_input.text = "다른 이름"
+	game.name_input.text_changed.emit(game.name_input.text)
+	game.age_slider.value = 18
 	# Reload from disk as a fresh launch would, then use the actual load buttons.
 	game.preset_store = Store.new(path)
 	for i in range(3):

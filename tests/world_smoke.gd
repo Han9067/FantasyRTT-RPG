@@ -26,12 +26,14 @@ func run() -> void:
 	assert(Art.equipped_weapon(game.appearance).family == "one_sword")
 	for missing_name in ["", "   ", "　"]:
 		game.name_input.text = missing_name
+		game.name_input.text_changed.emit(missing_name)
 		game.create_button.pressed.emit()
-		assert(game.current_screen == "creation" and game.name_error.visible and game.name_input.has_focus())
+		assert(game.current_screen == "creation" and game.create_button.disabled and game.create_button.custom_minimum_size.x == 300)
 	game.name_input.text = "  제국의 여행자  "
 	game.name_input.text_changed.emit(game.name_input.text)
 	assert(not game.name_error.visible)
 	game.create_button.pressed.emit()
+	await game.fade.finished
 	await process_frame
 	await process_frame
 	var map: WorldMap = game.world
@@ -391,6 +393,7 @@ func run() -> void:
 	assert(not is_instance_valid(game.world) and not is_instance_valid(game.battle_hud))
 	assert(root.content_scale_mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS)
 	game.create_button.pressed.emit()
+	await game.fade.finished
 	await process_frame
 	assert(game.world.unit_position == game.world.spawn_position and game.world.zoom_level == 3)
 	assert(game.world.character_info.cards["검"].get_node("%Level").text == "Lv 0")

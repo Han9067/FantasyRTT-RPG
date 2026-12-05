@@ -1,5 +1,5 @@
 extends RefCounted
-## Appearance-only presets, independent of the character's personal details.
+## Older appearance-only presets retain the current personal details on load.
 const Art = preload("res://scripts/character_art.gd")
 const SLOT_COUNT := 3
 # Body indices saved through 0.0.76. Empty entries use the current default outfit.
@@ -14,6 +14,7 @@ const RENUMBERED_AXES := {"two_axe/11": "two_axe/9", "two_axe/12": "two_axe/10",
 # File numbers from the old set, in the order of the renewed shield artwork.
 const LEGACY_SHIELD_NUMBERS := [37, 26, 38, 39, 33, 44, 23]
 var path: String
+var profiles: Array[Dictionary] = [{}, {}, {}]
 var slots: Array[Dictionary] = [{}, {}, {}]
 
 func _init(storage_path := "user://appearance_presets.cfg") -> void:
@@ -34,6 +35,8 @@ func _init(storage_path := "user://appearance_presets.cfg") -> void:
 			saved.weapon_item = 0
 		slots[i] = clean_appearance(saved)
 		if slots[i].is_empty(): continue
+		if saved.get("name") is String and saved.get("age") is int:
+			profiles[i] = {"name": saved.name, "age": clampi(saved.age, 16, 40)}
 		if version == 1 and slots[i].offhand == Art.data().secondary_types.find("one_shield"):
 			var new_index := LEGACY_SHIELD_NUMBERS.find(int(saved.offhand_item) + 1)
 			slots[i].offhand_item = new_index
@@ -77,7 +80,7 @@ func clean_appearance(value: Variant) -> Dictionary:
 func get_appearance(slot: int) -> Dictionary:
 	return slots[slot].duplicate(true) if slot >= 0 and slot < SLOT_COUNT else {}
 
-func save_appearance(slot: int, appearance: Dictionary) -> Error:
+func save_appearance(slot: int, appearance: Dictionary, profile: Dictionary = {}) -> Error:
 	if slot < 0 or slot >= SLOT_COUNT: return ERR_INVALID_PARAMETER
 	var snapshot := clean_appearance(appearance)
 	if snapshot.is_empty(): return ERR_INVALID_DATA
@@ -88,6 +91,7 @@ func save_appearance(slot: int, appearance: Dictionary) -> Error:
 		if not record.is_empty() and Art.data().primary_types[record.weapon] == "two_axe":
 			record.two_axe_id = Art.equipped_weapon(record).id
 		if not record.is_empty():
+			record.merge(profile if i == slot else profiles[i])
 			record.body_id = Art.data().body_ids[record.body]
 			var primary := Art.equipped_weapon(record)
 			var secondary := Art.equipped_offhand(record)
@@ -98,5 +102,7 @@ func save_appearance(slot: int, appearance: Dictionary) -> Error:
 	var error := data.save(path + ".tmp")
 	if error != OK: return error
 	error = DirAccess.rename_absolute(path + ".tmp", path)
-	if error == OK: slots[slot] = snapshot
+	if error == OK:
+		slots[slot] = snapshot
+		profiles[slot] = profile.duplicate()
 	return error

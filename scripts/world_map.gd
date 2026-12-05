@@ -47,6 +47,7 @@ var crowns := STARTING_CROWNS:
 			if not inventory.market_city.is_empty(): inventory.update_balance(crowns)
 var hero_hp := BattleUnit.HERO_HP
 var status_panel := PanelContainer.new()
+signal options_requested
 signal bandit_encounter(party: Dictionary)
 var bandit_parties: Array[Dictionary] = []
 var live_parties: Array[Dictionary] = []
@@ -450,8 +451,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouse and not can_interact_at(event.position): return
 	if event is InputEventKey:
 		var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-		if code == KEY_ESCAPE and event.pressed and not current_city.is_empty():
-			exit_city()
+		if code == KEY_ESCAPE and event.pressed and not event.echo:
+			pan_keys.clear()
+			options_requested.emit()
 			get_viewport().set_input_as_handled()
 			return
 		if code in [KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN]:
@@ -467,6 +469,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var city := city_at(screen_to_world(event.position))
 		if not city.is_empty():
 			issue_city_entry(city)
+			get_viewport().set_input_as_handled()
+			return
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			issue_move(screen_to_world(event.position))
 			get_viewport().set_input_as_handled()
 			return
 	# Left click never deselects or starts a battle-style selection rectangle.

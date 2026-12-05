@@ -467,9 +467,12 @@ func run() -> void:
 	escape.keycode = KEY_ESCAPE
 	escape.pressed = true
 	map._unhandled_input(escape)
+	assert(game.campaign_menu.visible and game.campaign_menu.mode == "options")
+	game.campaign_menu.back()
+	map.city_actions.back().pressed.emit()
 	assert(map.clock.speed == 4)
 	assert(map.current_city.is_empty() and map.party_marker.visible and not map.city_panel.visible)
-	print("PASS: 80%-width centered buttons, Exit button/Escape parity, placeholder button order/no effects, UI input isolation, panel resize, battle return and Escape exit")
+	print("PASS: 80%-width centered buttons, city exit and Escape menu, placeholder button order/no effects, UI input isolation, panel resize, battle return and Escape exit")
 	# A new valid travel order cancels entry; invalid terrain preserves the valid order.
 	map.restore_travel(map.spawn_position,map.spawn_position,3)
 	map.issue_city_entry(map.cities[1])
