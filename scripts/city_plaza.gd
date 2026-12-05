@@ -4,14 +4,14 @@ signal hire_requested(kind: String, quantity: int)
 
 # Tier 1 display values from the campaign 병종 sheet, in card order.
 const TROOPS := {
-	"검병": {"icon": preload("res://assets/ui/plaza/sword.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "고용 비용": 20},
-	"도끼병": {"icon": preload("res://assets/ui/plaza/axe.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "고용 비용": 20},
-	"둔기병": {"icon": preload("res://assets/ui/plaza/mace.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "고용 비용": 20},
-	"창병": {"icon": preload("res://assets/ui/plaza/spear.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "고용 비용": 20},
-	"궁병": {"icon": preload("res://assets/ui/plaza/bow.png"), "HP": 16, "공격력": 8, "방어력": 0, "명중률": 60, "회피율": 10, "고용 비용": 20},
+	"검병": {"icon": preload("res://assets/ui/plaza/sword.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "이동 속도": 1, "고용 비용": 20},
+	"도끼병": {"icon": preload("res://assets/ui/plaza/axe.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "이동 속도": 1, "고용 비용": 20},
+	"둔기병": {"icon": preload("res://assets/ui/plaza/mace.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "이동 속도": 1, "고용 비용": 20},
+	"창병": {"icon": preload("res://assets/ui/plaza/spear.png"), "HP": 20, "공격력": 8, "방어력": 0, "명중률": 75, "회피율": 10, "이동 속도": 1, "고용 비용": 20},
+	"궁병": {"icon": preload("res://assets/ui/plaza/bow.png"), "HP": 16, "공격력": 8, "방어력": 0, "명중률": 60, "회피율": 10, "이동 속도": 1, "고용 비용": 20},
 }
 const DEFAULT_TROOP := "검병"
-const FIELDS := ["병종 이름", "HP", "공격력", "방어력", "명중률", "회피율", "고용 비용"]
+const FIELDS := ["병종 이름", "HP", "공격력", "방어력", "명중률", "회피율", "이동 속도", "고용 비용"]
 var selected_troop := DEFAULT_TROOP
 var available_crowns := 0
 var card_group := ButtonGroup.new()
@@ -68,7 +68,7 @@ func add_card(troop_name: String, emblem: Texture2D) -> void:
 
 func add_stat_row(field: String) -> void:
 	var row := HBoxContainer.new()
-	row.custom_minimum_size.y = 30
+	row.custom_minimum_size.y = 26
 	row.add_theme_constant_override("separation", 6)
 	%Stats.add_child(row)
 	var caption := Label.new()
@@ -94,10 +94,10 @@ func select_troop(troop_name: String) -> void:
 	card.button_pressed = true
 	value_labels["병종 이름"].text = selected_troop
 	var stats: Dictionary = TROOPS[selected_troop]
-	for field in ["HP", "공격력", "방어력", "명중률", "회피율"]:
+	for field in FIELDS:
+		if field == "병종 이름": continue
 		var suffix := "%" if field in ["명중률", "회피율"] else ""
 		value_labels[field].text = str(stats[field]) + suffix
-	value_labels["고용 비용"].text = str(stats["고용 비용"])
 	update_recruitment_limit()
 
 func update_balance(crowns: int) -> void:
@@ -121,8 +121,14 @@ func update_hire_summary(amount: float) -> void:
 	%TotalCost.text = str(count * int(TROOPS[selected_troop]["고용 비용"]))
 
 func layout_sheet() -> void:
-	var logical_size := (size * Vector2(0.68, 0.74)).clamp(Vector2(640, 646), Vector2(1040, 720))
-	var factor := minf(1.0, minf(size.x / (logical_size.x + 16), size.y / (logical_size.y + 16)))
+	var target_width := clampf(size.x * 0.68, 640, 1040) - 200
+	# Keep the cards and hiring controls readable in a single layout on narrow screens.
+	var logical_width := maxf(target_width, 616)
+	var logical_size := Vector2(logical_width, clampf(size.y * 0.74, 646, 720))
+	# At the default viewport the portrait is 152 px wide (previously 272).
+	# Give it the same share of any extra width as the original 0.55:1 columns.
+	%Portrait.custom_minimum_size.x = 152 + floorf((logical_width - 670) * 0.55 / 1.55)
+	var factor := minf(target_width / logical_width, minf(size.x / (logical_width + 16), size.y / (logical_size.y + 16)))
 	sheet.size = logical_size
 	sheet.scale = Vector2.ONE * factor
 	sheet.position = ((size - sheet.size * factor) * 0.5).round()

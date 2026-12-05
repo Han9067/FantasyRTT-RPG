@@ -38,8 +38,7 @@ theme_override_constants/separation = 14
 
 [node name="Portrait" type="PanelContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details"]
 unique_name_in_owner = true
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.55
+size_flags_horizontal = 1
 
 [node name="Information" type="PanelContainer" parent="Sheet/Contents/RecruitmentPanel/Layout/Details"]
 size_flags_horizontal = 3

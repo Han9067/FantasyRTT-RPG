@@ -221,6 +221,7 @@ func run() -> void:
 		assert(map.plaza.value_labels["HP"].text == ("16" if i == 4 else "20"))
 		assert(map.plaza.value_labels["명중률"].text == ("60%" if i == 4 else "75%"))
 		assert((card.get_child(0) as TextureRect).texture != null)
+		assert(map.plaza.value_labels["이동 속도"].text == "1")
 		assert(map.plaza.value_labels["고용 비용"].text == "20")
 	var recruit_quantity := map.plaza.get_node("%Quantity") as HSlider
 	var starting_balance := map.crowns
@@ -238,7 +239,9 @@ func run() -> void:
 	assert(recruit_quantity.min_value == 1 and recruit_quantity.value == 1 and recruit_quantity.max_value == 2 and recruit_quantity.editable)
 	map.crowns = starting_balance
 	var stats := map.plaza.get_node("%Stats")
-	assert(stats.get_child_count() == 7)
+	assert(stats.get_child_count() == 8)
+	assert(stats.get_child(-2).get_child(0).text == "이동 속도")
+	assert(stats.get_child(-1).get_child(0).text == "고용 비용")
 	for row in stats.get_children(): assert(row.size == stats.get_child(0).size)
 	var details := recruitment.get_node("Layout/Details")
 	assert(details.get_node("Portrait").size.x > 0 and details.get_node("Information").position.x > details.get_node("Portrait").position.x)
