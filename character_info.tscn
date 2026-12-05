@@ -19,12 +19,13 @@ theme_override_constants/separation = 14
 custom_minimum_size = Vector2(0, 44)
 
 [node name="Title" type="Label" parent="Sheet/Contents/Header"]
+unique_name_in_owner = true
 anchor_right = 1.0
 anchor_bottom = 1.0
 horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 26
-text = "캐릭터 정보"
+text = "인물 정보"
 
 [node name="Close" type="Button" parent="Sheet/Contents/Header"]
 unique_name_in_owner = true
@@ -37,34 +38,67 @@ accessibility_name = "닫기"
 mouse_default_cursor_shape = 2
 focus_mode = 0
 
-[node name="Details" type="PanelContainer" parent="Sheet/Contents"]
+[node name="Profile" type="PanelContainer" parent="Sheet/Contents"]
 size_flags_vertical = 3
 
-[node name="Layout" type="BoxContainer" parent="Sheet/Contents/Details"]
+[node name="Layout" type="HBoxContainer" parent="Sheet/Contents/Profile"]
 unique_name_in_owner = true
 theme_override_constants/separation = 16
 
-[node name="PortraitFrame" type="PanelContainer" parent="Sheet/Contents/Details/Layout"]
+[node name="PortraitFrame" type="PanelContainer" parent="Sheet/Contents/Profile/Layout"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(168, 168)
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="Portrait" type="TextureRect" parent="Sheet/Contents/Details/Layout/PortraitFrame"]
+[node name="Portrait" type="TextureRect" parent="Sheet/Contents/Profile/Layout/PortraitFrame"]
 unique_name_in_owner = true
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
-[node name="Abilities" type="VBoxContainer" parent="Sheet/Contents/Details/Layout"]
+[node name="Identity" type="GridContainer" parent="Sheet/Contents/Profile/Layout"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+columns = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 5
+
+[node name="PersonNameCaption" type="Label" parent="Sheet/Contents/Profile/Layout/Identity"]
+text = "이름"
+
+[node name="PersonName" type="Label" parent="Sheet/Contents/Profile/Layout/Identity"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="AgeCaption" type="Label" parent="Sheet/Contents/Profile/Layout/Identity"]
+text = "나이"
+
+[node name="Age" type="Label" parent="Sheet/Contents/Profile/Layout/Identity"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="GenderCaption" type="Label" parent="Sheet/Contents/Profile/Layout/Identity"]
+text = "성별"
+
+[node name="Gender" type="Label" parent="Sheet/Contents/Profile/Layout/Identity"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Details" type="PanelContainer" parent="Sheet/Contents"]
+
+[node name="Abilities" type="VBoxContainer" parent="Sheet/Contents/Details"]
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="Heading" type="Label" parent="Sheet/Contents/Details/Layout/Abilities"]
+[node name="Heading" type="Label" parent="Sheet/Contents/Details/Abilities"]
 text = "능력치"
 theme_override_font_sizes/font_size = 20
 
-[node name="AbilityCards" type="GridContainer" parent="Sheet/Contents/Details/Layout/Abilities"]
+[node name="AbilityCards" type="GridContainer" parent="Sheet/Contents/Details/Abilities"]
 unique_name_in_owner = true
 columns = 5
 theme_override_constants/h_separation = 8

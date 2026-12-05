@@ -347,6 +347,26 @@ func run() -> void:
 	clock.set_speed(0)
 	map.crowns = 217
 	assert(map.balance_label.text == "217")
+	map.open_character_info()
+	assert(map.character_info.get_node("%PersonName").text == game.player_name)
+	assert(map.character_info.get_node("%Age").text == "%d세" % game.player_age)
+	assert(map.character_info.get_node("%Gender").text == ("여성" if game.selected_gender == 1 else "남성"))
+	for card in map.character_info.grid.get_children():
+		assert(card.get_node("%Level").text == "Lv 0" and card.get_node("%Experience").text == "0 / 20")
+	var skill = game.ability_progress
+	var sword_card = map.character_info.cards["검"]
+	skill.add_experience("검", 19)
+	assert(sword_card.get_node("%Gauge").value == 19)
+	for level in range(1, 30):
+		skill.add_experience("검", 1 if level == 1 else level * 20)
+		assert(sword_card.get_node("%Level").text == "Lv %d" % level)
+		assert(sword_card.get_node("%Experience").text == "0 / %d" % ((level + 1) * 20))
+	skill.add_experience("검", 800)
+	assert(sword_card.get_node("%Level").text == "Lv 30" and sword_card.get_node("%Gauge").ratio == 1.0)
+	skill.add_experience("검", 20)
+	skill.add_experience("활", 64)
+	assert(map.character_info.cards["활"].get_node("%Experience").text == "4 / 60")
+	map.character_info.hide()
 	var saved_elapsed: float = clock.elapsed
 	game.enter_battle_from_world(map.live_parties[0])
 	await process_frame
@@ -360,6 +380,7 @@ func run() -> void:
 	game.battle.hero_group[0].hp = 72
 	game.show_world()
 	await process_frame
+	assert(game.world.character_info.cards["검"].get_node("%Level").text == "Lv 30")
 	assert(game.world.crowns == 217 and game.world.hp_label.text == "72")
 	assert(game.world.clock.speed == 0 and game.world.clock.elapsed == saved_elapsed)
 	assert(game.world.unit_position == saved_position and game.world.camera.position == saved_camera and game.world.zoom_level == saved_zoom)
@@ -372,6 +393,7 @@ func run() -> void:
 	game.create_button.pressed.emit()
 	await process_frame
 	assert(game.world.unit_position == game.world.spawn_position and game.world.zoom_level == 3)
+	assert(game.world.character_info.cards["검"].get_node("%Level").text == "Lv 0")
 	assert(game.world.crowns == 300 and game.world.hp_label.text == "100")
 	assert(game.world.clock.speed == 1 and game.world.clock.date_label.text == "436년 3월 1일")
 	print("PASS: creation -> world, 4 native cities with bounded camera-aware hover cards, cleared HUD, persistent selection, fixed idle-first-frame portrait during travel, camera bounds/zoom/resize, calendar, time controls, world/battle continuity and return state")

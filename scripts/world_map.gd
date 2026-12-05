@@ -28,6 +28,7 @@ var city_entry_cache: Dictionary = {}
 var city_panel: PanelContainer
 var plaza: ColorRect = preload("res://city_plaza.tscn").instantiate()
 var campaign_roster := preload("res://scripts/campaign_roster.gd").new()
+var character_age := 20
 var character_info: ColorRect = preload("res://character_info.tscn").instantiate()
 var troops_popup := preload("res://scripts/world_troops.gd").new()
 var city_panel_title: Label
@@ -267,6 +268,7 @@ func open_character_info() -> void:
 		cropped.atlas = idle
 		cropped.region = Rect2(idle.get_image().get_used_rect().grow(3))
 		portrait.texture = cropped
+	character_info.set_profile(character_name, character_age, character_appearance.gender)
 	character_info.show()
 
 func open_troops() -> void:

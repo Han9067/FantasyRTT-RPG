@@ -1,6 +1,6 @@
 extends Control
 
-var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.117")
+var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.118")
 const PresetStore = preload("res://scripts/character_presets.gd")
 const CharacterArt = preload("res://scripts/character_art.gd")
 
@@ -28,6 +28,7 @@ var selected_gender: int:
 	get: return appearance.gender
 var player_name := ""
 var player_age := 20
+var ability_progress := preload("res://scripts/ability_progress.gd").new()
 var portrait: TextureRect
 var genders: Array[Button] = []
 var age_label: Label
@@ -458,6 +459,7 @@ func start_journey() -> void:
 		name_input.grab_focus()
 		return
 	travel_state.clear()
+	ability_progress = preload("res://scripts/ability_progress.gd").new()
 	show_world()
 
 func show_world() -> void:
@@ -484,6 +486,8 @@ func show_world() -> void:
 	if travel_state.has("roster"): world.campaign_roster = travel_state.roster
 	world.hero_hp = current_hp
 	world.crowns = travel_state.get("crowns", WorldMap.STARTING_CROWNS)
+	world.character_info.progress = ability_progress
+	world.character_age = player_age
 	world.character_name = player_name if not player_name.is_empty() else "여행자"
 	world.clock.elapsed = travel_state.get("elapsed", 0.0)
 	world.clock.travel_speed = travel_state.get("speed", 1)
