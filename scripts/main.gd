@@ -1,6 +1,6 @@
 extends Control
 
-var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.115")
+var game_version: String = ProjectSettings.get_setting("application/config/version", "0.0.116")
 const PresetStore = preload("res://scripts/character_presets.gd")
 const CharacterArt = preload("res://scripts/character_art.gd")
 
@@ -31,6 +31,8 @@ var player_age := 20
 var portrait: TextureRect
 var genders: Array[Button] = []
 var age_label: Label
+var name_error: Label
+var name_edges := RegEx.create_from_string("(*UCP)^\\s+|\\s+$")
 var name_input: LineEdit
 var age_slider: HSlider
 var create_button: Button
@@ -197,6 +199,10 @@ func show_creation() -> void:
 	var details_title := label_text("인물 정보", 20)
 	details_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details_header.add_child(details_title)
+	name_error = label_text("캐릭터 이름을 입력해 주세요.", 16)
+	name_error.add_theme_color_override("font_color", Color("852e25"))
+	details_header.add_child(name_error)
+	name_error.hide()
 	preset_save_button = button("저장", open_preset_popup)
 	preset_save_button.custom_minimum_size = Vector2(64, 36)
 	details_header.add_child(preset_save_button)
@@ -217,7 +223,10 @@ func show_creation() -> void:
 	name_input.max_length = 24
 	name_input.custom_minimum_size.y = 44
 	name_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_input.text_changed.connect(func(value: String): player_name = value)
+	name_input.text_changed.connect(func(value: String):
+		player_name = value
+		if name_error.visible and not name_edges.sub(value, "", true).is_empty():
+			name_error.hide())
 	inputs.add_child(name_input)
 	inputs.add_child(label_text("성별", 16))
 	var selected_style := GameUITheme.button_style("normal")
@@ -443,6 +452,11 @@ func refresh_part_controls() -> void:
 		controls.right.disabled = total <= 1
 
 func start_journey() -> void:
+	player_name = name_edges.sub(name_input.text, "", true)
+	if player_name.is_empty():
+		name_error.show()
+		name_input.grab_focus()
+		return
 	travel_state.clear()
 	show_world()
 

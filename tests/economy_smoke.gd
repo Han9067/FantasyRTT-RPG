@@ -43,6 +43,8 @@ func run() -> void:
 	game.enter_battle_from_world(map.live_parties[0])
 	game.show_world()
 	assert(game.world.economy == econ and econ.markets == saved_markets)
+	game.show_creation()
+	game.name_input.text = "상인"
 	game.start_journey()
 	assert(game.world.economy != econ)
 	print("PASS: specialty and import stock, town prices and spread, stock-driven repricing, time-independent markets and campaign continuity")

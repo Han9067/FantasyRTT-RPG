@@ -16,7 +16,8 @@ func run() -> void:
 	game.show_creation()
 	await process_frame
 	for slot in game.preset_buttons: assert(slot.disabled)
-	game.player_name = "프리셋 테스트"
+	game.name_input.text = "프리셋 테스트"
+	game.name_input.text_changed.emit(game.name_input.text)
 	game.player_age = 31
 	game.select_gender(1)
 	var snapshots: Array[Dictionary] = []

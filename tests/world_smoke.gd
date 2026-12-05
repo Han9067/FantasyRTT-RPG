@@ -24,8 +24,13 @@ func run() -> void:
 	assert(game.appearance.hair == 0 and game.appearance.body == 3)
 	game.change_part("hair",1)
 	assert(Art.equipped_weapon(game.appearance).family == "one_sword")
-	game.name_input.text = "제국의 여행자"
+	for missing_name in ["", "   ", "　"]:
+		game.name_input.text = missing_name
+		game.create_button.pressed.emit()
+		assert(game.current_screen == "creation" and game.name_error.visible and game.name_input.has_focus())
+	game.name_input.text = "  제국의 여행자  "
 	game.name_input.text_changed.emit(game.name_input.text)
+	assert(not game.name_error.visible)
 	game.create_button.pressed.emit()
 	await process_frame
 	await process_frame

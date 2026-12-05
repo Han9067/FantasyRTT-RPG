@@ -28,6 +28,7 @@ var city_entry_cache: Dictionary = {}
 var city_panel: PanelContainer
 var plaza: ColorRect = preload("res://city_plaza.tscn").instantiate()
 var campaign_roster := preload("res://scripts/campaign_roster.gd").new()
+var character_info: ColorRect = preload("res://character_info.tscn").instantiate()
 var troops_popup := preload("res://scripts/world_troops.gd").new()
 var city_panel_title: Label
 var city_actions: Array[Button] = []
@@ -124,6 +125,8 @@ func _ready() -> void:
 	add_child(troops_layer)
 	troops_popup.roster = campaign_roster
 	troops_layer.add_child(troops_popup)
+	character_info.theme = status_panel.theme
+	troops_layer.add_child(character_info)
 	troops_layer.add_child(encounter_dialog)
 	encounter_dialog.theme = GameUITheme.build()
 	encounter_dialog.get_node("%Fight").pressed.connect(confirm_battle)
@@ -168,7 +171,10 @@ func create_world_menu() -> void:
 			action.add_theme_stylebox_override(state, style)
 			action.add_theme_color_override("icon_" + state + "_color", Color.WHITE)
 		menu_bar.add_child(action)
-		if title == "인벤토리":
+		if title == "캐릭터":
+			action.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			action.pressed.connect(open_character_info)
+		elif title == "인벤토리":
 			action.tooltip_text = "인벤토리 (I)"
 			action.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			action.pressed.connect(open_inventory)
@@ -249,6 +255,19 @@ func hire_soldiers(kind: String, quantity: int) -> void:
 	if cost > crowns: return
 	campaign_roster.hire(kind, "궁병" if kind == "궁병" else "보병", quantity)
 	crowns -= cost
+
+func open_character_info() -> void:
+	pan_keys.clear()
+	city_popup.hide()
+	bandit_popup.hide()
+	var portrait := character_info.get_node("%Portrait") as TextureRect
+	if portrait.texture == null:
+		var idle := character_frames.get_frame_texture("idle", 0)
+		var cropped := AtlasTexture.new()
+		cropped.atlas = idle
+		cropped.region = Rect2(idle.get_image().get_used_rect().grow(3))
+		portrait.texture = cropped
+	character_info.show()
 
 func open_troops() -> void:
 	pan_keys.clear()
@@ -402,6 +421,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if encounter_dialog.visible:
 		get_viewport().set_input_as_handled()
 		return
+	if character_info.visible:
+		if event.is_action_pressed("ui_cancel"): character_info.hide()
+		get_viewport().set_input_as_handled()
+		return
 	if troops_popup.visible or plaza.visible:
 		if event.is_action_pressed("ui_cancel"):
 			if troops_popup.visible: troops_popup.back()
@@ -464,7 +487,7 @@ func restore_travel(position_in_world: Vector2, camera_position: Vector2, zoom: 
 		if city.id == city_id and city_bounds(city).has_point(unit_position): enter_city(city)
 
 func can_interact_at(point: Vector2) -> bool:
-	if encounter_dialog.visible or troops_popup.visible or plaza.visible or inventory.visible: return false
+	if encounter_dialog.visible or character_info.visible or troops_popup.visible or plaza.visible or inventory.visible: return false
 	if not screen_playable_rect().has_point(point): return false
 	if is_instance_valid(city_panel) and city_panel.visible and city_panel.get_global_rect().has_point(point): return false
 	for control in hud_controls:

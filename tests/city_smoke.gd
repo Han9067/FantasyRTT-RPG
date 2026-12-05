@@ -61,7 +61,15 @@ func run() -> void:
 		assert(action.accessibility_name == ["캐릭터", "인벤토리", "부대", "저널"][index])
 		assert(action.size == Vector2(48, 48))
 		assert(not map.can_interact_at(action.get_global_rect().get_center()))
-		if index == 2:
+		if index == 0:
+			action.pressed.emit()
+			await process_frame
+			assert(map.character_info.visible and not map.can_interact_at(Vector2(20, 320)))
+			var portrait := map.character_info.get_node("%Portrait").texture as AtlasTexture
+			assert(portrait.atlas == game.character_frames.get_frame_texture("idle", 0))
+			map.character_info.get_node("%Close").pressed.emit()
+			assert(not map.character_info.visible)
+		elif index == 2:
 			action.pressed.emit()
 			await process_frame
 			assert(map.troops_popup.visible and not map.can_interact_at(Vector2(20, 320)))
